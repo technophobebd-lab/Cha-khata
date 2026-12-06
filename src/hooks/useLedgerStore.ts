@@ -12,6 +12,14 @@ import {
   StoreId,
   StoreSummary,
 } from '../types/ledger';
+import {APP_VERSION} from '../config/appRelease';
+import {
+  buildCsvLedgerContent,
+  buildJsonBackupPayload,
+  downloadTextFile,
+  shareBackupFile,
+  validateAndNormalizeBackup,
+} from '../utils/backupExport';
 import {generateId, getTodayLocalDate} from '../utils/format';
 
 const STORAGE_KEY = 'chakhata_ledger_v1';
@@ -355,55 +363,81 @@ export function useLedgerStore() {
   }, []);
 
   const exportBackup = useCallback(() => {
-    const payload = {
-      app: 'ChaKhata',
-      version: '3.0.0',
-      exportedAt: new Date().toISOString(),
-      stores: state.stores,
-      entries: state.entries,
-      presets: state.presets,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `chakhata-v3-backup-${getTodayLocalDate()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    setToast({id: generateId('exp'), message: 'Backup downloaded for phone transfer'});
+    const json = buildJsonBackupPayload(state);
+    downloadTextFile(
+      `chakhata-backup-${getTodayLocalDate()}.json`,
+      json,
+      'application/json',
+    );
+    setToast({id: generateId('exp'), message: 'JSON backup downloaded for phone transfer'});
   }, [state]);
 
-  const importBackup = useCallback((rawJson: string): {ok: boolean; error?: string} => {
-    try {
-      const parsed = JSON.parse(rawJson) as Partial<LedgerState>;
-      if (!parsed || !Array.isArray(parsed.entries)) {
-        return {ok: false, error: 'Invalid backup file format.'};
+  const exportCsv = useCallback(() => {
+    const csv = buildCsvLedgerContent(state.stores, state.entries);
+    downloadTextFile(
+      `chakhata-ledger-${getTodayLocalDate()}.csv`,
+      csv,
+      'text/csv;charset=utf-8',
+    );
+    setToast({id: generateId('csv'), message: 'Google Sheets CSV exported'});
+  }, [state.entries, state.stores]);
+
+  const shareBackupToDrive = useCallback(
+    async (format: 'json' | 'csv') => {
+      const today = getTodayLocalDate();
+      const isJson = format === 'json';
+      const filename = isJson
+        ? `chakhata-backup-${today}.json`
+        : `chakhata-ledger-${today}.csv`;
+      const content = isJson
+        ? buildJsonBackupPayload(state)
+        : buildCsvLedgerContent(state.stores, state.entries);
+      const mimeType = isJson ? 'application/json' : 'text/csv';
+
+      const result = await shareBackupFile({
+        filename,
+        content,
+        mimeType,
+        title: isJson ? 'Save ChaKhata Backup (.json)' : 'Save ChaKhata Ledger (.csv)',
+        text: isJson
+          ? 'ChaKhata lossless ledger backup (.json) — select Google Drive to save.'
+          : 'ChaKhata ledger spreadsheet (.csv) for Google Sheets / Google Drive.',
+      });
+
+      if (result.status === 'shared') {
+        setToast({
+          id: generateId('drv'),
+          message: `Ready to save ${isJson ? '.json backup' : '.csv sheet'} to Google Drive`,
+        });
+      } else if (result.status === 'downloaded') {
+        setToast({
+          id: generateId('drv'),
+          message: `Downloaded ${filename} (upload to Google Drive anytime)`,
+        });
       }
-      setState({
-        version: 1,
-        stores: {
-          tea: parsed.stores?.tea?.name ? parsed.stores.tea : DEFAULT_STORES.tea,
-          grocery: parsed.stores?.grocery?.name ? parsed.stores.grocery : DEFAULT_STORES.grocery,
-        },
-        entries: parsed.entries,
-        presets: Array.isArray(parsed.presets) ? parsed.presets : DEFAULT_PRESETS,
-      });
-      setToast({
-        id: generateId('imp'),
-        message: `Restored ${parsed.entries.length} ledger entries`,
-      });
-      return {ok: true};
-    } catch {
-      return {ok: false, error: 'Could not read backup JSON file.'};
+    },
+    [state],
+  );
+
+  const importBackup = useCallback((rawJson: string): {ok: boolean; error?: string} => {
+    const result = validateAndNormalizeBackup(rawJson);
+    if (!result.ok) {
+      return {ok: false, error: result.error};
     }
+    setState(result.state);
+    setToast({
+      id: generateId('imp'),
+      message: `Restored ${result.restoredCount} ledger entries cleanly`,
+    });
+    return {ok: true};
+  }, []);
+
+  const notifyMessage = useCallback((message: string) => {
+    setToast({id: generateId('msg'), message});
   }, []);
 
   return {
-    appVersion: '3.0.0',
+    appVersion: APP_VERSION,
     stores: state.stores,
     entries: state.entries,
     presets: state.presets,
@@ -411,6 +445,7 @@ export function useLedgerStore() {
     getFilteredTotals,
     toast,
     dismissToast: () => setToast(null),
+    notifyMessage,
     addPurchase,
     updatePurchase,
     addPayment,
@@ -422,6 +457,8 @@ export function useLedgerStore() {
     resetAllEntries,
     restoreDefaultPresets,
     exportBackup,
+    exportCsv,
+    shareBackupToDrive,
     importBackup,
   };
 }

@@ -4,7 +4,7 @@
  */
 
 import {useEffect, useState} from 'react';
-import {Banknote, Plus, Settings2, X} from 'lucide-react';
+import {Banknote, Download, Plus, Settings2, X} from 'lucide-react';
 import {DashboardSummary} from './components/DashboardSummary';
 import {ExpenseSheet} from './components/ExpenseSheet';
 import {LedgerList} from './components/LedgerList';
@@ -12,6 +12,8 @@ import {ManageSheet} from './components/ManageSheet';
 import {OfflineIndicator, PWAInstallButton} from './components/PWAControls';
 import {PaymentSheet} from './components/PaymentSheet';
 import {QuickTapPanel} from './components/QuickTapPanel';
+import {APK_DOWNLOAD_URL} from './config/appRelease';
+import {useAppUpdater} from './hooks/useAppUpdater';
 import {useLedgerStore} from './hooks/useLedgerStore';
 import {PaymentEntry, PurchaseEntry, QuickPreset, StoreFilter, StoreId} from './types/ledger';
 
@@ -37,6 +39,7 @@ export default function App() {
     getFilteredTotals,
     toast,
     dismissToast,
+    notifyMessage,
     addPurchase,
     updatePurchase,
     addPayment,
@@ -48,8 +51,13 @@ export default function App() {
     resetAllEntries,
     restoreDefaultPresets,
     exportBackup,
+    exportCsv,
+    shareBackupToDrive,
     importBackup,
   } = useLedgerStore();
+
+  const {updateState, checkForUpdates} = useAppUpdater();
+  const [dismissedUpdateNotice, setDismissedUpdateNotice] = useState(false);
 
   const [activeStore, setActiveStore] = useState<StoreFilter>('all');
   const [logoError, setLogoError] = useState(false);
@@ -151,7 +159,9 @@ export default function App() {
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0"
             >
               <Settings2 className="h-4 w-4 text-[#6E6256]" />
-              <span>Manage</span>
+              <span>
+                {updateState.status === 'update-available' ? 'Manage · Update' : 'Manage'}
+              </span>
             </button>
           </div>
         </div>
@@ -160,6 +170,36 @@ export default function App() {
       {/* Main Responsive Content with Safe Bottom Clearance */}
       <main className="mx-auto max-w-5xl px-4 pb-main-safe pt-5 sm:px-6 lg:pb-10">
         <OfflineIndicator />
+
+        {updateState.status === 'update-available' && !dismissedUpdateNotice && (
+          <div
+            role="status"
+            className="mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#A14A1A]/30 bg-[#FFFEFB] px-3.5 py-2.5 text-xs text-[#1F1915]"
+          >
+            <span className="font-medium">
+              ChaKhata v{updateState.latestVersion} is available on GitHub Releases.
+            </span>
+            <div className="flex items-center gap-2">
+              <a
+                href={updateState.downloadUrl || APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span>Download APK</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setDismissedUpdateNotice(true)}
+                className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#EFE9DE]"
+                aria-label="Dismiss update notice"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Dashboard Summary, Desktop CTAs, Quick-Tap Presets */}
@@ -323,6 +363,10 @@ export default function App() {
         appVersion={appVersion}
         stores={stores}
         presets={presets}
+        updateState={updateState}
+        onCheckForUpdates={() => {
+          void checkForUpdates();
+        }}
         onClose={() => setManageSheetOpen(false)}
         onUpdateStoreName={updateStoreName}
         onAddPreset={addPreset}
@@ -330,7 +374,10 @@ export default function App() {
         onRestorePresets={restoreDefaultPresets}
         onResetAllEntries={resetAllEntries}
         onExportBackup={exportBackup}
+        onExportCsv={exportCsv}
+        onShareToDrive={shareBackupToDrive}
         onImportBackup={importBackup}
+        onNotify={notifyMessage}
       />
     </div>
   );

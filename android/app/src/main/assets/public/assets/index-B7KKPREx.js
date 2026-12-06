@@ -11941,6 +11941,78 @@ var Download = createLucideIcon("download", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ExternalLink = createLucideIcon("external-link", [
+	["path", {
+		d: "M15 3h6v6",
+		key: "1q9fwt"
+	}],
+	["path", {
+		d: "M10 14 21 3",
+		key: "gplh6r"
+	}],
+	["path", {
+		d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+		key: "a6xqqp"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileSpreadsheet = createLucideIcon("file-spreadsheet", [
+	["path", {
+		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
+		key: "1rqfz7"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "M8 13h2",
+		key: "yr2amv"
+	}],
+	["path", {
+		d: "M14 13h2",
+		key: "un5t4a"
+	}],
+	["path", {
+		d: "M8 17h2",
+		key: "2yhykz"
+	}],
+	["path", {
+		d: "M14 17h2",
+		key: "10kma7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FolderUp = createLucideIcon("folder-up", [
+	["path", {
+		d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+		key: "1kt360"
+	}],
+	["path", {
+		d: "M12 10v6",
+		key: "1bos4e"
+	}],
+	["path", {
+		d: "m9 13 3-3 3 3",
+		key: "1pxg3c"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Pencil = createLucideIcon("pencil", [["path", {
 	d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
 	key: "1a8usu"
@@ -11961,6 +12033,30 @@ var Plus = createLucideIcon("plus", [["path", {
 	d: "M12 5v14",
 	key: "s699le"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12015,6 +12111,46 @@ var Settings2 = createLucideIcon("settings-2", [
 		cy: "7",
 		r: "3",
 		key: "dfmy0x"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Share2 = createLucideIcon("share-2", [
+	["circle", {
+		cx: "18",
+		cy: "5",
+		r: "3",
+		key: "gq8acd"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "12",
+		r: "3",
+		key: "w7nqdw"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "19",
+		r: "3",
+		key: "1xt0gg"
+	}],
+	["line", {
+		x1: "8.59",
+		x2: "15.42",
+		y1: "13.51",
+		y2: "17.49",
+		key: "47mynk"
+	}],
+	["line", {
+		x1: "15.41",
+		x2: "8.59",
+		y1: "6.51",
+		y2: "10.49",
+		key: "1n3mei"
 	}]
 ]);
 /**
@@ -13248,6 +13384,887 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 		]
 	});
 };
+// src/config/appRelease.ts
+var APP_VERSION = "3.1.0";
+var GITHUB_OWNER = "technophobebd-lab";
+var GITHUB_REPO = "Cha-khata";
+var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+var APK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/ChaKhata.apk`;
+var RELEASE_PAGE_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+function normalizeVersionTag(tag) {
+	return tag.trim().replace(/^v/i, "").split("-")[0] || "0.0.0";
+}
+function compareVersions(latestTag, currentVersion = APP_VERSION) {
+	const a = normalizeVersionTag(latestTag).split(".").map((part) => parseInt(part.replace(/\D+/g, ""), 10) || 0);
+	const b = normalizeVersionTag(currentVersion).split(".").map((part) => parseInt(part.replace(/\D+/g, ""), 10) || 0);
+	const length = Math.max(a.length, b.length, 3);
+	for (let i = 0; i < length; i += 1) {
+		const left = a[i] ?? 0;
+		const right = b[i] ?? 0;
+		if (left > right) return 1;
+		if (left < right) return -1;
+	}
+	return 0;
+}
+// node_modules/@capacitor/core/dist/index.js
+/*! Capacitor: https://capacitorjs.com/ - MIT License */
+var ExceptionCode;
+(function(ExceptionCode) {
+	/**
+	* API is not implemented.
+	*
+	* This usually means the API can't be used because it is not implemented for
+	* the current platform.
+	*/
+	ExceptionCode["Unimplemented"] = "UNIMPLEMENTED";
+	/**
+	* API is not available.
+	*
+	* This means the API can't be used right now because:
+	*   - it is currently missing a prerequisite, such as network connectivity
+	*   - it requires a particular platform or browser version
+	*/
+	ExceptionCode["Unavailable"] = "UNAVAILABLE";
+})(ExceptionCode || (ExceptionCode = {}));
+var CapacitorException = class extends Error {
+	constructor(message, code, data) {
+		super(message);
+		this.message = message;
+		this.code = code;
+		this.data = data;
+	}
+};
+var getPlatformId = (win) => {
+	var _a, _b;
+	if (win === null || win === void 0 ? void 0 : win.androidBridge) return "android";
+	else if ((_b = (_a = win === null || win === void 0 ? void 0 : win.webkit) === null || _a === void 0 ? void 0 : _a.messageHandlers) === null || _b === void 0 ? void 0 : _b.bridge) return "ios";
+	else return "web";
+};
+var createCapacitor = (win) => {
+	const capCustomPlatform = win.CapacitorCustomPlatform || null;
+	const cap = win.Capacitor || {};
+	const Plugins = cap.Plugins = cap.Plugins || {};
+	const getPlatform = () => {
+		return capCustomPlatform !== null ? capCustomPlatform.name : getPlatformId(win);
+	};
+	const isNativePlatform = () => getPlatform() !== "web";
+	const isPluginAvailable = (pluginName) => {
+		const plugin = registeredPlugins.get(pluginName);
+		if (plugin === null || plugin === void 0 ? void 0 : plugin.platforms.has(getPlatform())) return true;
+		if (getPluginHeader(pluginName)) return true;
+		return false;
+	};
+	const getPluginHeader = (pluginName) => {
+		var _a;
+		return (_a = cap.PluginHeaders) === null || _a === void 0 ? void 0 : _a.find((h) => h.name === pluginName);
+	};
+	const handleError = (err) => win.console.error(err);
+	const registeredPlugins = /* @__PURE__ */ new Map();
+	const registerPlugin = (pluginName, jsImplementations = {}) => {
+		const registeredPlugin = registeredPlugins.get(pluginName);
+		if (registeredPlugin) {
+			console.warn(`Capacitor plugin "${pluginName}" already registered. Cannot register plugins twice.`);
+			return registeredPlugin.proxy;
+		}
+		const platform = getPlatform();
+		const pluginHeader = getPluginHeader(pluginName);
+		let jsImplementation;
+		const loadPluginImplementation = async () => {
+			if (!jsImplementation && platform in jsImplementations) jsImplementation = typeof jsImplementations[platform] === "function" ? jsImplementation = await jsImplementations[platform]() : jsImplementation = jsImplementations[platform];
+			else if (capCustomPlatform !== null && !jsImplementation && "web" in jsImplementations) jsImplementation = typeof jsImplementations["web"] === "function" ? jsImplementation = await jsImplementations["web"]() : jsImplementation = jsImplementations["web"];
+			return jsImplementation;
+		};
+		const createPluginMethod = (impl, prop) => {
+			var _a, _b;
+			if (pluginHeader) {
+				const methodHeader = pluginHeader === null || pluginHeader === void 0 ? void 0 : pluginHeader.methods.find((m) => prop === m.name);
+				if (methodHeader) {
+					if (methodHeader.rtype === "promise") return (options) => cap.nativePromise(pluginName, prop.toString(), options);
+					else return (options, callback) => cap.nativeCallback(pluginName, prop.toString(), options, callback);
+				} else if (impl) return (_a = impl[prop]) === null || _a === void 0 ? void 0 : _a.bind(impl);
+			} else if (impl) return (_b = impl[prop]) === null || _b === void 0 ? void 0 : _b.bind(impl);
+			else throw new CapacitorException(`"${pluginName}" plugin is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+		};
+		const createPluginMethodWrapper = (prop) => {
+			let remove;
+			const wrapper = (...args) => {
+				const p = loadPluginImplementation().then((impl) => {
+					const fn = createPluginMethod(impl, prop);
+					if (fn) {
+						const p = fn(...args);
+						remove = p === null || p === void 0 ? void 0 : p.remove;
+						return p;
+					} else throw new CapacitorException(`"${pluginName}.${prop}()" is not implemented on ${platform}`, ExceptionCode.Unimplemented);
+				});
+				if (prop === "addListener") p.remove = async () => remove();
+				return p;
+			};
+			wrapper.toString = () => `${prop.toString()}() { [capacitor code] }`;
+			Object.defineProperty(wrapper, "name", {
+				value: prop,
+				writable: false,
+				configurable: false
+			});
+			return wrapper;
+		};
+		const addListener = createPluginMethodWrapper("addListener");
+		const removeListener = createPluginMethodWrapper("removeListener");
+		const addListenerNative = (eventName, callback) => {
+			const call = addListener({ eventName }, callback);
+			const remove = async () => {
+				const callbackId = await call;
+				removeListener({
+					eventName,
+					callbackId
+				}, callback);
+			};
+			const p = new Promise((resolve) => call.then(() => resolve({ remove })));
+			p.remove = async () => {
+				console.warn(`Using addListener() without 'await' is deprecated.`);
+				await remove();
+			};
+			return p;
+		};
+		const proxy = new Proxy({}, { get(_, prop) {
+			switch (prop) {
+				case "$$typeof": return;
+				case "toJSON": return () => ({});
+				case "addListener": return pluginHeader ? addListenerNative : addListener;
+				case "removeListener": return removeListener;
+				default: return createPluginMethodWrapper(prop);
+			}
+		} });
+		Plugins[pluginName] = proxy;
+		registeredPlugins.set(pluginName, {
+			name: pluginName,
+			proxy,
+			platforms: /* @__PURE__ */ new Set([...Object.keys(jsImplementations), ...pluginHeader ? [platform] : []])
+		});
+		return proxy;
+	};
+	if (!cap.convertFileSrc) cap.convertFileSrc = (filePath) => filePath;
+	cap.getPlatform = getPlatform;
+	cap.handleError = handleError;
+	cap.isNativePlatform = isNativePlatform;
+	cap.isPluginAvailable = isPluginAvailable;
+	cap.registerPlugin = registerPlugin;
+	cap.Exception = CapacitorException;
+	cap.DEBUG = !!cap.DEBUG;
+	cap.isLoggingEnabled = !!cap.isLoggingEnabled;
+	return cap;
+};
+var initCapacitorGlobal = (win) => win.Capacitor = createCapacitor(win);
+var Capacitor = /*#__PURE__*/ initCapacitorGlobal(typeof globalThis !== "undefined" ? globalThis : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : {});
+var registerPlugin = Capacitor.registerPlugin;
+/**
+* Base class web plugins should extend.
+*/
+var WebPlugin = class {
+	constructor() {
+		this.listeners = {};
+		this.retainedEventArguments = {};
+		this.windowListeners = {};
+	}
+	addListener(eventName, listenerFunc) {
+		let firstListener = false;
+		if (!this.listeners[eventName]) {
+			this.listeners[eventName] = [];
+			firstListener = true;
+		}
+		this.listeners[eventName].push(listenerFunc);
+		const windowListener = this.windowListeners[eventName];
+		if (windowListener && !windowListener.registered) this.addWindowListener(windowListener);
+		if (firstListener) this.sendRetainedArgumentsForEvent(eventName);
+		const remove = async () => this.removeListener(eventName, listenerFunc);
+		return Promise.resolve({ remove });
+	}
+	async removeAllListeners() {
+		this.listeners = {};
+		for (const listener in this.windowListeners) this.removeWindowListener(this.windowListeners[listener]);
+		this.windowListeners = {};
+	}
+	notifyListeners(eventName, data, retainUntilConsumed) {
+		const listeners = this.listeners[eventName];
+		if (!listeners) {
+			if (retainUntilConsumed) {
+				let args = this.retainedEventArguments[eventName];
+				if (!args) args = [];
+				args.push(data);
+				this.retainedEventArguments[eventName] = args;
+			}
+			return;
+		}
+		listeners.forEach((listener) => listener(data));
+	}
+	hasListeners(eventName) {
+		var _a;
+		return !!((_a = this.listeners[eventName]) === null || _a === void 0 ? void 0 : _a.length);
+	}
+	registerWindowListener(windowEventName, pluginEventName) {
+		this.windowListeners[pluginEventName] = {
+			registered: false,
+			windowEventName,
+			pluginEventName,
+			handler: (event) => {
+				this.notifyListeners(pluginEventName, event);
+			}
+		};
+	}
+	unimplemented(msg = "not implemented") {
+		return new Capacitor.Exception(msg, ExceptionCode.Unimplemented);
+	}
+	unavailable(msg = "not available") {
+		return new Capacitor.Exception(msg, ExceptionCode.Unavailable);
+	}
+	async removeListener(eventName, listenerFunc) {
+		const listeners = this.listeners[eventName];
+		if (!listeners) return;
+		const index = listeners.indexOf(listenerFunc);
+		this.listeners[eventName].splice(index, 1);
+		if (!this.listeners[eventName].length) this.removeWindowListener(this.windowListeners[eventName]);
+	}
+	addWindowListener(handle) {
+		window.addEventListener(handle.windowEventName, handle.handler);
+		handle.registered = true;
+	}
+	removeWindowListener(handle) {
+		if (!handle) return;
+		window.removeEventListener(handle.windowEventName, handle.handler);
+		handle.registered = false;
+	}
+	sendRetainedArgumentsForEvent(eventName) {
+		const args = this.retainedEventArguments[eventName];
+		if (!args) return;
+		delete this.retainedEventArguments[eventName];
+		args.forEach((arg) => {
+			this.notifyListeners(eventName, arg);
+		});
+	}
+};
+/******** END WEB VIEW PLUGIN ********/
+/******** COOKIES PLUGIN ********/
+/**
+* Safely web encode a string value (inspired by js-cookie)
+* @param str The string value to encode
+*/
+var encode = (str) => encodeURIComponent(str).replace(/%(2[346B]|5E|60|7C)/g, decodeURIComponent).replace(/[()]/g, escape);
+/**
+* Safely web decode a string value (inspired by js-cookie)
+* @param str The string value to decode
+*/
+var decode = (str) => str.replace(/(%[\dA-F]{2})+/gi, decodeURIComponent);
+var CapacitorCookiesPluginWeb = class extends WebPlugin {
+	async getCookies() {
+		const cookies = document.cookie;
+		const cookieMap = {};
+		cookies.split(";").forEach((cookie) => {
+			if (cookie.length <= 0) return;
+			let [key, value] = cookie.replace(/=/, "CAP_COOKIE").split("CAP_COOKIE");
+			key = decode(key).trim();
+			value = decode(value).trim();
+			cookieMap[key] = value;
+		});
+		return cookieMap;
+	}
+	async setCookie(options) {
+		try {
+			const encodedKey = encode(options.key);
+			const encodedValue = encode(options.value);
+			const expires = options.expires ? `; expires=${options.expires.replace("expires=", "")}` : "";
+			const path = (options.path || "/").replace("path=", "");
+			const domain = options.url != null && options.url.length > 0 ? `domain=${options.url}` : "";
+			document.cookie = `${encodedKey}=${encodedValue || ""}${expires}; path=${path}; ${domain};`;
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async deleteCookie(options) {
+		try {
+			document.cookie = `${options.key}=; Max-Age=0`;
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async clearCookies() {
+		try {
+			const cookies = document.cookie.split(";") || [];
+			for (const cookie of cookies) document.cookie = cookie.replace(/^ +/, "").replace(/=.*/, `=;expires=${(/* @__PURE__ */ new Date()).toUTCString()};path=/`);
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+	async clearAllCookies() {
+		try {
+			await this.clearCookies();
+		} catch (error) {
+			return Promise.reject(error);
+		}
+	}
+};
+registerPlugin("CapacitorCookies", { web: () => new CapacitorCookiesPluginWeb() });
+/**
+* Read in a Blob value and return it as a base64 string
+* @param blob The blob value to convert to a base64 string
+*/
+var readBlobAsBase64 = async (blob) => new Promise((resolve, reject) => {
+	const reader = new FileReader();
+	reader.onload = () => {
+		const base64String = reader.result;
+		resolve(base64String.indexOf(",") >= 0 ? base64String.split(",")[1] : base64String);
+	};
+	reader.onerror = (error) => reject(error);
+	reader.readAsDataURL(blob);
+});
+/**
+* Normalize an HttpHeaders map by lowercasing all of the values
+* @param headers The HttpHeaders object to normalize
+*/
+var normalizeHttpHeaders = (headers = {}) => {
+	const originalKeys = Object.keys(headers);
+	return Object.keys(headers).map((k) => k.toLocaleLowerCase()).reduce((acc, key, index) => {
+		acc[key] = headers[originalKeys[index]];
+		return acc;
+	}, {});
+};
+/**
+* Builds a string of url parameters that
+* @param params A map of url parameters
+* @param shouldEncode true if you should encodeURIComponent() the values (true by default)
+*/
+var buildUrlParams = (params, shouldEncode = true) => {
+	if (!params) return null;
+	return Object.entries(params).reduce((accumulator, entry) => {
+		const [key, value] = entry;
+		let encodedValue;
+		let item;
+		if (Array.isArray(value)) {
+			item = "";
+			value.forEach((str) => {
+				encodedValue = shouldEncode ? encodeURIComponent(str) : str;
+				item += `${key}=${encodedValue}&`;
+			});
+			item.slice(0, -1);
+		} else {
+			encodedValue = shouldEncode ? encodeURIComponent(value) : value;
+			item = `${key}=${encodedValue}`;
+		}
+		return `${accumulator}&${item}`;
+	}, "").substr(1);
+};
+/**
+* Build the RequestInit object based on the options passed into the initial request
+* @param options The Http plugin options
+* @param extra Any extra RequestInit values
+*/
+var buildRequestInit = (options, extra = {}) => {
+	const output = Object.assign({
+		method: options.method || "GET",
+		headers: options.headers
+	}, extra);
+	const type = normalizeHttpHeaders(options.headers)["content-type"] || "";
+	if (typeof options.data === "string") output.body = options.data;
+	else if (type.includes("application/x-www-form-urlencoded")) {
+		const params = new URLSearchParams();
+		for (const [key, value] of Object.entries(options.data || {})) params.set(key, value);
+		output.body = params.toString();
+	} else if (type.includes("multipart/form-data") || options.data instanceof FormData) {
+		const form = new FormData();
+		if (options.data instanceof FormData) options.data.forEach((value, key) => {
+			form.append(key, value);
+		});
+		else for (const key of Object.keys(options.data)) form.append(key, options.data[key]);
+		output.body = form;
+		const headers = new Headers(output.headers);
+		headers.delete("content-type");
+		output.headers = headers;
+	} else if (type.includes("application/json") || typeof options.data === "object") output.body = JSON.stringify(options.data);
+	return output;
+};
+var CapacitorHttpPluginWeb = class extends WebPlugin {
+	/**
+	* Perform an Http request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async request(options) {
+		const requestInit = buildRequestInit(options, options.webFetchExtra);
+		const urlParams = buildUrlParams(options.params, options.shouldEncodeUrlParams);
+		const url = urlParams ? `${options.url}?${urlParams}` : options.url;
+		const response = await fetch(url, requestInit);
+		const contentType = response.headers.get("content-type") || "";
+		let { responseType = "text" } = response.ok ? options : {};
+		if (contentType.includes("application/json")) responseType = "json";
+		let data;
+		let blob;
+		switch (responseType) {
+			case "arraybuffer":
+			case "blob":
+				blob = await response.blob();
+				data = await readBlobAsBase64(blob);
+				break;
+			case "json":
+				data = await response.json();
+				break;
+			default: data = await response.text();
+		}
+		const headers = {};
+		response.headers.forEach((value, key) => {
+			headers[key] = value;
+		});
+		return {
+			data,
+			headers,
+			status: response.status,
+			url: response.url
+		};
+	}
+	/**
+	* Perform an Http GET request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async get(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "GET" }));
+	}
+	/**
+	* Perform an Http POST request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async post(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "POST" }));
+	}
+	/**
+	* Perform an Http PUT request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async put(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "PUT" }));
+	}
+	/**
+	* Perform an Http PATCH request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async patch(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "PATCH" }));
+	}
+	/**
+	* Perform an Http DELETE request given a set of options
+	* @param options Options to build the HTTP request
+	*/
+	async delete(options) {
+		return this.request(Object.assign(Object.assign({}, options), { method: "DELETE" }));
+	}
+};
+registerPlugin("CapacitorHttp", { web: () => new CapacitorHttpPluginWeb() });
+// node_modules/@capacitor/synapse/dist/synapse.mjs
+function s(t) {
+	t.CapacitorUtils.Synapse = new Proxy({}, { get(e, n) {
+		return new Proxy({}, { get(w, o) {
+			return (c, p, r) => {
+				const i = t.Capacitor.Plugins[n];
+				if (i === void 0) {
+					r(/* @__PURE__ */ new Error(`Capacitor plugin ${n} not found`));
+					return;
+				}
+				if (typeof i[o] != "function") {
+					r(/* @__PURE__ */ new Error(`Method ${o} not found in Capacitor plugin ${n}`));
+					return;
+				}
+				(async () => {
+					try {
+						p(await i[o](c));
+					} catch (a) {
+						r(a);
+					}
+				})();
+			};
+		} });
+	} });
+}
+function u(t) {
+	t.CapacitorUtils.Synapse = new Proxy({}, { get(e, n) {
+		return t.cordova.plugins[n];
+	} });
+}
+function f(t = !1) {
+	typeof window > "u" || (window.CapacitorUtils = window.CapacitorUtils || {}, window.Capacitor !== void 0 && !t ? s(window) : window.cordova !== void 0 && u(window));
+}
+// node_modules/@capacitor/filesystem/dist/esm/definitions.js
+var Directory;
+(function(Directory) {
+	/**
+	* The Documents directory.
+	* On iOS it's the app's documents directory.
+	* Use this directory to store user-generated content.
+	* On Android it's the Public Documents folder, so it's accessible from other apps.
+	* It's not accessible on Android 10 unless the app enables legacy External Storage
+	* by adding `android:requestLegacyExternalStorage="true"` in the `application` tag
+	* in the `AndroidManifest.xml`.
+	* On Android 11 or newer the app can only access the files/folders the app created.
+	*
+	* @since 1.0.0
+	*/
+	Directory["Documents"] = "DOCUMENTS";
+	/**
+	* The Data directory.
+	* On iOS it will use the Documents directory.
+	* On Android it's the directory holding application files.
+	* Files will be deleted when the application is uninstalled.
+	*
+	* @since 1.0.0
+	*/
+	Directory["Data"] = "DATA";
+	/**
+	* The Library directory.
+	* On iOS it will use the Library directory.
+	* On Android it's the directory holding application files.
+	* Files will be deleted when the application is uninstalled.
+	*
+	* @since 1.1.0
+	*/
+	Directory["Library"] = "LIBRARY";
+	/**
+	* The Cache directory.
+	* Can be deleted in cases of low memory, so use this directory to write app-specific files.
+	* that your app can re-create easily.
+	*
+	* @since 1.0.0
+	*/
+	Directory["Cache"] = "CACHE";
+	/**
+	* The external directory.
+	* On iOS it will use the Documents directory.
+	* On Android it's the directory on the primary shared/external
+	* storage device where the application can place persistent files it owns.
+	* These files are internal to the applications, and not typically visible
+	* to the user as media.
+	* Files will be deleted when the application is uninstalled.
+	*
+	* @since 1.0.0
+	*/
+	Directory["External"] = "EXTERNAL";
+	/**
+	* The external storage directory.
+	* On iOS it will use the Documents directory.
+	* On Android it's the primary shared/external storage directory.
+	* It's not accessible on Android 10 unless the app enables legacy External Storage
+	* by adding `android:requestLegacyExternalStorage="true"` in the `application` tag
+	* in the `AndroidManifest.xml`.
+	* It's not accessible on Android 11 or newer.
+	*
+	* @since 1.0.0
+	*/
+	Directory["ExternalStorage"] = "EXTERNAL_STORAGE";
+	/**
+	* The external cache directory.
+	* On iOS it will use the Documents directory.
+	* On Android it's the primary shared/external cache.
+	*
+	* @since 7.1.0
+	*/
+	Directory["ExternalCache"] = "EXTERNAL_CACHE";
+	/**
+	* The Library directory without cloud backup. Used in iOS.
+	* On Android it's the directory holding application files.
+	*
+	* @since 7.1.0
+	*/
+	Directory["LibraryNoCloud"] = "LIBRARY_NO_CLOUD";
+	/**
+	* A temporary directory for iOS.
+	* On Android it's the directory holding the application cache.
+	*
+	* @since 7.1.0
+	*/
+	Directory["Temporary"] = "TEMPORARY";
+})(Directory || (Directory = {}));
+var Encoding;
+(function(Encoding) {
+	/**
+	* Eight-bit UCS Transformation Format
+	*
+	* @since 1.0.0
+	*/
+	Encoding["UTF8"] = "utf8";
+	/**
+	* Seven-bit ASCII, a.k.a. ISO646-US, a.k.a. the Basic Latin block of the
+	* Unicode character set
+	* This encoding is only supported on Android.
+	*
+	* @since 1.0.0
+	*/
+	Encoding["ASCII"] = "ascii";
+	/**
+	* Sixteen-bit UCS Transformation Format, byte order identified by an
+	* optional byte-order mark
+	* This encoding is only supported on Android.
+	*
+	* @since 1.0.0
+	*/
+	Encoding["UTF16"] = "utf16";
+})(Encoding || (Encoding = {}));
+// node_modules/@capacitor/filesystem/dist/esm/index.js
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DjYz1rvf.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+f();
+// node_modules/@capacitor/share/dist/esm/index.js
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BRepKs1w.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+// src/utils/backupExport.ts
+var VALID_STORES = ["tea", "grocery"];
+var VALID_CATEGORIES = [
+	"Tea",
+	"Snacks",
+	"Smoke",
+	"Grocery"
+];
+function isRecord(val) {
+	return typeof val === "object" && val !== null && !Array.isArray(val);
+}
+function escapeCsvCell(value) {
+	const str = String(value);
+	if (/[",\r\n]/.test(str)) return `"${str.replace(/"/g, "\"\"")}"`;
+	return str;
+}
+function buildJsonBackupPayload(state) {
+	const payload = {
+		app: "ChaKhata",
+		version: APP_VERSION,
+		exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+		stores: state.stores,
+		entries: state.entries,
+		presets: state.presets
+	};
+	return JSON.stringify(payload, null, 2);
+}
+function buildCsvLedgerContent(stores, entries) {
+	const sorted = [...entries].sort((a, b) => {
+		if (a.date !== b.date) return a.date.localeCompare(b.date);
+		return a.createdAt - b.createdAt;
+	});
+	const running = {
+		tea: {
+			purchased: 0,
+			paid: 0
+		},
+		grocery: {
+			purchased: 0,
+			paid: 0
+		}
+	};
+	const rows = [[
+		"Date",
+		"Store",
+		"Type",
+		"Item / Note",
+		"Category",
+		"Purchased (BDT)",
+		"Paid (BDT)",
+		"Store Remaining Due (BDT)",
+		"Total Remaining Due (BDT)"
+	].map(escapeCsvCell).join(",")];
+	for (const entry of sorted) {
+		const storeName = stores[entry.storeId]?.name ?? entry.storeId;
+		const isPurchase = entry.type === "purchase";
+		if (isPurchase) running[entry.storeId].purchased += entry.amount;
+		else running[entry.storeId].paid += entry.amount;
+		const storeRemaining = Math.max(0, Math.round((running[entry.storeId].purchased - running[entry.storeId].paid) * 100) / 100);
+		const totalRemaining = Math.max(0, Math.round((running.tea.purchased - running.tea.paid) * 100) / 100) + Math.max(0, Math.round((running.grocery.purchased - running.grocery.paid) * 100) / 100);
+		const row = [
+			entry.date,
+			storeName,
+			isPurchase ? "Expense" : "Payment",
+			isPurchase ? entry.itemName : entry.note || "Due Payment",
+			isPurchase ? entry.category : "Payment",
+			isPurchase ? entry.amount.toFixed(2) : "",
+			!isPurchase ? entry.amount.toFixed(2) : "",
+			storeRemaining.toFixed(2),
+			Math.round(totalRemaining * 100) / 100
+		];
+		rows.push(row.map(escapeCsvCell).join(","));
+	}
+	return `\uFEFF${rows.join("\r\n")}`;
+}
+function validateAndNormalizeBackup(rawJson) {
+	let parsed;
+	try {
+		parsed = JSON.parse(rawJson);
+	} catch {
+		return {
+			ok: false,
+			error: "Could not read backup JSON file."
+		};
+	}
+	if (!isRecord(parsed) || !Array.isArray(parsed.entries)) return {
+		ok: false,
+		error: "Invalid backup file format. Missing entries list."
+	};
+	const normalizedEntries = [];
+	for (let idx = 0; idx < parsed.entries.length; idx += 1) {
+		const raw = parsed.entries[idx];
+		if (!isRecord(raw)) return {
+			ok: false,
+			error: `Invalid entry at row ${idx + 1}.`
+		};
+		const storeId = raw.storeId;
+		if (storeId !== "tea" && storeId !== "grocery") return {
+			ok: false,
+			error: `Unsupported store ID at row ${idx + 1}.`
+		};
+		const type = raw.type;
+		if (type !== "purchase" && type !== "payment") return {
+			ok: false,
+			error: `Unsupported entry type at row ${idx + 1}.`
+		};
+		const amount = Number(raw.amount);
+		if (!Number.isFinite(amount) || amount <= 0) return {
+			ok: false,
+			error: `Invalid amount at row ${idx + 1}.`
+		};
+		const dateStr = typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : getTodayLocalDate();
+		const createdAt = typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now() - idx;
+		const id = typeof raw.id === "string" && raw.id.trim().length > 0 ? raw.id.trim() : generateId(type === "purchase" ? "pur" : "pay");
+		if (type === "purchase") {
+			const itemName = typeof raw.itemName === "string" && raw.itemName.trim().length > 0 ? raw.itemName.trim() : "Item";
+			const rawCat = raw.category;
+			const purchase = {
+				id,
+				type: "purchase",
+				storeId,
+				date: dateStr,
+				itemName,
+				category: typeof rawCat === "string" && VALID_CATEGORIES.includes(rawCat) ? rawCat : CATEGORIES_BY_STORE[storeId][0],
+				amount: Math.round(amount * 100) / 100,
+				createdAt
+			};
+			normalizedEntries.push(purchase);
+		} else {
+			const note = typeof raw.note === "string" ? raw.note.trim() : "";
+			const payment = {
+				id,
+				type: "payment",
+				storeId,
+				date: dateStr,
+				amount: Math.round(amount * 100) / 100,
+				note,
+				createdAt
+			};
+			normalizedEntries.push(payment);
+		}
+	}
+	const rawStores = isRecord(parsed.stores) ? parsed.stores : {};
+	const rawTea = isRecord(rawStores.tea) ? rawStores.tea : {};
+	const rawGrocery = isRecord(rawStores.grocery) ? rawStores.grocery : {};
+	const stores = {
+		tea: {
+			id: "tea",
+			name: typeof rawTea.name === "string" && rawTea.name.trim().length > 0 ? rawTea.name.trim() : DEFAULT_STORES.tea.name
+		},
+		grocery: {
+			id: "grocery",
+			name: typeof rawGrocery.name === "string" && rawGrocery.name.trim().length > 0 ? rawGrocery.name.trim() : DEFAULT_STORES.grocery.name
+		}
+	};
+	let presets = DEFAULT_PRESETS;
+	if (Array.isArray(parsed.presets)) {
+		const validPresets = [];
+		for (const item of parsed.presets) {
+			if (!isRecord(item)) continue;
+			const sid = item.storeId;
+			const label = typeof item.label === "string" ? item.label.trim() : "";
+			const defaultAmount = Number(item.defaultAmount);
+			if (!VALID_STORES.includes(sid) || !label || !Number.isFinite(defaultAmount) || defaultAmount <= 0) continue;
+			const cat = typeof item.category === "string" && VALID_CATEGORIES.includes(item.category) ? item.category : CATEGORIES_BY_STORE[sid][0];
+			validPresets.push({
+				id: typeof item.id === "string" && item.id.trim().length > 0 ? item.id.trim() : generateId("pre"),
+				storeId: sid,
+				label,
+				category: cat,
+				defaultAmount: Math.round(defaultAmount * 100) / 100
+			});
+		}
+		if (validPresets.length > 0) presets = validPresets;
+	}
+	return {
+		ok: true,
+		state: {
+			version: 1,
+			stores,
+			entries: normalizedEntries,
+			presets
+		},
+		restoredCount: normalizedEntries.length
+	};
+}
+function downloadTextFile(filename, content, mimeType) {
+	const blob = new Blob([content], { type: mimeType });
+	const url = URL.createObjectURL(blob);
+	const a = document.createElement("a");
+	a.href = url;
+	a.download = filename;
+	document.body.appendChild(a);
+	a.click();
+	document.body.removeChild(a);
+	URL.revokeObjectURL(url);
+}
+async function shareBackupFile(options) {
+	if (Capacitor.isNativePlatform()) try {
+		const writeResult = await Filesystem.writeFile({
+			path: options.filename,
+			data: options.content,
+			directory: Directory.Cache,
+			encoding: Encoding.UTF8
+		});
+		await Share.share({
+			title: options.title,
+			text: options.text,
+			files: [writeResult.uri],
+			dialogTitle: options.title
+		});
+		return { status: "shared" };
+	} catch (error) {
+		if ((error instanceof Error ? error.message.toLowerCase() : "").includes("cancel")) return { status: "cancelled" };
+	}
+	if (typeof navigator !== "undefined" && typeof File !== "undefined" && navigator.share) try {
+		const file = new File([options.content], options.filename, { type: options.mimeType });
+		if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+			await navigator.share({
+				title: options.title,
+				text: options.text,
+				files: [file]
+			});
+			return { status: "shared" };
+		}
+	} catch (error) {
+		if (error instanceof DOMException && error.name === "AbortError") return { status: "cancelled" };
+	}
+	downloadTextFile(options.filename, options.content, options.mimeType);
+	return { status: "downloaded" };
+}
+async function shareExternalLink(options) {
+	if (Capacitor.isNativePlatform()) try {
+		await Share.share({
+			title: options.title,
+			text: options.text,
+			url: options.url,
+			dialogTitle: options.title
+		});
+		return "shared";
+	} catch (error) {
+		if ((error instanceof Error ? error.message.toLowerCase() : "").includes("cancel")) return "cancelled";
+	}
+	if (typeof navigator !== "undefined" && navigator.share) try {
+		await navigator.share({
+			title: options.title,
+			text: options.text,
+			url: options.url
+		});
+		return "shared";
+	} catch (error) {
+		if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
+	}
+	if (typeof navigator !== "undefined" && navigator.clipboard) {
+		await navigator.clipboard.writeText(options.url);
+		return "copied";
+	}
+	return "cancelled";
+}
 // src/components/ManageSheet.tsx
 var LOGO_SRC$1 = "./icon.svg";
 var scrollFocusedIntoView$1 = (e) => {
@@ -13259,7 +14276,7 @@ var scrollFocusedIntoView$1 = (e) => {
 		});
 	}, 120);
 };
-var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onExportBackup, onImportBackup }) => {
+var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckForUpdates, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onExportBackup, onExportCsv, onShareToDrive, onImportBackup, onNotify }) => {
 	const [teaName, setTeaName] = (0, import_react.useState)(stores.tea.name);
 	const [groceryName, setGroceryName] = (0, import_react.useState)(stores.grocery.name);
 	const [newStoreId, setNewStoreId] = (0, import_react.useState)("tea");
@@ -13268,6 +14285,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 	const [newPrice, setNewPrice] = (0, import_react.useState)("");
 	const [presetError, setPresetError] = (0, import_react.useState)("");
 	const [backupError, setBackupError] = (0, import_react.useState)("");
+	const [sharingFormat, setSharingFormat] = (0, import_react.useState)(null);
 	const [confirmClear, setConfirmClear] = (0, import_react.useState)(false);
 	const [copiedUrl, setCopiedUrl] = (0, import_react.useState)(false);
 	const [imgFailed, setImgFailed] = (0, import_react.useState)(false);
@@ -13280,6 +14298,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 		setPresetError("");
 		setBackupError("");
 		setCopiedUrl(false);
+		setSharingFormat(null);
 	}, [isOpen, stores]);
 	if (!isOpen) return null;
 	const handleStoreChange = (sid) => {
@@ -13320,15 +14339,39 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 			e.target.value = "";
 		}
 	};
-	const handleCopyUrl = async () => {
+	const handleDriveShare = async (format) => {
+		setSharingFormat(format);
+		setBackupError("");
 		try {
-			await navigator.clipboard.writeText(window.location.origin);
+			await onShareToDrive(format);
+		} catch {
+			setBackupError(`Could not open share sheet for ${format.toUpperCase()} export.`);
+		} finally {
+			setSharingFormat(null);
+		}
+	};
+	const handleCopyApkLink = async () => {
+		try {
+			await navigator.clipboard.writeText(APK_DOWNLOAD_URL);
 			setCopiedUrl(true);
+			onNotify("APK download link copied");
 			window.setTimeout(() => setCopiedUrl(false), 2500);
 		} catch {
 			setCopiedUrl(false);
 		}
 	};
+	const handleShareApkLink = async () => {
+		if (await shareExternalLink({
+			title: "ChaKhata Android App",
+			text: "Download ChaKhata (tea & grocery daily ledger) APK for Android:",
+			url: "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk"
+		}) === "copied") {
+			setCopiedUrl(true);
+			onNotify("APK download link copied to share");
+			window.setTimeout(() => setCopiedUrl(false), 2500);
+		}
+	};
+	const activeDownloadUrl = updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 backdrop-blur-xs sm:items-center sm:p-4",
 		onClick: (e) => {
@@ -13528,35 +14571,70 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "text-xs font-semibold text-[#6E6256]",
-									children: "Transfer Data Between Phones"
+									children: "Backup, Google Sheets & Drive"
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-1 text-xs text-[#6E6256]",
-									children: "Save your ledger as a file to move your tea & grocery history to another Android phone."
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1 text-xs leading-relaxed text-[#6E6256]",
+									children: [
+										"Export a lossless ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono text-[#1F1915]",
+											children: ".json"
+										}),
+										" backup to restore after reinstalling or switching phones, export",
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono text-[#1F1915]",
+											children: ".csv"
+										}),
+										" for Google Sheets, or send either straight to Google Drive."
+									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-2.5 grid grid-cols-2 gap-2",
+									className: "mt-3 grid grid-cols-2 gap-2",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: onExportBackup,
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export Backup" })]
+											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export Backup (.json)" })]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
 											onClick: () => fileInputRef.current?.click(),
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup" })]
+											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup" })]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											ref: fileInputRef,
-											type: "file",
-											accept: "application/json,.json",
-											onChange: handleImportFile,
-											className: "hidden"
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: onExportCsv,
+											className: "col-span-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileSpreadsheet, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export to Google Sheets (.csv)" })]
 										})
 									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-2.5 grid grid-cols-2 gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: sharingFormat !== null,
+										onClick: () => handleDriveShare("json"),
+										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "json" ? "Opening..." : "Save JSON to Drive" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: sharingFormat !== null,
+										onClick: () => handleDriveShare("csv"),
+										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "csv" ? "Opening..." : "Save CSV to Drive" })]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									ref: fileInputRef,
+									type: "file",
+									accept: "application/json,.json",
+									onChange: handleImportFile,
+									className: "hidden"
 								}),
 								backupError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-2 text-xs text-[#991B1B]",
@@ -13571,50 +14649,92 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "mt-0.5 h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0 flex-1",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "font-semibold text-[#1F1915]",
-											children: "Downloadable APK & Second Phone"
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap items-center justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "font-semibold text-[#1F1915]",
+												children: "Downloadable APK & Second Phone"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums",
+												children: ["Installed v", appVersion]
+											})]
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "mt-1 leading-relaxed",
+											className: "mt-1 text-[11px] leading-relaxed text-[#6E6256]",
 											children: [
-												"Option 1: Paste your app link into",
-												" ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-semibold text-[#1F1915]",
-													children: "pwabuilder.com"
-												}),
-												" to download a signed Android ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono",
-													children: ".apk"
-												}),
-												" package directly."
+												GITHUB_OWNER,
+												"/",
+												GITHUB_REPO,
+												" · Official Android releases"
 											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "mt-1 leading-relaxed",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2",
 											children: [
-												"Option 2: Export the project and run",
-												" ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono text-[#1F1915]",
-													children: "./gradlew assembleDebug"
+												updateState.status === "checking" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs font-medium text-[#6E6256]",
+													children: "Checking GitHub Releases for updates..."
 												}),
-												" inside",
-												" ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono text-[#1F1915]",
-													children: "android/"
+												updateState.status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-[#6E6256]",
+													children: "Check GitHub Releases to verify if a newer APK is available."
 												}),
-												" (or via GitHub Actions) for a 100% offline APK."
+												updateState.status === "up-to-date" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+													className: "flex items-center gap-1.5 text-xs font-semibold text-[#166534]",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+														"You are on the latest version (v",
+														appVersion,
+														")"
+													] })]
+												}),
+												updateState.status === "update-available" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "space-y-2",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+														className: "text-xs font-semibold text-[#A14A1A]",
+														children: ["Update available: v", updateState.latestVersion]
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+														href: activeDownloadUrl,
+														target: "_blank",
+														rel: "noopener noreferrer",
+														className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
+														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
+													})]
+												}),
+												(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-[#991B1B]",
+													children: updateState.errorMessage || "Unable to check updates right now."
+												})
 											]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: handleCopyUrl,
-											className: "mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE]",
-											children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "App link copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy App Link" })] })
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2.5 flex flex-wrap gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: updateState.status === "checking",
+												onClick: onCheckForUpdates,
+												className: "inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+												href: activeDownloadUrl,
+												target: "_blank",
+												rel: "noopener noreferrer",
+												className: "inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 grid grid-cols-2 gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: handleCopyApkLink,
+												className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+												children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "APK Link Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy APK Link" })] })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: handleShareApkLink,
+												className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share App Link" })]
+											})]
 										})
 									]
 								})]
@@ -14125,6 +15245,129 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 		]
 	});
 };
+// src/hooks/useAppUpdater.ts
+var SESSION_CACHE_KEY = "chakhata_release_check_v1";
+var CACHE_TTL_MS = 9e5;
+function useAppUpdater() {
+	const [state, setState] = (0, import_react.useState)({
+		status: "idle",
+		latestVersion: null,
+		downloadUrl: APK_DOWNLOAD_URL,
+		releaseUrl: RELEASE_PAGE_URL,
+		errorMessage: null
+	});
+	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, downloadUrl, releaseUrl) => {
+		const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
+		setState({
+			status: hasNewer ? "update-available" : "up-to-date",
+			latestVersion,
+			downloadUrl: downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk",
+			releaseUrl: releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
+			errorMessage: null
+		});
+	}, []);
+	const checkForUpdates = (0, import_react.useCallback)(async (options) => {
+		const force = Boolean(options?.force);
+		const silent = Boolean(options?.silent);
+		if (typeof navigator !== "undefined" && !navigator.onLine) {
+			if (!silent) setState((prev) => ({
+				...prev,
+				status: "offline",
+				errorMessage: "Offline — connect to internet to check GitHub Releases."
+			}));
+			return;
+		}
+		if (!force && typeof window !== "undefined") try {
+			const cachedRaw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
+			if (cachedRaw) {
+				const cached = JSON.parse(cachedRaw);
+				if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
+					applyReleaseResult(cached.latestVersion, cached.downloadUrl, cached.releaseUrl);
+					return;
+				}
+			}
+		} catch {}
+		if (!silent) setState((prev) => ({
+			...prev,
+			status: "checking",
+			errorMessage: null
+		}));
+		const controller = new AbortController();
+		const timeoutId = window.setTimeout(() => controller.abort(), 8e3);
+		try {
+			const res = await fetch(LATEST_RELEASE_API, {
+				headers: { Accept: "application/vnd.github+json" },
+				cache: "no-store",
+				signal: controller.signal
+			});
+			if (!res.ok) {
+				if (silent) return;
+				if (res.status === 404) {
+					setState((prev) => ({
+						...prev,
+						status: "error",
+						errorMessage: "No GitHub Release published yet. Push a v3.1.0 tag to publish."
+					}));
+					return;
+				}
+				if (res.status === 403 || res.status === 429) {
+					setState((prev) => ({
+						...prev,
+						status: "error",
+						errorMessage: "GitHub API rate limit reached. Try again later."
+					}));
+					return;
+				}
+				setState((prev) => ({
+					...prev,
+					status: "error",
+					errorMessage: `Update check failed (HTTP ${res.status}).`
+				}));
+				return;
+			}
+			const data = await res.json();
+			const rawTag = data.tag_name;
+			if (!rawTag) {
+				if (!silent) setState((prev) => ({
+					...prev,
+					status: "error",
+					errorMessage: "Latest release tag missing in GitHub response."
+				}));
+				return;
+			}
+			const normalized = normalizeVersionTag(rawTag);
+			const resolvedDownload = (data.assets?.find((asset) => typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk") && typeof asset.browser_download_url === "string"))?.browser_download_url || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk";
+			const resolvedRelease = data.html_url || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
+			try {
+				window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
+					checkedAt: Date.now(),
+					latestVersion: normalized,
+					downloadUrl: resolvedDownload,
+					releaseUrl: resolvedRelease
+				}));
+			} catch {}
+			applyReleaseResult(normalized, resolvedDownload, resolvedRelease);
+		} catch {
+			if (!silent) setState((prev) => ({
+				...prev,
+				status: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "error",
+				errorMessage: typeof navigator !== "undefined" && !navigator.onLine ? "Offline — connect to internet to check GitHub Releases." : "Could not reach GitHub Releases right now."
+			}));
+		} finally {
+			window.clearTimeout(timeoutId);
+		}
+	}, [applyReleaseResult]);
+	(0, import_react.useEffect)(() => {
+		checkForUpdates({ silent: true });
+	}, [checkForUpdates]);
+	return {
+		updateState: state,
+		checkForUpdates: () => checkForUpdates({
+			force: true,
+			silent: false
+		})
+	};
+}
 // src/hooks/useLedgerStore.ts
 var STORAGE_KEY = "chakhata_ledger_v1";
 function loadInitialState() {
@@ -14387,58 +15630,62 @@ function useLedgerStore() {
 		});
 	}, []);
 	const exportBackup = (0, import_react.useCallback)(() => {
-		const payload = {
-			app: "ChaKhata",
-			version: "3.0.0",
-			exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
-			stores: state.stores,
-			entries: state.entries,
-			presets: state.presets
-		};
-		const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement("a");
-		a.href = url;
-		a.download = `chakhata-v3-backup-${getTodayLocalDate()}.json`;
-		document.body.appendChild(a);
-		a.click();
-		document.body.removeChild(a);
-		URL.revokeObjectURL(url);
+		const json = buildJsonBackupPayload(state);
+		downloadTextFile(`chakhata-backup-${getTodayLocalDate()}.json`, json, "application/json");
 		setToast({
 			id: generateId("exp"),
-			message: "Backup downloaded for phone transfer"
+			message: "JSON backup downloaded for phone transfer"
+		});
+	}, [state]);
+	const exportCsv = (0, import_react.useCallback)(() => {
+		const csv = buildCsvLedgerContent(state.stores, state.entries);
+		downloadTextFile(`chakhata-ledger-${getTodayLocalDate()}.csv`, csv, "text/csv;charset=utf-8");
+		setToast({
+			id: generateId("csv"),
+			message: "Google Sheets CSV exported"
+		});
+	}, [state.entries, state.stores]);
+	const shareBackupToDrive = (0, import_react.useCallback)(async (format) => {
+		const today = getTodayLocalDate();
+		const isJson = format === "json";
+		const filename = isJson ? `chakhata-backup-${today}.json` : `chakhata-ledger-${today}.csv`;
+		const result = await shareBackupFile({
+			filename,
+			content: isJson ? buildJsonBackupPayload(state) : buildCsvLedgerContent(state.stores, state.entries),
+			mimeType: isJson ? "application/json" : "text/csv",
+			title: isJson ? "Save ChaKhata Backup (.json)" : "Save ChaKhata Ledger (.csv)",
+			text: isJson ? "ChaKhata lossless ledger backup (.json) — select Google Drive to save." : "ChaKhata ledger spreadsheet (.csv) for Google Sheets / Google Drive."
+		});
+		if (result.status === "shared") setToast({
+			id: generateId("drv"),
+			message: `Ready to save ${isJson ? ".json backup" : ".csv sheet"} to Google Drive`
+		});
+		else if (result.status === "downloaded") setToast({
+			id: generateId("drv"),
+			message: `Downloaded ${filename} (upload to Google Drive anytime)`
 		});
 	}, [state]);
 	const importBackup = (0, import_react.useCallback)((rawJson) => {
-		try {
-			const parsed = JSON.parse(rawJson);
-			if (!parsed || !Array.isArray(parsed.entries)) return {
-				ok: false,
-				error: "Invalid backup file format."
-			};
-			setState({
-				version: 1,
-				stores: {
-					tea: parsed.stores?.tea?.name ? parsed.stores.tea : DEFAULT_STORES.tea,
-					grocery: parsed.stores?.grocery?.name ? parsed.stores.grocery : DEFAULT_STORES.grocery
-				},
-				entries: parsed.entries,
-				presets: Array.isArray(parsed.presets) ? parsed.presets : DEFAULT_PRESETS
-			});
-			setToast({
-				id: generateId("imp"),
-				message: `Restored ${parsed.entries.length} ledger entries`
-			});
-			return { ok: true };
-		} catch {
-			return {
-				ok: false,
-				error: "Could not read backup JSON file."
-			};
-		}
+		const result = validateAndNormalizeBackup(rawJson);
+		if (!result.ok) return {
+			ok: false,
+			error: result.error
+		};
+		setState(result.state);
+		setToast({
+			id: generateId("imp"),
+			message: `Restored ${result.restoredCount} ledger entries cleanly`
+		});
+		return { ok: true };
+	}, []);
+	const notifyMessage = (0, import_react.useCallback)((message) => {
+		setToast({
+			id: generateId("msg"),
+			message
+		});
 	}, []);
 	return {
-		appVersion: "3.0.0",
+		appVersion: APP_VERSION,
 		stores: state.stores,
 		entries: state.entries,
 		presets: state.presets,
@@ -14446,6 +15693,7 @@ function useLedgerStore() {
 		getFilteredTotals,
 		toast,
 		dismissToast: () => setToast(null),
+		notifyMessage,
 		addPurchase,
 		updatePurchase,
 		addPayment,
@@ -14457,6 +15705,8 @@ function useLedgerStore() {
 		resetAllEntries,
 		restoreDefaultPresets,
 		exportBackup,
+		exportCsv,
+		shareBackupToDrive,
 		importBackup
 	};
 }
@@ -14483,7 +15733,9 @@ function isTextInputElement(target) {
 	return target.isContentEditable;
 }
 function App() {
-	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, exportBackup, importBackup } = useLedgerStore();
+	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, notifyMessage, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, exportBackup, exportCsv, shareBackupToDrive, importBackup } = useLedgerStore();
+	const { updateState, checkForUpdates } = useAppUpdater();
+	const [dismissedUpdateNotice, setDismissedUpdateNotice] = (0, import_react.useState)(false);
 	const [activeStore, setActiveStore] = (0, import_react.useState)("all");
 	const [logoError, setLogoError] = (0, import_react.useState)(false);
 	const [isInputFocused, setIsInputFocused] = (0, import_react.useState)(false);
@@ -14562,69 +15814,99 @@ function App() {
 							type: "button",
 							onClick: () => setManageSheetOpen(true),
 							className: "inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { className: "h-4 w-4 text-[#6E6256]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Manage" })]
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { className: "h-4 w-4 text-[#6E6256]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: updateState.status === "update-available" ? "Manage · Update" : "Manage" })]
 						})]
 					})]
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 				className: "mx-auto max-w-5xl px-4 pb-main-safe pt-5 sm:px-6 lg:pb-10",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-5 lg:col-span-5",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardSummary, {
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}),
+					updateState.status === "update-available" && !dismissedUpdateNotice && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						role: "status",
+						className: "mb-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#A14A1A]/30 bg-[#FFFEFB] px-3.5 py-2.5 text-xs text-[#1F1915]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-medium",
+							children: [
+								"ChaKhata v",
+								updateState.latestVersion,
+								" is available on GitHub Releases."
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+								href: updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk",
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setDismissedUpdateNotice(true),
+								className: "flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#EFE9DE]",
+								"aria-label": "Dismiss update notice",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-5 lg:col-span-5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DashboardSummary, {
+									activeStore,
+									onSelectStore: setActiveStore,
+									stores,
+									activeTotals,
+									storeSummaries,
+									onQuickPayStore: (sid) => handleOpenPayment(sid)
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "hidden gap-3 lg:grid lg:grid-cols-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: handleOpenNewExpense,
+										className: "flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#A14A1A] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.98]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Add Expense" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => handleOpenPayment(),
+										className: "flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.98]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Banknote, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pay Due" })]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickTapPanel, {
+									activeStore,
+									stores,
+									presets,
+									onTapPreset: handleTapPreset,
+									onOpenManagePresets: () => setManageSheetOpen(true),
+									onOpenCustomExpense: handleOpenNewExpense
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "lg:col-span-7",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LedgerList, {
+								entries,
 								activeStore,
-								onSelectStore: setActiveStore,
 								stores,
-								activeTotals,
-								storeSummaries,
-								onQuickPayStore: (sid) => handleOpenPayment(sid)
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "hidden gap-3 lg:grid lg:grid-cols-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: handleOpenNewExpense,
-									className: "flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#A14A1A] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.98]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Add Expense" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => handleOpenPayment(),
-									className: "flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.98]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Banknote, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Pay Due" })]
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickTapPanel, {
-								activeStore,
-								stores,
-								presets,
-								onTapPreset: handleTapPreset,
-								onOpenManagePresets: () => setManageSheetOpen(true),
-								onOpenCustomExpense: handleOpenNewExpense
+								onEditPurchase: (entry) => {
+									setEditingPurchase(entry);
+									setExpenseSheetOpen(true);
+								},
+								onEditPayment: (entry) => {
+									setEditingPayment(entry);
+									setPaymentTargetStore(entry.storeId);
+									setPaymentSheetOpen(true);
+								},
+								onDeleteEntry: deleteEntry,
+								onOpenAddExpense: handleOpenNewExpense
 							})
-						]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "lg:col-span-7",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LedgerList, {
-							entries,
-							activeStore,
-							stores,
-							onEditPurchase: (entry) => {
-								setEditingPurchase(entry);
-								setExpenseSheetOpen(true);
-							},
-							onEditPayment: (entry) => {
-								setEditingPayment(entry);
-								setPaymentTargetStore(entry.storeId);
-								setPaymentSheetOpen(true);
-							},
-							onDeleteEntry: deleteEntry,
-							onOpenAddExpense: handleOpenNewExpense
-						})
-					})]
-				})]
+						})]
+					})
+				]
 			}),
 			!hideBottomBar && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "fixed bottom-0 left-0 right-0 z-30 border-t border-[#E6DDD0] bg-[#FFFEFB]/95 px-4 pt-2.5 pb-safe backdrop-blur-md lg:hidden",
@@ -14702,6 +15984,10 @@ function App() {
 				appVersion,
 				stores,
 				presets,
+				updateState,
+				onCheckForUpdates: () => {
+					checkForUpdates();
+				},
 				onClose: () => setManageSheetOpen(false),
 				onUpdateStoreName: updateStoreName,
 				onAddPreset: addPreset,
@@ -14709,7 +15995,10 @@ function App() {
 				onRestorePresets: restoreDefaultPresets,
 				onResetAllEntries: resetAllEntries,
 				onExportBackup: exportBackup,
-				onImportBackup: importBackup
+				onExportCsv: exportCsv,
+				onShareToDrive: shareBackupToDrive,
+				onImportBackup: importBackup,
+				onNotify: notifyMessage
 			})
 		]
 	});
@@ -14731,3 +16020,4 @@ registerSW({
 	}
 });
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
+export { WebPlugin as n, buildRequestInit as r, Encoding as t };
