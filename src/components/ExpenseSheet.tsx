@@ -1,0 +1,258 @@
+import React, {useEffect, useState} from 'react';
+import {X} from 'lucide-react';
+import {
+  CATEGORIES_BY_STORE,
+  ItemCategory,
+  PurchaseEntry,
+  StoreId,
+  StoreProfile,
+} from '../types/ledger';
+import {getTodayLocalDate} from '../utils/format';
+
+interface ExpenseSheetProps {
+  isOpen: boolean;
+  initialStoreId: StoreId;
+  editingEntry: PurchaseEntry | null;
+  stores: Record<StoreId, StoreProfile>;
+  onClose: () => void;
+  onSave: (data: {
+    storeId: StoreId;
+    itemName: string;
+    category: ItemCategory;
+    amount: number;
+    date: string;
+  }) => void;
+}
+
+export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
+  isOpen,
+  initialStoreId,
+  editingEntry,
+  stores,
+  onClose,
+  onSave,
+}) => {
+  const [storeId, setStoreId] = useState<StoreId>(initialStoreId);
+  const [itemName, setItemName] = useState('');
+  const [category, setCategory] = useState<ItemCategory>('Tea');
+  const [amount, setAmount] = useState('');
+  const [date, setDate] = useState(getTodayLocalDate());
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (editingEntry) {
+      setStoreId(editingEntry.storeId);
+      setItemName(editingEntry.itemName);
+      setCategory(editingEntry.category);
+      setAmount(String(editingEntry.amount));
+      setDate(editingEntry.date);
+    } else {
+      setStoreId(initialStoreId);
+      setItemName('');
+      setCategory(initialStoreId === 'tea' ? 'Tea' : 'Grocery');
+      setAmount('');
+      setDate(getTodayLocalDate());
+    }
+    setError('');
+  }, [isOpen, editingEntry, initialStoreId]);
+
+  if (!isOpen) return null;
+
+  const availableCategories = CATEGORIES_BY_STORE[storeId];
+
+  const handleStoreChange = (nextStore: StoreId) => {
+    setStoreId(nextStore);
+    if (!CATEGORIES_BY_STORE[nextStore].includes(category)) {
+      setCategory(CATEGORIES_BY_STORE[nextStore][0]);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const numericAmount = parseFloat(amount);
+    if (!itemName.trim()) {
+      setError('Please enter an item name.');
+      return;
+    }
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+      setError('Please enter a valid amount greater than ৳0.');
+      return;
+    }
+    if (!date) {
+      setError('Please select a date.');
+      return;
+    }
+
+    onSave({
+      storeId,
+      itemName: itemName.trim(),
+      category,
+      amount: numericAmount,
+      date,
+    });
+    onClose();
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 backdrop-blur-xs sm:items-center sm:p-4"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="expense-sheet-title"
+        className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
+      >
+        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
+
+        <div className="flex items-center justify-between gap-4">
+          <h2 id="expense-sheet-title" className="font-display text-xl font-semibold text-[#1F1915]">
+            {editingEntry ? 'Edit Expense' : 'Add Daily Expense'}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#6E6256] hover:bg-[#EFE9DE]"
+            aria-label="Close modal"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+          {/* Store Selection */}
+          <div>
+            <span className="block text-xs font-semibold text-[#6E6256]">Store</span>
+            <div className="mt-1.5 grid grid-cols-2 gap-2">
+              {(['tea', 'grocery'] as StoreId[]).map((sid) => (
+                <button
+                  key={sid}
+                  type="button"
+                  onClick={() => handleStoreChange(sid)}
+                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+                    storeId === sid
+                      ? 'border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]'
+                      : 'border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]'
+                  }`}
+                >
+                  {stores[sid].name}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Category */}
+          <div>
+            <span className="block text-xs font-semibold text-[#6E6256]">Category</span>
+            <div className="mt-1.5 flex flex-wrap gap-2">
+              {availableCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className={`min-h-[44px] flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    category === cat
+                      ? 'border-[#1F1915] bg-[#1F1915] text-white'
+                      : 'border-[#E6DDD0] bg-[#FFFEFB] text-[#6E6256] hover:text-[#1F1915]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Item Name */}
+          <div>
+            <label htmlFor="expense-item-name" className="block text-xs font-semibold text-[#6E6256]">
+              Item Name
+            </label>
+            <input
+              id="expense-item-name"
+              type="text"
+              value={itemName}
+              onChange={(e) => {
+                setItemName(e.target.value);
+                if (error) setError('');
+              }}
+              placeholder={
+                storeId === 'tea'
+                  ? 'e.g., 2x Milk Tea, Singara, Smoke'
+                  : 'e.g., Bread, Eggs, Cooking Oil'
+              }
+              autoFocus
+              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3.5 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+            />
+          </div>
+
+          {/* Amount & Date */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="expense-amount" className="block text-xs font-semibold text-[#6E6256]">
+                Amount (৳)
+              </label>
+              <div className="relative mt-1.5">
+                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]">
+                  ৳
+                </span>
+                <input
+                  id="expense-amount"
+                  type="number"
+                  inputMode="decimal"
+                  step="any"
+                  min="0"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="0"
+                  className="min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-sm font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="expense-date" className="block text-xs font-semibold text-[#6E6256]">
+                Date
+              </label>
+              <input
+                id="expense-date"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {error && (
+            <p role="alert" className="text-xs font-medium text-[#991B1B]">
+              {error}
+            </p>
+          )}
+
+          <div className="flex gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="min-h-[48px] flex-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.99]"
+            >
+              {editingEntry ? 'Save Changes' : 'Add Expense'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,6 @@
+{
+  "name": "ChaKhata — Tea & Grocery Expense Ledger",
+  "description": "Local offline-first daily expense tracker for your tea store and grocery store with quick-tap presets, payments, and automatic due calculation in BDT (৳).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

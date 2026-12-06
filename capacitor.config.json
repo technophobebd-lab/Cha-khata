@@ -1,0 +1,8 @@
+{
+  "appId": "com.chakhata.ledger",
+  "appName": "ChaKhata",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#F7F3EC"
+  }
+}
