@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {X} from 'lucide-react';
+import {Calculator, X} from 'lucide-react';
 import {
   CATEGORIES_BY_STORE,
   ItemCategory,
@@ -8,6 +8,7 @@ import {
   StoreProfile,
 } from '../types/ledger';
 import {getTodayLocalDate} from '../utils/format';
+import {InlineCalculator} from './InlineCalculator';
 
 interface ExpenseSheetProps {
   isOpen: boolean;
@@ -24,6 +25,13 @@ interface ExpenseSheetProps {
   }) => void;
 }
 
+const scrollFocusedIntoView = (e: React.FocusEvent<HTMLInputElement>) => {
+  const el = e.currentTarget;
+  window.setTimeout(() => {
+    el.scrollIntoView({block: 'center', behavior: 'smooth'});
+  }, 120);
+};
+
 export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
   isOpen,
   initialStoreId,
@@ -37,6 +45,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
   const [category, setCategory] = useState<ItemCategory>('Tea');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(getTodayLocalDate());
+  const [showCalc, setShowCalc] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -54,6 +63,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
       setAmount('');
       setDate(getTodayLocalDate());
     }
+    setShowCalc(false);
     setError('');
   }, [isOpen, editingEntry, initialStoreId]);
 
@@ -66,6 +76,13 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
     if (!CATEGORIES_BY_STORE[nextStore].includes(category)) {
       setCategory(CATEGORIES_BY_STORE[nextStore][0]);
     }
+  };
+
+  const handleToggleCalc = () => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    setShowCalc((prev) => !prev);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -88,7 +105,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
       storeId,
       itemName: itemName.trim(),
       category,
-      amount: numericAmount,
+      amount: Math.round(numericAmount * 100) / 100,
       date,
     });
     onClose();
@@ -105,7 +122,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="expense-sheet-title"
-        className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
+        className="max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
 
@@ -175,6 +192,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
               id="expense-item-name"
               type="text"
               value={itemName}
+              onFocus={scrollFocusedIntoView}
               onChange={(e) => {
                 setItemName(e.target.value);
                 if (error) setError('');
@@ -184,50 +202,80 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
                   ? 'e.g., 2x Milk Tea, Singara, Smoke'
                   : 'e.g., Bread, Eggs, Cooking Oil'
               }
-              autoFocus
               className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3.5 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
             />
           </div>
 
           {/* Amount & Date */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="expense-amount" className="block text-xs font-semibold text-[#6E6256]">
-                Amount (৳)
-              </label>
-              <div className="relative mt-1.5">
-                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]">
-                  ৳
-                </span>
+          <div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <div className="flex items-center justify-between gap-1">
+                  <label htmlFor="expense-amount" className="block text-xs font-semibold text-[#6E6256]">
+                    Amount (৳)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleToggleCalc}
+                    aria-expanded={showCalc}
+                    className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                      showCalc
+                        ? 'bg-[#A14A1A] text-white'
+                        : 'text-[#A14A1A] hover:bg-[#A14A1A]/10'
+                    }`}
+                  >
+                    <Calculator className="h-3 w-3" />
+                    <span>{showCalc ? 'Hide' : 'Calc'}</span>
+                  </button>
+                </div>
+                <div className="relative mt-1.5">
+                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]">
+                    ৳
+                  </span>
+                  <input
+                    id="expense-amount"
+                    type="number"
+                    inputMode="decimal"
+                    step="any"
+                    min="0"
+                    value={amount}
+                    onFocus={scrollFocusedIntoView}
+                    onChange={(e) => {
+                      setAmount(e.target.value);
+                      if (error) setError('');
+                    }}
+                    placeholder="0"
+                    className="min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-sm font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="expense-date" className="block text-xs font-semibold text-[#6E6256]">
+                  Date
+                </label>
                 <input
-                  id="expense-amount"
-                  type="number"
-                  inputMode="decimal"
-                  step="any"
-                  min="0"
-                  value={amount}
-                  onChange={(e) => {
-                    setAmount(e.target.value);
-                    if (error) setError('');
-                  }}
-                  placeholder="0"
-                  className="min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-sm font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+                  id="expense-date"
+                  type="date"
+                  value={date}
+                  onFocus={scrollFocusedIntoView}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <label htmlFor="expense-date" className="block text-xs font-semibold text-[#6E6256]">
-                Date
-              </label>
-              <input
-                id="expense-date"
-                type="date"
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+            {showCalc && (
+              <InlineCalculator
+                initialAmount={amount}
+                accentTone="chai"
+                onApply={(val) => {
+                  setAmount(val);
+                  setShowCalc(false);
+                  if (error) setError('');
+                }}
               />
-            </div>
+            )}
           </div>
 
           {error && (

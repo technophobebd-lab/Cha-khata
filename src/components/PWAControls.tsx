@@ -37,7 +37,7 @@ export const PWAInstallButton: React.FC = () => {
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 p-0 backdrop-blur-xs sm:items-center sm:p-4">
-            <div className="w-full rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-6 shadow-xl sm:max-w-sm sm:rounded-2xl">
+            <div className="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-6 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-sm sm:rounded-2xl sm:p-6">
               <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
               <div className="flex items-start justify-between gap-4">
                 <h3 className="font-display text-lg font-semibold text-[#1F1915]">

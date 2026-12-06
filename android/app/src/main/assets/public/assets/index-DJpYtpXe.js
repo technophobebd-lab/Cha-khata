@@ -11445,8 +11445,8 @@ var import_client = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_dom_client_production();
 })))();
 var scriptRel = "modulepreload";
-var assetsURL = function(dep) {
-	return "/" + dep;
+var assetsURL = function(dep, importerUrl) {
+	return new URL(dep, importerUrl).href;
 };
 var seen = {};
 var failedCssLinks = {};
@@ -11569,9 +11569,9 @@ function registerSW(options = {}) {
 			wb = await __vitePreload(async () => {
 				const { Workbox } = await import("./workbox-window.prod.es5-CzJxx9q2.js");
 				return { Workbox };
-			}, []).then(({ Workbox }) => {
-				return new Workbox("/sw.js", {
-					scope: "/",
+			}, [], import.meta.url).then(({ Workbox }) => {
+				return new Workbox("./sw.js", {
+					scope: "./",
 					type: "classic"
 				});
 			}).catch((e) => {
@@ -11616,7 +11616,7 @@ function registerSW(options = {}) {
 				}
 			}
 			wb.register({ immediate }).then((r) => {
-				if (onRegisteredSW) onRegisteredSW("/sw.js", r);
+				if (onRegisteredSW) onRegisteredSW("./sw.js", r);
 				else onRegistered?.(r);
 			}).catch((e) => {
 				onRegisterError?.(e);
@@ -11731,6 +11731,64 @@ var Banknote = createLucideIcon("banknote", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Calculator = createLucideIcon("calculator", [
+	["rect", {
+		width: "16",
+		height: "20",
+		x: "4",
+		y: "2",
+		rx: "2",
+		key: "1nb95v"
+	}],
+	["line", {
+		x1: "8",
+		x2: "16",
+		y1: "6",
+		y2: "6",
+		key: "x4nwl0"
+	}],
+	["line", {
+		x1: "16",
+		x2: "16",
+		y1: "14",
+		y2: "18",
+		key: "wjye3r"
+	}],
+	["path", {
+		d: "M16 10h.01",
+		key: "1m94wz"
+	}],
+	["path", {
+		d: "M12 10h.01",
+		key: "1nrarc"
+	}],
+	["path", {
+		d: "M8 10h.01",
+		key: "19clt8"
+	}],
+	["path", {
+		d: "M12 14h.01",
+		key: "1etili"
+	}],
+	["path", {
+		d: "M8 14h.01",
+		key: "6423bh"
+	}],
+	["path", {
+		d: "M12 18h.01",
+		key: "mhygvu"
+	}],
+	["path", {
+		d: "M8 18h.01",
+		key: "lrp35t"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Check = createLucideIcon("check", [["path", {
 	d: "M20 6 9 17l-5-5",
 	key: "1gmf2c"
@@ -11837,6 +11895,26 @@ var Copy = createLucideIcon("copy", [["rect", {
 	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
 	key: "zix9uf"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Delete = createLucideIcon("delete", [
+	["path", {
+		d: "M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z",
+		key: "1yo7s0"
+	}],
+	["path", {
+		d: "m12 9 6 6",
+		key: "anjzzh"
+	}],
+	["path", {
+		d: "m18 9-6 6",
+		key: "1fp51s"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -12203,7 +12281,6 @@ var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 })))();
 var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, storeSummaries, onQuickPayStore }) => {
 	const hasDue = activeTotals.remainingDue > 0;
-	const hasAdvance = activeTotals.advanceCredit > 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": "Account Summary",
 		className: "space-y-4",
@@ -12246,18 +12323,17 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 						className: "text-xs font-medium text-[#6E6256]",
 						children: [
 							activeTotals.storeName,
-							" ·",
-							" ",
-							hasDue ? "Remaining Due" : hasAdvance ? "Advance Balance" : "Settled"
+							" · ",
+							hasDue ? "Remaining Due" : "Remaining Due (Settled)"
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mt-1.5 flex items-baseline gap-2.5",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: `font-mono text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl ${hasDue ? "text-[#991B1B]" : hasAdvance ? "text-[#166534]" : "text-[#1F1915]"}`,
-							children: hasAdvance ? formatTaka(activeTotals.advanceCredit) : formatTaka(activeTotals.remainingDue)
+							className: `font-mono text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl ${hasDue ? "text-[#991B1B]" : "text-[#166534]"}`,
+							children: formatTaka(activeTotals.remainingDue)
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: `text-xs font-semibold ${hasDue ? "text-[#991B1B]" : hasAdvance ? "text-[#166534]" : "text-[#6E6256]"}`,
-							children: hasDue ? "Due" : hasAdvance ? "Advance paid" : "All clear"
+							className: `text-xs font-semibold ${hasDue ? "text-[#991B1B]" : "text-[#166534]"}`,
+							children: hasDue ? "Due" : "All clear"
 						})]
 					})] }), activeStore !== "all" && hasDue && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
@@ -12314,13 +12390,15 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 					className: "mt-4 grid grid-cols-1 gap-2 border-t border-[#E6DDD0] pt-4 sm:grid-cols-2",
 					children: ["tea", "grocery"].map((sid) => {
 						const summary = storeSummaries[sid];
+						const StoreIcon = sid === "tea" ? Coffee : ShoppingBag;
+						const storeHasDue = summary.remainingDue > 0;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center justify-between gap-2 rounded-xl bg-[#F7F3EC]/80 px-3.5 py-2.5",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: () => onSelectStore(sid),
 								className: "flex min-h-[44px] flex-1 items-center gap-2.5 text-left",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(sid === "tea" ? Coffee : ShoppingBag, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StoreIcon, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-xs font-semibold text-[#1F1915]",
@@ -12335,13 +12413,13 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "text-right",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: `font-mono text-sm font-semibold tabular-nums ${summary.remainingDue > 0 ? "text-[#991B1B]" : summary.advanceCredit > 0 ? "text-[#166534]" : "text-[#1F1915]"}`,
-										children: summary.advanceCredit > 0 ? formatTaka(summary.advanceCredit) : formatTaka(summary.remainingDue)
+										className: `font-mono text-sm font-semibold tabular-nums ${storeHasDue ? "text-[#991B1B]" : "text-[#166534]"}`,
+										children: formatTaka(summary.remainingDue)
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-[11px] text-[#6E6256]",
-										children: summary.remainingDue > 0 ? "Due" : summary.advanceCredit > 0 ? "Advance" : "Paid"
+										children: storeHasDue ? "Due" : "Paid"
 									})]
-								}), summary.remainingDue > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								}), storeHasDue && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
 									onClick: () => onQuickPayStore(sid),
 									className: "min-h-[44px] rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 text-xs font-semibold text-[#166534] transition-colors hover:bg-[#EFE9DE]",
@@ -12460,13 +12538,282 @@ var CATEGORIES_BY_STORE = {
 	],
 	grocery: ["Grocery", "Snacks"]
 };
+// src/utils/calculator.ts
+var OPERATORS = /* @__PURE__ */ new Set([
+	"+",
+	"-",
+	"×",
+	"÷"
+]);
+function isOperator(char) {
+	return OPERATORS.has(char);
+}
+/**
+* Safely evaluates a basic arithmetic expression containing +, -, ×, ÷, and decimals.
+* Ignores a trailing operator for live preview (e.g., "15 + " -> 15).
+* Returns null if the expression is empty, invalid, or divides by zero.
+*/
+function evaluateExpression(rawExpr) {
+	const cleaned = rawExpr.replace(/\s+/g, "");
+	if (!cleaned) return null;
+	let expr = cleaned;
+	while (expr.length > 0 && (isOperator(expr[expr.length - 1]) || expr[expr.length - 1] === ".")) {
+		if (expr === "-") return null;
+		expr = expr.slice(0, -1);
+	}
+	if (!expr) return null;
+	const tokens = [];
+	let i = 0;
+	while (i < expr.length) {
+		const ch = expr[i];
+		if (ch === "-" && (tokens.length === 0 || typeof tokens[tokens.length - 1] === "string") || ch >= "0" && ch <= "9" || ch === ".") {
+			let numStr = ch;
+			i += 1;
+			while (i < expr.length && (expr[i] >= "0" && expr[i] <= "9" || expr[i] === ".")) {
+				numStr += expr[i];
+				i += 1;
+			}
+			const parsed = Number(numStr);
+			if (!Number.isFinite(parsed)) return null;
+			tokens.push(parsed);
+		} else if (isOperator(ch)) {
+			tokens.push(ch);
+			i += 1;
+		} else return null;
+	}
+	if (tokens.length === 0) return null;
+	if (typeof tokens[tokens.length - 1] === "string") tokens.pop();
+	if (tokens.length === 0) return null;
+	const highPrec = [];
+	let idx = 0;
+	while (idx < tokens.length) {
+		const token = tokens[idx];
+		if (token === "×" || token === "÷") {
+			const left = highPrec.pop();
+			const right = tokens[idx + 1];
+			if (typeof left !== "number" || typeof right !== "number") return null;
+			if (token === "÷" && right === 0) return null;
+			highPrec.push(token === "×" ? left * right : left / right);
+			idx += 2;
+		} else {
+			highPrec.push(token);
+			idx += 1;
+		}
+	}
+	let result = highPrec[0];
+	if (typeof result !== "number") return null;
+	for (let j = 1; j < highPrec.length; j += 2) {
+		const op = highPrec[j];
+		const right = highPrec[j + 1];
+		if (typeof right !== "number") return null;
+		if (op === "+") result += right;
+		else if (op === "-") result -= right;
+	}
+	if (!Number.isFinite(result)) return null;
+	return Math.round(result * 100) / 100;
+}
+function formatExpressionDisplay(expr) {
+	return expr.replace(/([+\-×÷])/g, " $1 ").replace(/\s+/g, " ").trim();
+}
+// src/components/InlineCalculator.tsx
+var InlineCalculator = ({ initialAmount, accentTone = "chai", maxAllowed, onApply }) => {
+	const [expression, setExpression] = (0, import_react.useState)(() => {
+		const num = parseFloat(initialAmount);
+		return Number.isFinite(num) && num > 0 ? String(num) : "";
+	});
+	(0, import_react.useEffect)(() => {
+		if (!expression && initialAmount) {
+			const num = parseFloat(initialAmount);
+			if (Number.isFinite(num) && num > 0) setExpression(String(num));
+		}
+	}, [initialAmount, expression]);
+	const evaluated = evaluateExpression(expression);
+	const hasOperator = /[+\-×÷]/.test(expression.slice(1));
+	const exceedsMax = typeof maxAllowed === "number" && evaluated !== null && evaluated > maxAllowed;
+	const canApply = evaluated !== null && evaluated > 0 && !exceedsMax;
+	const appendDigit = (digit) => {
+		setExpression((prev) => {
+			if (prev === "0" && digit !== ".") return digit;
+			return prev + digit;
+		});
+	};
+	const appendDecimal = () => {
+		setExpression((prev) => {
+			if (!prev || isOperator(prev[prev.length - 1])) return `${prev}0.`;
+			const parts = prev.split(/[+\-×÷]/);
+			if ((parts[parts.length - 1] ?? "").includes(".")) return prev;
+			return `${prev}.`;
+		});
+	};
+	const appendOperator = (op) => {
+		setExpression((prev) => {
+			if (!prev) return "";
+			const last = prev[prev.length - 1];
+			if (isOperator(last)) return prev.slice(0, -1) + op;
+			if (last === ".") return prev.slice(0, -1) + op;
+			return prev + op;
+		});
+	};
+	const handleClear = () => {
+		setExpression("");
+	};
+	const handleBackspace = () => {
+		setExpression((prev) => prev.slice(0, -1));
+	};
+	const handleEqualsOrApply = () => {
+		if (evaluated === null || evaluated <= 0) return;
+		const rounded = Math.round(evaluated * 100) / 100;
+		const strVal = String(rounded);
+		setExpression(strVal);
+		onApply(strVal);
+	};
+	const accentBg = accentTone === "sage" ? "bg-[#166534] hover:bg-[#14532D]" : "bg-[#A14A1A] hover:bg-[#873B12]";
+	const accentText = accentTone === "sage" ? "text-[#166534]" : "text-[#A14A1A]";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "mt-2 rounded-2xl border border-[#E6DDD0] bg-[#F7F3EC] p-3",
+		"aria-label": "Inline Amount Calculator",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mb-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0 flex-1",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "truncate font-mono text-xs text-[#6E6256] tabular-nums",
+						children: expression ? formatExpressionDisplay(expression) : "Tap numbers, e.g. 15 + 20"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-0.5 font-mono text-sm font-semibold text-[#1F1915] tabular-nums",
+						children: evaluated !== null ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [hasOperator ? "= " : "", formatTaka(evaluated)] }) : expression ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-xs font-normal text-[#991B1B]",
+							children: "Invalid expression"
+						}) : "৳0"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					disabled: !canApply,
+					onClick: handleEqualsOrApply,
+					className: `inline-flex min-h-[38px] shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40 ${accentBg}`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Use ", evaluated !== null && evaluated > 0 ? formatTaka(evaluated) : ""] })]
+				})]
+			}),
+			exceedsMax && typeof maxAllowed === "number" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "mb-2 text-[11px] font-medium text-[#991B1B]",
+				children: [
+					"Calculated amount exceeds remaining due (",
+					formatTaka(maxAllowed),
+					")."
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: handleClear,
+						className: "min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] text-[#991B1B] transition-transform active:scale-[0.96]",
+						children: "C"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: handleBackspace,
+						"aria-label": "Backspace",
+						className: "flex min-h-[42px] items-center justify-center rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Delete, { className: "h-4 w-4" })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendOperator("÷"),
+						className: `min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] ${accentText} transition-transform active:scale-[0.96]`,
+						children: "÷"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendOperator("×"),
+						className: `min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] ${accentText} transition-transform active:scale-[0.96]`,
+						children: "×"
+					}),
+					[
+						"7",
+						"8",
+						"9"
+					].map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendDigit(d),
+						className: "min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: d
+					}, d)),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendOperator("-"),
+						className: `min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] ${accentText} transition-transform active:scale-[0.96]`,
+						children: "-"
+					}),
+					[
+						"4",
+						"5",
+						"6"
+					].map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendDigit(d),
+						className: "min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: d
+					}, d)),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendOperator("+"),
+						className: `min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#EFE9DE] ${accentText} transition-transform active:scale-[0.96]`,
+						children: "+"
+					}),
+					[
+						"1",
+						"2",
+						"3"
+					].map((d) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendDigit(d),
+						className: "min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: d
+					}, d)),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: handleEqualsOrApply,
+						className: `row-span-2 flex min-h-[42px] items-center justify-center rounded-xl text-base text-white transition-transform active:scale-[0.96] ${accentBg}`,
+						"aria-label": "Calculate and apply",
+						children: "="
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => appendDigit("0"),
+						className: "col-span-2 min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: "0"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: appendDecimal,
+						className: "min-h-[42px] rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-[#1F1915] transition-transform active:scale-[0.96]",
+						children: "."
+					})
+				]
+			})
+		]
+	});
+};
 // src/components/ExpenseSheet.tsx
+var scrollFocusedIntoView$2 = (e) => {
+	const el = e.currentTarget;
+	window.setTimeout(() => {
+		el.scrollIntoView({
+			block: "center",
+			behavior: "smooth"
+		});
+	}, 120);
+};
 var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onSave }) => {
 	const [storeId, setStoreId] = (0, import_react.useState)(initialStoreId);
 	const [itemName, setItemName] = (0, import_react.useState)("");
 	const [category, setCategory] = (0, import_react.useState)("Tea");
 	const [amount, setAmount] = (0, import_react.useState)("");
 	const [date, setDate] = (0, import_react.useState)(getTodayLocalDate());
+	const [showCalc, setShowCalc] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
 	(0, import_react.useEffect)(() => {
 		if (!isOpen) return;
@@ -12483,6 +12830,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 			setAmount("");
 			setDate(getTodayLocalDate());
 		}
+		setShowCalc(false);
 		setError("");
 	}, [
 		isOpen,
@@ -12494,6 +12842,10 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 	const handleStoreChange = (nextStore) => {
 		setStoreId(nextStore);
 		if (!CATEGORIES_BY_STORE[nextStore].includes(category)) setCategory(CATEGORIES_BY_STORE[nextStore][0]);
+	};
+	const handleToggleCalc = () => {
+		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+		setShowCalc((prev) => !prev);
 	};
 	const handleSubmit = (e) => {
 		e.preventDefault();
@@ -12514,7 +12866,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 			storeId,
 			itemName: itemName.trim(),
 			category,
-			amount: numericAmount,
+			amount: Math.round(numericAmount * 100) / 100,
 			date
 		});
 		onClose();
@@ -12528,7 +12880,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "expense-sheet-title",
-			className: "max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
+			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -12581,20 +12933,29 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 							id: "expense-item-name",
 							type: "text",
 							value: itemName,
+							onFocus: scrollFocusedIntoView$2,
 							onChange: (e) => {
 								setItemName(e.target.value);
 								if (error) setError("");
 							},
 							placeholder: storeId === "tea" ? "e.g., 2x Milk Tea, Singara, Smoke" : "e.g., Bread, Eggs, Cooking Oil",
-							autoFocus: true,
 							className: "mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3.5 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
 						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "grid grid-cols-2 gap-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "expense-amount",
-								className: "block text-xs font-semibold text-[#6E6256]",
-								children: "Amount (৳)"
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "expense-amount",
+									className: "block text-xs font-semibold text-[#6E6256]",
+									children: "Amount (৳)"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: handleToggleCalc,
+									"aria-expanded": showCalc,
+									className: `inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-semibold transition-colors ${showCalc ? "bg-[#A14A1A] text-white" : "text-[#A14A1A] hover:bg-[#A14A1A]/10"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calculator, { className: "h-3 w-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: showCalc ? "Hide" : "Calc" })]
+								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "relative mt-1.5",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -12607,6 +12968,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 									step: "any",
 									min: "0",
 									value: amount,
+									onFocus: scrollFocusedIntoView$2,
 									onChange: (e) => {
 										setAmount(e.target.value);
 										if (error) setError("");
@@ -12622,10 +12984,19 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 								id: "expense-date",
 								type: "date",
 								value: date,
+								onFocus: scrollFocusedIntoView$2,
 								onChange: (e) => setDate(e.target.value),
 								className: "mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
 							})] })]
-						}),
+						}), showCalc && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InlineCalculator, {
+							initialAmount: amount,
+							accentTone: "chai",
+							onApply: (val) => {
+								setAmount(val);
+								setShowCalc(false);
+								if (error) setError("");
+							}
+						})] }),
 						error && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							role: "alert",
 							className: "text-xs font-medium text-[#991B1B]",
@@ -12878,7 +13249,16 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 	});
 };
 // src/components/ManageSheet.tsx
-var LOGO_SRC$1 = "/icon.svg";
+var LOGO_SRC$1 = "./icon.svg";
+var scrollFocusedIntoView$1 = (e) => {
+	const el = e.currentTarget;
+	window.setTimeout(() => {
+		el.scrollIntoView({
+			block: "center",
+			behavior: "smooth"
+		});
+	}, 120);
+};
 var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onExportBackup, onImportBackup }) => {
 	const [teaName, setTeaName] = (0, import_react.useState)(stores.tea.name);
 	const [groceryName, setGroceryName] = (0, import_react.useState)(stores.grocery.name);
@@ -12958,7 +13338,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "manage-sheet-title",
-			className: "max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6",
+			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -13009,6 +13389,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 								id: "tea-store-name",
 								type: "text",
 								value: teaName,
+								onFocus: scrollFocusedIntoView$1,
 								onChange: (e) => setTeaName(e.target.value),
 								onBlur: () => onUpdateStoreName("tea", teaName),
 								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
@@ -13020,6 +13401,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 								id: "grocery-store-name",
 								type: "text",
 								value: groceryName,
+								onFocus: scrollFocusedIntoView$1,
 								onChange: (e) => setGroceryName(e.target.value),
 								onBlur: () => onUpdateStoreName("grocery", groceryName),
 								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
@@ -13059,6 +13441,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 													type: "text",
 													value: newLabel,
+													onFocus: scrollFocusedIntoView$1,
 													onChange: (e) => {
 														setNewLabel(e.target.value);
 														if (presetError) setPresetError("");
@@ -13068,6 +13451,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 												}),
 												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 													value: newCategory,
+													onFocus: scrollFocusedIntoView$1,
 													onChange: (e) => setNewCategory(e.target.value),
 													className: "min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none",
 													children: CATEGORIES_BY_STORE[newStoreId].map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
@@ -13083,6 +13467,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, onClose, onUpdateStore
 														step: "any",
 														min: "0",
 														value: newPrice,
+														onFocus: scrollFocusedIntoView$1,
 														onChange: (e) => {
 															setNewPrice(e.target.value);
 															if (presetError) setPresetError("");
@@ -13343,7 +13728,7 @@ var PWAInstallButton = () => {
 	}), showIOSGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 p-0 backdrop-blur-xs sm:items-center sm:p-4",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "w-full rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-6 shadow-xl sm:max-w-sm sm:rounded-2xl",
+			className: "max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-6 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-sm sm:rounded-2xl sm:p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-4 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -13387,11 +13772,21 @@ var OfflineIndicator = () => {
 	});
 };
 // src/components/PaymentSheet.tsx
+var scrollFocusedIntoView = (e) => {
+	const el = e.currentTarget;
+	window.setTimeout(() => {
+		el.scrollIntoView({
+			block: "center",
+			behavior: "smooth"
+		});
+	}, 120);
+};
 var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummaries, onClose, onSave }) => {
 	const [storeId, setStoreId] = (0, import_react.useState)(initialStoreId);
 	const [amount, setAmount] = (0, import_react.useState)("");
 	const [date, setDate] = (0, import_react.useState)(getTodayLocalDate());
 	const [note, setNote] = (0, import_react.useState)("");
+	const [showCalc, setShowCalc] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
 	(0, import_react.useEffect)(() => {
 		if (!isOpen) return;
@@ -13406,6 +13801,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 			setDate(getTodayLocalDate());
 			setNote("");
 		}
+		setShowCalc(false);
 		setError("");
 	}, [
 		isOpen,
@@ -13414,14 +13810,27 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 	]);
 	if (!isOpen) return null;
 	const currentSummary = storeSummaries[storeId];
-	const baseDue = editingEntry && editingEntry.storeId === storeId ? Math.max(0, currentSummary.netBalance + editingEntry.amount) : Math.max(0, currentSummary.netBalance);
+	const baseDue = editingEntry && editingEntry.storeId === storeId ? Math.max(0, currentSummary.remainingDue + editingEntry.amount) : currentSummary.remainingDue;
 	const parsedAmount = parseFloat(amount);
 	const validPayAmount = Number.isFinite(parsedAmount) && parsedAmount > 0 ? parsedAmount : 0;
-	const projectedBalance = (editingEntry && editingEntry.storeId === storeId ? currentSummary.netBalance + editingEntry.amount : currentSummary.netBalance) - validPayAmount;
+	const exceedsDue = validPayAmount > baseDue;
+	const remainingAfter = Math.max(0, Math.round((baseDue - validPayAmount) * 100) / 100);
+	const handleToggleCalc = () => {
+		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+		setShowCalc((prev) => !prev);
+	};
 	const handleSubmit = (e) => {
 		e.preventDefault();
+		if (baseDue <= 0) {
+			setError(`${stores[storeId].name} has no remaining due to pay.`);
+			return;
+		}
 		if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
 			setError("Please enter a valid payment amount greater than ৳0.");
+			return;
+		}
+		if (parsedAmount > baseDue) {
+			setError(`Payment cannot exceed remaining due (${formatTaka(baseDue)}).`);
 			return;
 		}
 		if (!date) {
@@ -13430,7 +13839,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 		}
 		onSave({
 			storeId,
-			amount: parsedAmount,
+			amount: Math.round(parsedAmount * 100) / 100,
 			date,
 			note: note.trim()
 		});
@@ -13445,7 +13854,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "payment-sheet-title",
-			className: "max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
+			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -13472,10 +13881,13 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "mt-1.5 grid grid-cols-2 gap-2",
 							children: ["tea", "grocery"].map((sid) => {
-								const due = storeSummaries[sid].remainingDue;
+								const due = editingEntry && editingEntry.storeId === sid ? Math.max(0, storeSummaries[sid].remainingDue + editingEntry.amount) : storeSummaries[sid].remainingDue;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
-									onClick: () => setStoreId(sid),
+									onClick: () => {
+										setStoreId(sid);
+										setError("");
+									},
 									className: `min-h-[52px] rounded-xl border px-3 py-2 text-left transition-colors ${storeId === sid ? "border-[#166534] bg-[#166534]/8 text-[#1F1915]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-xs font-semibold",
@@ -13489,11 +13901,20 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-									htmlFor: "payment-amount",
-									className: "text-xs font-semibold text-[#6E6256]",
-									children: "Payment Amount (৳)"
+								className: "flex flex-wrap items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+										htmlFor: "payment-amount",
+										className: "text-xs font-semibold text-[#6E6256]",
+										children: "Payment Amount (৳)"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: handleToggleCalc,
+										"aria-expanded": showCalc,
+										className: `inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold transition-colors ${showCalc ? "bg-[#166534] text-white" : "text-[#166534] hover:bg-[#166534]/10"}`,
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calculator, { className: "h-3 w-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: showCalc ? "Hide Calc" : "Calculator" })]
+									})]
 								}), baseDue > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									type: "button",
 									onClick: () => {
@@ -13519,15 +13940,26 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 									inputMode: "decimal",
 									step: "any",
 									min: "0",
+									max: baseDue > 0 ? baseDue : void 0,
 									value: amount,
+									onFocus: scrollFocusedIntoView,
 									onChange: (e) => {
 										setAmount(e.target.value);
 										if (error) setError("");
 									},
 									placeholder: "0",
-									autoFocus: true,
 									className: "min-h-[50px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-lg font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
 								})]
+							}),
+							showCalc && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InlineCalculator, {
+								initialAmount: amount,
+								accentTone: "sage",
+								maxAllowed: baseDue,
+								onApply: (val) => {
+									setAmount(val);
+									setShowCalc(false);
+									if (error) setError("");
+								}
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "mt-2 flex gap-2",
@@ -13536,15 +13968,20 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 									100,
 									200,
 									500
-								].map((quickVal) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => {
-										setAmount(String((parseFloat(amount) || 0) + quickVal));
-										setError("");
-									},
-									className: "min-h-[40px] flex-1 rounded-lg border border-[#E6DDD0] bg-[#F7F3EC]/70 font-mono text-xs font-medium text-[#1F1915] transition-colors hover:bg-[#EFE9DE]",
-									children: ["+৳", quickVal]
-								}, quickVal))
+								].map((quickVal) => {
+									const current = parseFloat(amount) || 0;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: baseDue <= 0 || current >= baseDue,
+										onClick: () => {
+											const next = Math.min(baseDue, Math.round((current + quickVal) * 100) / 100);
+											setAmount(String(next));
+											setError("");
+										},
+										className: "min-h-[40px] flex-1 rounded-lg border border-[#E6DDD0] bg-[#F7F3EC]/70 font-mono text-xs font-medium text-[#1F1915] transition-colors hover:bg-[#EFE9DE] disabled:cursor-not-allowed disabled:opacity-40",
+										children: ["+৳", quickVal]
+									}, quickVal);
+								})
 							})
 						] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -13552,23 +13989,23 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "flex items-center justify-between text-[#6E6256]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Current Balance" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Current Due" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 										className: "font-mono font-medium text-[#1F1915] tabular-nums",
-										children: [formatTaka(baseDue), " due"]
+										children: formatTaka(baseDue)
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "mt-1.5 flex items-center justify-between text-[#166534]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Payment Now" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Paying Now" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "font-mono font-semibold tabular-nums",
 										children: ["-", formatTaka(validPayAmount)]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "mt-2 flex items-center justify-between border-t border-[#E6DDD0] pt-2 font-semibold text-[#1F1915]",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: projectedBalance > 0 ? "Remaining Due After Payment" : projectedBalance < 0 ? "Advance Credit After Payment" : "Balance After Payment" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `font-mono text-sm tabular-nums ${projectedBalance > 0 ? "text-[#991B1B]" : "text-[#166534]"}`,
-										children: projectedBalance < 0 ? `${formatTaka(Math.abs(projectedBalance))} advance` : formatTaka(Math.max(0, projectedBalance))
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Remaining Due After Payment" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: `font-mono text-sm tabular-nums ${exceedsDue ? "text-[#991B1B]" : remainingAfter > 0 ? "text-[#991B1B]" : "text-[#166534]"}`,
+										children: exceedsDue ? "Exceeds due" : formatTaka(remainingAfter)
 									})]
 								})
 							]
@@ -13583,6 +14020,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 								id: "payment-date",
 								type: "date",
 								value: date,
+								onFocus: scrollFocusedIntoView,
 								onChange: (e) => setDate(e.target.value),
 								className: "mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
 							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
@@ -13593,6 +14031,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 								id: "payment-note",
 								type: "text",
 								value: note,
+								onFocus: scrollFocusedIntoView,
 								onChange: (e) => setNote(e.target.value),
 								placeholder: "Cash / bKash",
 								className: "mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
@@ -13612,7 +14051,8 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 								children: "Cancel"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "submit",
-								className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99]",
+								disabled: baseDue <= 0 || exceedsDue,
+								className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
 								children: editingEntry ? "Update Payment" : "Save Payment"
 							})]
 						})
@@ -13771,15 +14211,15 @@ function useLedgerStore() {
 		if (filter === "grocery") return storeSummaries.grocery;
 		const totalPurchased = storeSummaries.tea.totalPurchased + storeSummaries.grocery.totalPurchased;
 		const totalPaid = storeSummaries.tea.totalPaid + storeSummaries.grocery.totalPaid;
-		const netBalance = totalPurchased - totalPaid;
+		const remainingDue = storeSummaries.tea.remainingDue + storeSummaries.grocery.remainingDue;
 		return {
 			storeId: "all",
 			storeName: "All Stores",
 			totalPurchased,
 			totalPaid,
-			netBalance,
-			remainingDue: Math.max(0, netBalance),
-			advanceCredit: Math.max(0, -netBalance),
+			netBalance: totalPurchased - totalPaid,
+			remainingDue,
+			advanceCredit: 0,
 			purchaseCount: storeSummaries.tea.purchaseCount + storeSummaries.grocery.purchaseCount,
 			paymentCount: storeSummaries.tea.paymentCount + storeSummaries.grocery.paymentCount
 		};
@@ -13949,7 +14389,7 @@ function useLedgerStore() {
 	const exportBackup = (0, import_react.useCallback)(() => {
 		const payload = {
 			app: "ChaKhata",
-			version: "2.0.0",
+			version: "3.0.0",
 			exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
 			stores: state.stores,
 			entries: state.entries,
@@ -13959,7 +14399,7 @@ function useLedgerStore() {
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement("a");
 		a.href = url;
-		a.download = `chakhata-v2-backup-${getTodayLocalDate()}.json`;
+		a.download = `chakhata-v3-backup-${getTodayLocalDate()}.json`;
 		document.body.appendChild(a);
 		a.click();
 		document.body.removeChild(a);
@@ -13998,7 +14438,7 @@ function useLedgerStore() {
 		}
 	}, []);
 	return {
-		appVersion: "2.0.0",
+		appVersion: "3.0.0",
 		stores: state.stores,
 		entries: state.entries,
 		presets: state.presets,
@@ -14025,17 +14465,51 @@ function useLedgerStore() {
 * @license
 * SPDX-License-Identifier: Apache-2.0
 */
-var LOGO_SRC = "/icon.svg";
+var LOGO_SRC = "./icon.svg";
+function isTextInputElement(target) {
+	if (!(target instanceof HTMLElement)) return false;
+	if (target.tagName === "TEXTAREA" || target.tagName === "SELECT") return true;
+	if (target.tagName === "INPUT") {
+		const inputType = target.type;
+		return ![
+			"button",
+			"submit",
+			"reset",
+			"checkbox",
+			"radio",
+			"file"
+		].includes(inputType);
+	}
+	return target.isContentEditable;
+}
 function App() {
 	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, exportBackup, importBackup } = useLedgerStore();
 	const [activeStore, setActiveStore] = (0, import_react.useState)("all");
 	const [logoError, setLogoError] = (0, import_react.useState)(false);
+	const [isInputFocused, setIsInputFocused] = (0, import_react.useState)(false);
 	const [expenseSheetOpen, setExpenseSheetOpen] = (0, import_react.useState)(false);
 	const [editingPurchase, setEditingPurchase] = (0, import_react.useState)(null);
 	const [paymentSheetOpen, setPaymentSheetOpen] = (0, import_react.useState)(false);
 	const [paymentTargetStore, setPaymentTargetStore] = (0, import_react.useState)("tea");
 	const [editingPayment, setEditingPayment] = (0, import_react.useState)(null);
 	const [manageSheetOpen, setManageSheetOpen] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		const handleFocusIn = (e) => {
+			if (isTextInputElement(e.target)) setIsInputFocused(true);
+		};
+		const handleFocusOut = () => {
+			window.setTimeout(() => {
+				setIsInputFocused(isTextInputElement(document.activeElement));
+			}, 60);
+		};
+		document.addEventListener("focusin", handleFocusIn);
+		document.addEventListener("focusout", handleFocusOut);
+		return () => {
+			document.removeEventListener("focusin", handleFocusIn);
+			document.removeEventListener("focusout", handleFocusOut);
+		};
+	}, []);
+	const hideBottomBar = expenseSheetOpen || paymentSheetOpen || manageSheetOpen || isInputFocused;
 	const activeTotals = getFilteredTotals(activeStore);
 	const defaultStoreForNewEntry = activeStore === "grocery" ? "grocery" : "tea";
 	const preferredPayStore = activeStore !== "all" ? activeStore : storeSummaries.grocery.remainingDue > storeSummaries.tea.remainingDue ? "grocery" : "tea";
@@ -14058,12 +14532,12 @@ function App() {
 		setPaymentSheetOpen(true);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-h-dvh bg-[#F7F3EC] text-[#1F1915]",
+		className: "min-h-[100dvh] bg-[#F7F3EC] text-[#1F1915]",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-				className: "border-b border-[#E6DDD0] bg-[#FFFEFB]/90",
+				className: "sticky top-0 z-30 border-b border-[#E6DDD0] bg-[#FFFEFB]/95 pt-safe pb-3 backdrop-blur-md",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6",
+					className: "mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2.5 shrink-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -14094,7 +14568,7 @@ function App() {
 				})
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
-				className: "mx-auto max-w-5xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10",
+				className: "mx-auto max-w-5xl px-4 pb-main-safe pt-5 sm:px-6 lg:pb-10",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14152,7 +14626,7 @@ function App() {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			!hideBottomBar && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "fixed bottom-0 left-0 right-0 z-30 border-t border-[#E6DDD0] bg-[#FFFEFB]/95 px-4 pt-2.5 pb-safe backdrop-blur-md lg:hidden",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mx-auto grid max-w-lg grid-cols-2 gap-2.5",
@@ -14171,7 +14645,7 @@ function App() {
 			}),
 			toast && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				role: "status",
-				className: "fixed bottom-24 left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-[#1F1915]/15 bg-[#1F1915] px-4 py-3 text-xs font-medium text-white shadow-lg lg:bottom-6 lg:left-auto lg:right-6",
+				className: `fixed left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-[#1F1915]/15 bg-[#1F1915] px-4 py-3 text-xs font-medium text-white shadow-lg lg:bottom-6 lg:left-auto lg:right-6 ${hideBottomBar ? "bottom-4" : "bottom-24"}`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "truncate",
 					children: toast.message
@@ -14241,5 +14715,19 @@ function App() {
 	});
 }
 // src/main.tsx
-registerSW({ immediate: true });
+if ("serviceWorker" in navigator) {
+	let refreshing = false;
+	navigator.serviceWorker.addEventListener("controllerchange", () => {
+		if (refreshing) return;
+		refreshing = true;
+		window.location.reload();
+	});
+}
+registerSW({
+	immediate: true,
+	onRegisteredSW(_swUrl, registration) {
+		if (!registration) return;
+		registration.update().catch(() => {});
+	}
+});
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));

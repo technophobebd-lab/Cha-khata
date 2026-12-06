@@ -29,7 +29,6 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
   onQuickPayStore,
 }) => {
   const hasDue = activeTotals.remainingDue > 0;
-  const hasAdvance = activeTotals.advanceCredit > 0;
 
   return (
     <section aria-label="Account Summary" className="space-y-4">
@@ -85,25 +84,22 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-medium text-[#6E6256]">
-              {activeTotals.storeName} ·{' '}
-              {hasDue ? 'Remaining Due' : hasAdvance ? 'Advance Balance' : 'Settled'}
+              {activeTotals.storeName} · {hasDue ? 'Remaining Due' : 'Remaining Due (Settled)'}
             </p>
             <div className="mt-1.5 flex items-baseline gap-2.5">
               <span
                 className={`font-mono text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl ${
-                  hasDue ? 'text-[#991B1B]' : hasAdvance ? 'text-[#166534]' : 'text-[#1F1915]'
+                  hasDue ? 'text-[#991B1B]' : 'text-[#166534]'
                 }`}
               >
-                {hasAdvance
-                  ? formatTaka(activeTotals.advanceCredit)
-                  : formatTaka(activeTotals.remainingDue)}
+                {formatTaka(activeTotals.remainingDue)}
               </span>
               <span
                 className={`text-xs font-semibold ${
-                  hasDue ? 'text-[#991B1B]' : hasAdvance ? 'text-[#166534]' : 'text-[#6E6256]'
+                  hasDue ? 'text-[#991B1B]' : 'text-[#166534]'
                 }`}
               >
-                {hasDue ? 'Due' : hasAdvance ? 'Advance paid' : 'All clear'}
+                {hasDue ? 'Due' : 'All clear'}
               </span>
             </div>
           </div>
@@ -147,6 +143,7 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
             {(['tea', 'grocery'] as StoreId[]).map((sid) => {
               const summary = storeSummaries[sid];
               const StoreIcon = sid === 'tea' ? Coffee : ShoppingBag;
+              const storeHasDue = summary.remainingDue > 0;
               return (
                 <div
                   key={sid}
@@ -171,26 +168,16 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
                     <div className="text-right">
                       <p
                         className={`font-mono text-sm font-semibold tabular-nums ${
-                          summary.remainingDue > 0
-                            ? 'text-[#991B1B]'
-                            : summary.advanceCredit > 0
-                              ? 'text-[#166534]'
-                              : 'text-[#1F1915]'
+                          storeHasDue ? 'text-[#991B1B]' : 'text-[#166534]'
                         }`}
                       >
-                        {summary.advanceCredit > 0
-                          ? formatTaka(summary.advanceCredit)
-                          : formatTaka(summary.remainingDue)}
+                        {formatTaka(summary.remainingDue)}
                       </p>
                       <p className="text-[11px] text-[#6E6256]">
-                        {summary.remainingDue > 0
-                          ? 'Due'
-                          : summary.advanceCredit > 0
-                            ? 'Advance'
-                            : 'Paid'}
+                        {storeHasDue ? 'Due' : 'Paid'}
                       </p>
                     </div>
-                    {summary.remainingDue > 0 && (
+                    {storeHasDue && (
                       <button
                         type="button"
                         onClick={() => onQuickPayStore(sid)}

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {Banknote, Plus, Settings2, X} from 'lucide-react';
 import {DashboardSummary} from './components/DashboardSummary';
 import {ExpenseSheet} from './components/ExpenseSheet';
@@ -15,7 +15,17 @@ import {QuickTapPanel} from './components/QuickTapPanel';
 import {useLedgerStore} from './hooks/useLedgerStore';
 import {PaymentEntry, PurchaseEntry, QuickPreset, StoreFilter, StoreId} from './types/ledger';
 
-const LOGO_SRC = '/icon.svg';
+const LOGO_SRC = './icon.svg';
+
+function isTextInputElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return true;
+  if (target.tagName === 'INPUT') {
+    const inputType = (target as HTMLInputElement).type;
+    return !['button', 'submit', 'reset', 'checkbox', 'radio', 'file'].includes(inputType);
+  }
+  return target.isContentEditable;
+}
 
 export default function App() {
   const {
@@ -43,6 +53,7 @@ export default function App() {
 
   const [activeStore, setActiveStore] = useState<StoreFilter>('all');
   const [logoError, setLogoError] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
 
   const [expenseSheetOpen, setExpenseSheetOpen] = useState(false);
   const [editingPurchase, setEditingPurchase] = useState<PurchaseEntry | null>(null);
@@ -52,6 +63,28 @@ export default function App() {
   const [editingPayment, setEditingPayment] = useState<PaymentEntry | null>(null);
 
   const [manageSheetOpen, setManageSheetOpen] = useState(false);
+
+  useEffect(() => {
+    const handleFocusIn = (e: FocusEvent) => {
+      if (isTextInputElement(e.target)) {
+        setIsInputFocused(true);
+      }
+    };
+    const handleFocusOut = () => {
+      window.setTimeout(() => {
+        setIsInputFocused(isTextInputElement(document.activeElement));
+      }, 60);
+    };
+    document.addEventListener('focusin', handleFocusIn);
+    document.addEventListener('focusout', handleFocusOut);
+    return () => {
+      document.removeEventListener('focusin', handleFocusIn);
+      document.removeEventListener('focusout', handleFocusOut);
+    };
+  }, []);
+
+  const anyModalOpen = expenseSheetOpen || paymentSheetOpen || manageSheetOpen;
+  const hideBottomBar = anyModalOpen || isInputFocused;
 
   const activeTotals = getFilteredTotals(activeStore);
 
@@ -87,10 +120,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F7F3EC] text-[#1F1915]">
-      {/* Compact Non-Sticky Top Bar */}
-      <header className="border-b border-[#E6DDD0] bg-[#FFFEFB]/90">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <div className="min-h-[100dvh] bg-[#F7F3EC] text-[#1F1915]">
+      {/* Safe-Area Sticky Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#E6DDD0] bg-[#FFFEFB]/95 pt-safe pb-3 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-2.5 shrink-0">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]">
               {!logoError ? (
@@ -124,8 +157,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Responsive Content */}
-      <main className="mx-auto max-w-5xl px-4 pb-28 pt-5 sm:px-6 lg:pb-10">
+      {/* Main Responsive Content with Safe Bottom Clearance */}
+      <main className="mx-auto max-w-5xl px-4 pb-main-safe pt-5 sm:px-6 lg:pb-10">
         <OfflineIndicator />
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
@@ -192,33 +225,37 @@ export default function App() {
         </div>
       </main>
 
-      {/* Mobile Bottom Thumb-Zone Action Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#E6DDD0] bg-[#FFFEFB]/95 px-4 pt-2.5 pb-safe backdrop-blur-md lg:hidden">
-        <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={handleOpenNewExpense}
-            className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.98] whitespace-nowrap"
-          >
-            <Plus className="h-4 w-4 shrink-0" />
-            <span>Add Expense</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleOpenPayment()}
-            className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.98] whitespace-nowrap"
-          >
-            <Banknote className="h-4 w-4 shrink-0" />
-            <span>Pay Due</span>
-          </button>
+      {/* Mobile Bottom Thumb-Zone Action Bar (hidden when modal open or input focused) */}
+      {!hideBottomBar && (
+        <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#E6DDD0] bg-[#FFFEFB]/95 px-4 pt-2.5 pb-safe backdrop-blur-md lg:hidden">
+          <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={handleOpenNewExpense}
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.98] whitespace-nowrap"
+            >
+              <Plus className="h-4 w-4 shrink-0" />
+              <span>Add Expense</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenPayment()}
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.98] whitespace-nowrap"
+            >
+              <Banknote className="h-4 w-4 shrink-0" />
+              <span>Pay Due</span>
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Undo / Confirmation Toast */}
       {toast && (
         <div
           role="status"
-          className="fixed bottom-24 left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-[#1F1915]/15 bg-[#1F1915] px-4 py-3 text-xs font-medium text-white shadow-lg lg:bottom-6 lg:left-auto lg:right-6"
+          className={`fixed left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-[#1F1915]/15 bg-[#1F1915] px-4 py-3 text-xs font-medium text-white shadow-lg lg:bottom-6 lg:left-auto lg:right-6 ${
+            hideBottomBar ? 'bottom-4' : 'bottom-24'
+          }`}
         >
           <span className="truncate">{toast.message}</span>
           <div className="flex items-center gap-2 shrink-0">

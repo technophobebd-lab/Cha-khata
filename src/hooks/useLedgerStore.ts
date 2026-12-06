@@ -128,6 +128,7 @@ export function useLedgerStore() {
 
       const totalPurchased = storeSummaries.tea.totalPurchased + storeSummaries.grocery.totalPurchased;
       const totalPaid = storeSummaries.tea.totalPaid + storeSummaries.grocery.totalPaid;
+      const remainingDue = storeSummaries.tea.remainingDue + storeSummaries.grocery.remainingDue;
       const netBalance = totalPurchased - totalPaid;
 
       return {
@@ -136,8 +137,8 @@ export function useLedgerStore() {
         totalPurchased,
         totalPaid,
         netBalance,
-        remainingDue: Math.max(0, netBalance),
-        advanceCredit: Math.max(0, -netBalance),
+        remainingDue,
+        advanceCredit: 0,
         purchaseCount: storeSummaries.tea.purchaseCount + storeSummaries.grocery.purchaseCount,
         paymentCount: storeSummaries.tea.paymentCount + storeSummaries.grocery.paymentCount,
       };
@@ -356,7 +357,7 @@ export function useLedgerStore() {
   const exportBackup = useCallback(() => {
     const payload = {
       app: 'ChaKhata',
-      version: '2.0.0',
+      version: '3.0.0',
       exportedAt: new Date().toISOString(),
       stores: state.stores,
       entries: state.entries,
@@ -368,7 +369,7 @@ export function useLedgerStore() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `chakhata-v2-backup-${getTodayLocalDate()}.json`;
+    a.download = `chakhata-v3-backup-${getTodayLocalDate()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -402,7 +403,7 @@ export function useLedgerStore() {
   }, []);
 
   return {
-    appVersion: '2.0.0',
+    appVersion: '3.0.0',
     stores: state.stores,
     entries: state.entries,
     presets: state.presets,

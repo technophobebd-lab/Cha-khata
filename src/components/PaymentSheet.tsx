@@ -1,7 +1,8 @@
 import React, {useEffect, useState} from 'react';
-import {X} from 'lucide-react';
+import {Calculator, X} from 'lucide-react';
 import {PaymentEntry, StoreId, StoreProfile, StoreSummary} from '../types/ledger';
 import {formatTaka, getTodayLocalDate} from '../utils/format';
+import {InlineCalculator} from './InlineCalculator';
 
 interface PaymentSheetProps {
   isOpen: boolean;
@@ -12,6 +13,13 @@ interface PaymentSheetProps {
   onClose: () => void;
   onSave: (data: {storeId: StoreId; amount: number; date: string; note: string}) => void;
 }
+
+const scrollFocusedIntoView = (e: React.FocusEvent<HTMLInputElement>) => {
+  const el = e.currentTarget;
+  window.setTimeout(() => {
+    el.scrollIntoView({block: 'center', behavior: 'smooth'});
+  }, 120);
+};
 
 export const PaymentSheet: React.FC<PaymentSheetProps> = ({
   isOpen,
@@ -26,6 +34,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(getTodayLocalDate());
   const [note, setNote] = useState('');
+  const [showCalc, setShowCalc] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -41,27 +50,42 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
       setDate(getTodayLocalDate());
       setNote('');
     }
+    setShowCalc(false);
     setError('');
   }, [isOpen, editingEntry, initialStoreId]);
 
   if (!isOpen) return null;
 
   const currentSummary = storeSummaries[storeId];
-  const baseDue = editingEntry && editingEntry.storeId === storeId
-    ? Math.max(0, currentSummary.netBalance + editingEntry.amount)
-    : Math.max(0, currentSummary.netBalance);
+  const baseDue =
+    editingEntry && editingEntry.storeId === storeId
+      ? Math.max(0, currentSummary.remainingDue + editingEntry.amount)
+      : currentSummary.remainingDue;
 
   const parsedAmount = parseFloat(amount);
   const validPayAmount = Number.isFinite(parsedAmount) && parsedAmount > 0 ? parsedAmount : 0;
-  const projectedBalance =
-    (editingEntry && editingEntry.storeId === storeId
-      ? currentSummary.netBalance + editingEntry.amount
-      : currentSummary.netBalance) - validPayAmount;
+  const exceedsDue = validPayAmount > baseDue;
+  const remainingAfter = Math.max(0, Math.round((baseDue - validPayAmount) * 100) / 100);
+
+  const handleToggleCalc = () => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    setShowCalc((prev) => !prev);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (baseDue <= 0) {
+      setError(`${stores[storeId].name} has no remaining due to pay.`);
+      return;
+    }
     if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
       setError('Please enter a valid payment amount greater than ৳0.');
+      return;
+    }
+    if (parsedAmount > baseDue) {
+      setError(`Payment cannot exceed remaining due (${formatTaka(baseDue)}).`);
       return;
     }
     if (!date) {
@@ -71,7 +95,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
 
     onSave({
       storeId,
-      amount: parsedAmount,
+      amount: Math.round(parsedAmount * 100) / 100,
       date,
       note: note.trim(),
     });
@@ -89,7 +113,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="payment-sheet-title"
-        className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
+        className="max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
 
@@ -113,12 +137,18 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
             <span className="block text-xs font-semibold text-[#6E6256]">Pay To Store</span>
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               {(['tea', 'grocery'] as StoreId[]).map((sid) => {
-                const due = storeSummaries[sid].remainingDue;
+                const due =
+                  editingEntry && editingEntry.storeId === sid
+                    ? Math.max(0, storeSummaries[sid].remainingDue + editingEntry.amount)
+                    : storeSummaries[sid].remainingDue;
                 return (
                   <button
                     key={sid}
                     type="button"
-                    onClick={() => setStoreId(sid)}
+                    onClick={() => {
+                      setStoreId(sid);
+                      setError('');
+                    }}
                     className={`min-h-[52px] rounded-xl border px-3 py-2 text-left transition-colors ${
                       storeId === sid
                         ? 'border-[#166534] bg-[#166534]/8 text-[#1F1915]'
@@ -135,12 +165,27 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
             </div>
           </div>
 
-          {/* Payment Amount + Quick Fill */}
+          {/* Payment Amount + Calculator Toggle + Quick Fill */}
           <div>
-            <div className="flex items-center justify-between gap-2">
-              <label htmlFor="payment-amount" className="text-xs font-semibold text-[#6E6256]">
-                Payment Amount (৳)
-              </label>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <label htmlFor="payment-amount" className="text-xs font-semibold text-[#6E6256]">
+                  Payment Amount (৳)
+                </label>
+                <button
+                  type="button"
+                  onClick={handleToggleCalc}
+                  aria-expanded={showCalc}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold transition-colors ${
+                    showCalc
+                      ? 'bg-[#166534] text-white'
+                      : 'text-[#166534] hover:bg-[#166534]/10'
+                  }`}
+                >
+                  <Calculator className="h-3 w-3" />
+                  <span>{showCalc ? 'Hide Calc' : 'Calculator'}</span>
+                </button>
+              </div>
               {baseDue > 0 && (
                 <button
                   type="button"
@@ -165,65 +210,80 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
                 inputMode="decimal"
                 step="any"
                 min="0"
+                max={baseDue > 0 ? baseDue : undefined}
                 value={amount}
+                onFocus={scrollFocusedIntoView}
                 onChange={(e) => {
                   setAmount(e.target.value);
                   if (error) setError('');
                 }}
                 placeholder="0"
-                autoFocus
                 className="min-h-[50px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-lg font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
               />
             </div>
 
+            {showCalc && (
+              <InlineCalculator
+                initialAmount={amount}
+                accentTone="sage"
+                maxAllowed={baseDue}
+                onApply={(val) => {
+                  setAmount(val);
+                  setShowCalc(false);
+                  if (error) setError('');
+                }}
+              />
+            )}
+
             <div className="mt-2 flex gap-2">
-              {[50, 100, 200, 500].map((quickVal) => (
-                <button
-                  key={quickVal}
-                  type="button"
-                  onClick={() => {
-                    const current = parseFloat(amount) || 0;
-                    setAmount(String(current + quickVal));
-                    setError('');
-                  }}
-                  className="min-h-[40px] flex-1 rounded-lg border border-[#E6DDD0] bg-[#F7F3EC]/70 font-mono text-xs font-medium text-[#1F1915] transition-colors hover:bg-[#EFE9DE]"
-                >
-                  +৳{quickVal}
-                </button>
-              ))}
+              {[50, 100, 200, 500].map((quickVal) => {
+                const current = parseFloat(amount) || 0;
+                const disabled = baseDue <= 0 || current >= baseDue;
+                return (
+                  <button
+                    key={quickVal}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => {
+                      const next = Math.min(baseDue, Math.round((current + quickVal) * 100) / 100);
+                      setAmount(String(next));
+                      setError('');
+                    }}
+                    className="min-h-[40px] flex-1 rounded-lg border border-[#E6DDD0] bg-[#F7F3EC]/70 font-mono text-xs font-medium text-[#1F1915] transition-colors hover:bg-[#EFE9DE] disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    +৳{quickVal}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Automatic Due Calculation Preview */}
           <div className="rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/75 p-3.5 text-xs">
             <div className="flex items-center justify-between text-[#6E6256]">
-              <span>Current Balance</span>
+              <span>Current Due</span>
               <span className="font-mono font-medium text-[#1F1915] tabular-nums">
-                {formatTaka(baseDue)} due
+                {formatTaka(baseDue)}
               </span>
             </div>
             <div className="mt-1.5 flex items-center justify-between text-[#166534]">
-              <span>Payment Now</span>
+              <span>Paying Now</span>
               <span className="font-mono font-semibold tabular-nums">
                 -{formatTaka(validPayAmount)}
               </span>
             </div>
             <div className="mt-2 flex items-center justify-between border-t border-[#E6DDD0] pt-2 font-semibold text-[#1F1915]">
-              <span>
-                {projectedBalance > 0
-                  ? 'Remaining Due After Payment'
-                  : projectedBalance < 0
-                    ? 'Advance Credit After Payment'
-                    : 'Balance After Payment'}
-              </span>
+              <span>Remaining Due After Payment</span>
               <span
                 className={`font-mono text-sm tabular-nums ${
-                  projectedBalance > 0 ? 'text-[#991B1B]' : 'text-[#166534]'
+                  exceedsDue
+                    ? 'text-[#991B1B]'
+                    : remainingAfter > 0
+                      ? 'text-[#991B1B]'
+                      : 'text-[#166534]'
                 }`}
               >
-                {projectedBalance < 0
-                  ? `${formatTaka(Math.abs(projectedBalance))} advance`
-                  : formatTaka(Math.max(0, projectedBalance))}
+                {exceedsDue ? 'Exceeds due' : formatTaka(remainingAfter)}
               </span>
             </div>
           </div>
@@ -238,6 +298,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
                 id="payment-date"
                 type="date"
                 value={date}
+                onFocus={scrollFocusedIntoView}
                 onChange={(e) => setDate(e.target.value)}
                 className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
               />
@@ -250,6 +311,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
                 id="payment-note"
                 type="text"
                 value={note}
+                onFocus={scrollFocusedIntoView}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Cash / bKash"
                 className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#166534] focus:bg-[#FFFEFB] focus:outline-none"
@@ -273,7 +335,8 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
             </button>
             <button
               type="submit"
-              className="min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99]"
+              disabled={baseDue <= 0 || exceedsDue}
+              className="min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {editingEntry ? 'Update Payment' : 'Save Payment'}
             </button>

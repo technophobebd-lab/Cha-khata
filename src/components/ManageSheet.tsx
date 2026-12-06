@@ -19,7 +19,14 @@ import {
 } from '../types/ledger';
 import {formatTaka} from '../utils/format';
 
-const LOGO_SRC = '/icon.svg';
+const LOGO_SRC = './icon.svg';
+
+const scrollFocusedIntoView = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const el = e.currentTarget;
+  window.setTimeout(() => {
+    el.scrollIntoView({block: 'center', behavior: 'smooth'});
+  }, 120);
+};
 
 interface ManageSheetProps {
   isOpen: boolean;
@@ -148,7 +155,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="manage-sheet-title"
-        className="max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] p-5 shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6"
+        className="max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
 
@@ -198,6 +205,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                   id="tea-store-name"
                   type="text"
                   value={teaName}
+                  onFocus={scrollFocusedIntoView}
                   onChange={(e) => setTeaName(e.target.value)}
                   onBlur={() => onUpdateStoreName('tea', teaName)}
                   className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
@@ -211,6 +219,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                   id="grocery-store-name"
                   type="text"
                   value={groceryName}
+                  onFocus={scrollFocusedIntoView}
                   onChange={(e) => setGroceryName(e.target.value)}
                   onBlur={() => onUpdateStoreName('grocery', groceryName)}
                   className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
@@ -255,6 +264,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                 <input
                   type="text"
                   value={newLabel}
+                  onFocus={scrollFocusedIntoView}
                   onChange={(e) => {
                     setNewLabel(e.target.value);
                     if (presetError) setPresetError('');
@@ -264,6 +274,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                 />
                 <select
                   value={newCategory}
+                  onFocus={scrollFocusedIntoView}
                   onChange={(e) => setNewCategory(e.target.value as ItemCategory)}
                   className="min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
                 >
@@ -280,6 +291,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                     step="any"
                     min="0"
                     value={newPrice}
+                    onFocus={scrollFocusedIntoView}
                     onChange={(e) => {
                       setNewPrice(e.target.value);
                       if (presetError) setPresetError('');
