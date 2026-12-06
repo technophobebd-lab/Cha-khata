@@ -1,12 +1,35 @@
+import groovy.json.JsonSlurper
+
 apply plugin: 'com.android.application'
 
-def ciVersionCode = System.getenv("VERSION_CODE")?.isInteger() ? System.getenv("VERSION_CODE").toInteger() : 310
-def ciVersionName = System.getenv("VERSION_NAME") ?: "3.1.0"
+def pkgFile = file("${rootDir}/../package.json")
+def pkgJson = pkgFile.exists() ? new JsonSlurper().parseText(pkgFile.getText('UTF-8')) : [version: "3.2.1"]
+def pkgVersion = (pkgJson.version ?: "3.2.1").toString().trim()
+def verParts = pkgVersion.tokenize('.').collect { part ->
+    def digits = part.replaceAll('[^0-9]', '')
+    digits ? digits.toInteger() : 0
+}
+def derivedVersionCode = (verParts.size() >= 3)
+    ? (verParts[0] * 100 + verParts[1] * 10 + verParts[2])
+    : 321
+
+def envVersionCode = System.getenv("VERSION_CODE")
+def resolvedVersionCode = (envVersionCode != null && envVersionCode.isInteger())
+    ? envVersionCode.toInteger()
+    : derivedVersionCode
+def resolvedVersionName = (System.getenv("VERSION_NAME") ?: pkgVersion).trim()
+
 def keystorePath = System.getenv("KEYSTORE_FILE")
 def keystorePassword = System.getenv("KEYSTORE_PASSWORD")
 def releaseKeyAlias = System.getenv("KEY_ALIAS")
 def releaseKeyPassword = System.getenv("KEY_PASSWORD")
-def hasReleaseSigning = keystorePath && new File(keystorePath).exists() && keystorePassword && releaseKeyAlias && releaseKeyPassword
+def hasReleaseSigning = (
+    keystorePath != null && !keystorePath.trim().isEmpty() &&
+    new File(keystorePath).exists() &&
+    keystorePassword != null && !keystorePassword.trim().isEmpty() &&
+    releaseKeyAlias != null && !releaseKeyAlias.trim().isEmpty() &&
+    releaseKeyPassword != null && !releaseKeyPassword.trim().isEmpty()
+)
 
 android {
     namespace "com.chakhata.ledger"
@@ -15,8 +38,8 @@ android {
         applicationId "com.chakhata.ledger"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode ciVersionCode
-        versionName ciVersionName
+        versionCode resolvedVersionCode
+        versionName resolvedVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -36,14 +59,28 @@ android {
     }
     buildTypes {
         release {
-            if (hasReleaseSigning) {
-                signingConfig signingConfigs.release
-            } else {
-                signingConfig signingConfigs.debug
-            }
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            def suffix = variant.buildType.name == "release" ? "" : "-${variant.buildType.name}"
+            outputFileName = "ChaKhata-v${variant.versionName}${suffix}.apk"
+        }
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    def runningRelease = taskGraph.allTasks.any { task ->
+        task.project == project && task.name.toLowerCase().contains("release")
+    }
+    if (runningRelease && !hasReleaseSigning) {
+        throw new GradleException(
+            "Release signing aborted: missing KEYSTORE_FILE, KEYSTORE_PASSWORD, KEY_ALIAS, or KEY_PASSWORD. " +
+            "Silent debug fallback is disabled to prevent Android package conflicts. See .github/RELEASE_RULES.md."
+        )
     }
 }
 

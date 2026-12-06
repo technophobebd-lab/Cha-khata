@@ -11961,38 +11961,6 @@ var ExternalLink = createLucideIcon("external-link", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
-var FileSpreadsheet = createLucideIcon("file-spreadsheet", [
-	["path", {
-		d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",
-		key: "1rqfz7"
-	}],
-	["path", {
-		d: "M14 2v4a2 2 0 0 0 2 2h4",
-		key: "tnqrlb"
-	}],
-	["path", {
-		d: "M8 13h2",
-		key: "yr2amv"
-	}],
-	["path", {
-		d: "M14 13h2",
-		key: "un5t4a"
-	}],
-	["path", {
-		d: "M8 17h2",
-		key: "2yhykz"
-	}],
-	["path", {
-		d: "M14 17h2",
-		key: "10kma7"
-	}]
-]);
-/**
-* @license lucide-react v0.546.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
 var FolderUp = createLucideIcon("folder-up", [
 	["path", {
 		d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
@@ -13385,14 +13353,22 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.1.0";
+var APP_VERSION = "3.2.1";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
-var APK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/ChaKhata.apk`;
 var RELEASE_PAGE_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
 function normalizeVersionTag(tag) {
 	return tag.trim().replace(/^v/i, "").split("-")[0] || "0.0.0";
+}
+function buildVersionedApkName(version = APP_VERSION) {
+	return `ChaKhata-v${normalizeVersionTag(version)}.apk`;
+}
+function findVersionedApkAssetUrl(assets) {
+	if (!Array.isArray(assets) || assets.length === 0) return null;
+	const versionedMatch = assets.find((asset) => typeof asset.name === "string" && /^ChaKhata-v.*\.apk$/i.test(asset.name.trim()) && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0);
+	if (versionedMatch?.browser_download_url) return versionedMatch.browser_download_url;
+	return assets.find((asset) => typeof asset.name === "string" && asset.name.trim().toLowerCase().endsWith(".apk") && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0)?.browser_download_url ?? null;
 }
 function compareVersions(latestTag, currentVersion = APP_VERSION) {
 	const a = normalizeVersionTag(latestTag).split(".").map((part) => parseInt(part.replace(/\D+/g, ""), 10) || 0);
@@ -14002,10 +13978,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DjYz1rvf.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-C5J5pDy_.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BRepKs1w.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CbAuG8Ou.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14276,7 +14252,7 @@ var scrollFocusedIntoView$1 = (e) => {
 		});
 	}, 120);
 };
-var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckForUpdates, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onExportBackup, onExportCsv, onShareToDrive, onImportBackup, onNotify }) => {
+var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckForUpdates, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onShareToDrive, onImportBackup, onNotify }) => {
 	const [teaName, setTeaName] = (0, import_react.useState)(stores.tea.name);
 	const [groceryName, setGroceryName] = (0, import_react.useState)(stores.grocery.name);
 	const [newStoreId, setNewStoreId] = (0, import_react.useState)("tea");
@@ -14350,11 +14326,13 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 			setSharingFormat(null);
 		}
 	};
+	const resolvedApkOrReleaseUrl = updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
+	const expectedApkLabel = buildVersionedApkName(updateState.latestVersion || appVersion);
 	const handleCopyApkLink = async () => {
 		try {
-			await navigator.clipboard.writeText(APK_DOWNLOAD_URL);
+			await navigator.clipboard.writeText(resolvedApkOrReleaseUrl);
 			setCopiedUrl(true);
-			onNotify("APK download link copied");
+			onNotify(resolvedApkOrReleaseUrl.endsWith(".apk") ? `Copied ${expectedApkLabel} link` : "Copied latest release page link");
 			window.setTimeout(() => setCopiedUrl(false), 2500);
 		} catch {
 			setCopiedUrl(false);
@@ -14363,15 +14341,14 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
 			title: "ChaKhata Android App",
-			text: "Download ChaKhata (tea & grocery daily ledger) APK for Android:",
-			url: "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk"
+			text: `Download ChaKhata (${expectedApkLabel}) for Android:`,
+			url: resolvedApkOrReleaseUrl
 		}) === "copied") {
 			setCopiedUrl(true);
-			onNotify("APK download link copied to share");
+			onNotify("APK link copied to share");
 			window.setTimeout(() => setCopiedUrl(false), 2500);
 		}
 	};
-	const activeDownloadUrl = updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 backdrop-blur-xs sm:items-center sm:p-4",
 		onClick: (e) => {
@@ -14571,62 +14548,52 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 									className: "text-xs font-semibold text-[#6E6256]",
-									children: "Backup, Google Sheets & Drive"
+									children: "Transfer Data Between Phones"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 									className: "mt-1 text-xs leading-relaxed text-[#6E6256]",
 									children: [
-										"Export a lossless ",
+										"Save a lossless ",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "font-mono text-[#1F1915]",
 											children: ".json"
 										}),
-										" backup to restore after reinstalling or switching phones, export",
-										" ",
+										" backup or a Google Sheet (",
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "font-mono text-[#1F1915]",
 											children: ".csv"
 										}),
-										" for Google Sheets, or send either straight to Google Drive."
+										") directly to Google Drive, or restore a saved ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "font-mono text-[#1F1915]",
+											children: ".json"
+										}),
+										" ",
+										"file."
 									]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-3 grid grid-cols-2 gap-2",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "mt-3 space-y-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-2 gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
-											onClick: onExportBackup,
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export Backup (.json)" })]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											disabled: sharingFormat !== null,
+											onClick: () => handleDriveShare("json"),
+											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "json" ? "Opening..." : "Save JSON to Drive" })]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 											type: "button",
-											onClick: () => fileInputRef.current?.click(),
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup" })]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: onExportCsv,
-											className: "col-span-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileSpreadsheet, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Export to Google Sheets (.csv)" })]
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-2.5 grid grid-cols-2 gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										disabled: sharingFormat !== null,
-										onClick: () => handleDriveShare("json"),
-										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "json" ? "Opening..." : "Save JSON to Drive" })]
+											disabled: sharingFormat !== null,
+											onClick: () => handleDriveShare("csv"),
+											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "csv" ? "Opening..." : "Save CSV to Drive" })]
+										})]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										disabled: sharingFormat !== null,
-										onClick: () => handleDriveShare("csv"),
-										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "csv" ? "Opening..." : "Save CSV to Drive" })]
+										onClick: () => fileInputRef.current?.click(),
+										className: "flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup (.json)" })]
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
@@ -14642,103 +14609,102 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 								})
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 							className: "rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 p-3.5 text-xs text-[#6E6256]",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-start gap-2.5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "mt-0.5 h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex-1",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex flex-wrap items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "font-semibold text-[#1F1915]",
+											children: "Downloadable APK & Second Phone"
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums",
+										children: ["Installed v", appVersion]
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "mt-1.5 truncate text-[11px] leading-relaxed text-[#6E6256]",
 									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "flex flex-wrap items-center justify-between gap-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-												className: "font-semibold text-[#1F1915]",
-												children: "Downloadable APK & Second Phone"
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-												className: "font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums",
-												children: ["Installed v", appVersion]
-											})]
+										GITHUB_OWNER,
+										"/",
+										GITHUB_REPO,
+										" · ",
+										expectedApkLabel
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2.5",
+									children: [
+										updateState.status === "checking" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-medium text-[#6E6256]",
+											children: "Checking GitHub Releases for updates..."
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "mt-1 text-[11px] leading-relaxed text-[#6E6256]",
-											children: [
-												GITHUB_OWNER,
-												"/",
-												GITHUB_REPO,
-												" · Official Android releases"
-											]
+										updateState.status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs leading-relaxed text-[#6E6256]",
+											children: "Tap Check for Updates to check for a newer version."
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2",
-											children: [
-												updateState.status === "checking" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-xs font-medium text-[#6E6256]",
-													children: "Checking GitHub Releases for updates..."
-												}),
-												updateState.status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-xs text-[#6E6256]",
-													children: "Check GitHub Releases to verify if a newer APK is available."
-												}),
-												updateState.status === "up-to-date" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-													className: "flex items-center gap-1.5 text-xs font-semibold text-[#166534]",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-														"You are on the latest version (v",
-														appVersion,
-														")"
-													] })]
-												}),
-												updateState.status === "update-available" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "space-y-2",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-														className: "text-xs font-semibold text-[#A14A1A]",
-														children: ["Update available: v", updateState.latestVersion]
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-														href: activeDownloadUrl,
-														target: "_blank",
-														rel: "noopener noreferrer",
-														className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
-														children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
-													})]
-												}),
-												(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-													className: "text-xs text-[#991B1B]",
-													children: updateState.errorMessage || "Unable to check updates right now."
-												})
-											]
+										updateState.status === "up-to-date" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "flex items-center gap-1.5 text-xs font-semibold text-[#166534]",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+												"You are on the latest version (v",
+												appVersion,
+												")"
+											] })]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-2.5 flex flex-wrap gap-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												disabled: updateState.status === "checking",
-												onClick: onCheckForUpdates,
-												className: "inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
+										updateState.status === "update-available" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "space-y-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-xs font-semibold text-[#A14A1A]",
+												children: ["Update available: v", updateState.latestVersion]
 											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: activeDownloadUrl,
+												href: resolvedApkOrReleaseUrl,
 												target: "_blank",
 												rel: "noopener noreferrer",
-												className: "inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
+												className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
 											})]
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "mt-2 grid grid-cols-2 gap-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: handleCopyApkLink,
-												className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-												children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "APK Link Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy APK Link" })] })
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-												type: "button",
-												onClick: handleShareApkLink,
-												className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share App Link" })]
-											})]
+										(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs leading-relaxed text-[#991B1B]",
+											children: updateState.errorMessage || "Unable to check updates right now."
 										})
 									]
-								})]
-							})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "mt-2.5 grid grid-cols-2 gap-2",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											disabled: updateState.status === "checking",
+											onClick: onCheckForUpdates,
+											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+											href: resolvedApkOrReleaseUrl,
+											target: "_blank",
+											rel: "noopener noreferrer",
+											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: handleCopyApkLink,
+											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "APK Link Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy APK Link" })] })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: handleShareApkLink,
+											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share App Link" })]
+										})
+									]
+								})
+							]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 							className: "border-t border-[#E6DDD0] pt-4",
@@ -15246,22 +15212,24 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 	});
 };
 // src/hooks/useAppUpdater.ts
-var SESSION_CACHE_KEY = "chakhata_release_check_v1";
+var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_1";
 var CACHE_TTL_MS = 9e5;
 function useAppUpdater() {
 	const [state, setState] = (0, import_react.useState)({
 		status: "idle",
 		latestVersion: null,
-		downloadUrl: APK_DOWNLOAD_URL,
+		latestTag: null,
+		downloadUrl: RELEASE_PAGE_URL,
 		releaseUrl: RELEASE_PAGE_URL,
 		errorMessage: null
 	});
-	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, downloadUrl, releaseUrl) => {
+	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, latestTag, downloadUrl, releaseUrl) => {
 		const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
 		setState({
 			status: hasNewer ? "update-available" : "up-to-date",
 			latestVersion,
-			downloadUrl: downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk",
+			latestTag,
+			downloadUrl: downloadUrl || releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 			releaseUrl: releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 			errorMessage: null
 		});
@@ -15282,7 +15250,7 @@ function useAppUpdater() {
 			if (cachedRaw) {
 				const cached = JSON.parse(cachedRaw);
 				if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
-					applyReleaseResult(cached.latestVersion, cached.downloadUrl, cached.releaseUrl);
+					applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.downloadUrl, cached.releaseUrl);
 					return;
 				}
 			}
@@ -15306,7 +15274,7 @@ function useAppUpdater() {
 					setState((prev) => ({
 						...prev,
 						status: "error",
-						errorMessage: "No GitHub Release published yet. Push a v3.1.0 tag to publish."
+						errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`
 					}));
 					return;
 				}
@@ -15336,17 +15304,18 @@ function useAppUpdater() {
 				return;
 			}
 			const normalized = normalizeVersionTag(rawTag);
-			const resolvedDownload = (data.assets?.find((asset) => typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk") && typeof asset.browser_download_url === "string"))?.browser_download_url || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk";
 			const resolvedRelease = data.html_url || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
+			const resolvedDownload = findVersionedApkAssetUrl(data.assets) || resolvedRelease;
 			try {
 				window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
 					checkedAt: Date.now(),
 					latestVersion: normalized,
+					latestTag: rawTag.trim(),
 					downloadUrl: resolvedDownload,
 					releaseUrl: resolvedRelease
 				}));
 			} catch {}
-			applyReleaseResult(normalized, resolvedDownload, resolvedRelease);
+			applyReleaseResult(normalized, rawTag.trim(), resolvedDownload, resolvedRelease);
 		} catch {
 			if (!silent) setState((prev) => ({
 				...prev,
@@ -15629,22 +15598,6 @@ function useLedgerStore() {
 			message: "Default quick-tap presets restored"
 		});
 	}, []);
-	const exportBackup = (0, import_react.useCallback)(() => {
-		const json = buildJsonBackupPayload(state);
-		downloadTextFile(`chakhata-backup-${getTodayLocalDate()}.json`, json, "application/json");
-		setToast({
-			id: generateId("exp"),
-			message: "JSON backup downloaded for phone transfer"
-		});
-	}, [state]);
-	const exportCsv = (0, import_react.useCallback)(() => {
-		const csv = buildCsvLedgerContent(state.stores, state.entries);
-		downloadTextFile(`chakhata-ledger-${getTodayLocalDate()}.csv`, csv, "text/csv;charset=utf-8");
-		setToast({
-			id: generateId("csv"),
-			message: "Google Sheets CSV exported"
-		});
-	}, [state.entries, state.stores]);
 	const shareBackupToDrive = (0, import_react.useCallback)(async (format) => {
 		const today = getTodayLocalDate();
 		const isJson = format === "json";
@@ -15704,8 +15657,6 @@ function useLedgerStore() {
 		updateStoreName,
 		resetAllEntries,
 		restoreDefaultPresets,
-		exportBackup,
-		exportCsv,
 		shareBackupToDrive,
 		importBackup
 	};
@@ -15733,7 +15684,7 @@ function isTextInputElement(target) {
 	return target.isContentEditable;
 }
 function App() {
-	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, notifyMessage, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, exportBackup, exportCsv, shareBackupToDrive, importBackup } = useLedgerStore();
+	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, notifyMessage, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, shareBackupToDrive, importBackup } = useLedgerStore();
 	const { updateState, checkForUpdates } = useAppUpdater();
 	const [dismissedUpdateNotice, setDismissedUpdateNotice] = (0, import_react.useState)(false);
 	const [activeStore, setActiveStore] = (0, import_react.useState)("all");
@@ -15799,7 +15750,7 @@ function App() {
 								alt: "ChaKhata tea cup logo",
 								referrerPolicy: "no-referrer",
 								onError: () => setLogoError(true),
-								className: "h-full w-full object-cover"
+								className: "h-full w-full scale-[1.12] object-cover"
 							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 								className: "font-mono text-xs font-bold text-[#A14A1A]",
 								children: "৳"
@@ -15836,7 +15787,7 @@ function App() {
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-								href: updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest/download/ChaKhata.apk",
+								href: updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 								target: "_blank",
 								rel: "noopener noreferrer",
 								className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
@@ -15994,8 +15945,6 @@ function App() {
 				onDeletePreset: deletePreset,
 				onRestorePresets: restoreDefaultPresets,
 				onResetAllEntries: resetAllEntries,
-				onExportBackup: exportBackup,
-				onExportCsv: exportCsv,
 				onShareToDrive: shareBackupToDrive,
 				onImportBackup: importBackup,
 				onNotify: notifyMessage

@@ -16,7 +16,6 @@ import {APP_VERSION} from '../config/appRelease';
 import {
   buildCsvLedgerContent,
   buildJsonBackupPayload,
-  downloadTextFile,
   shareBackupFile,
   validateAndNormalizeBackup,
 } from '../utils/backupExport';
@@ -362,26 +361,6 @@ export function useLedgerStore() {
     setToast({id: generateId('pre-rst'), message: 'Default quick-tap presets restored'});
   }, []);
 
-  const exportBackup = useCallback(() => {
-    const json = buildJsonBackupPayload(state);
-    downloadTextFile(
-      `chakhata-backup-${getTodayLocalDate()}.json`,
-      json,
-      'application/json',
-    );
-    setToast({id: generateId('exp'), message: 'JSON backup downloaded for phone transfer'});
-  }, [state]);
-
-  const exportCsv = useCallback(() => {
-    const csv = buildCsvLedgerContent(state.stores, state.entries);
-    downloadTextFile(
-      `chakhata-ledger-${getTodayLocalDate()}.csv`,
-      csv,
-      'text/csv;charset=utf-8',
-    );
-    setToast({id: generateId('csv'), message: 'Google Sheets CSV exported'});
-  }, [state.entries, state.stores]);
-
   const shareBackupToDrive = useCallback(
     async (format: 'json' | 'csv') => {
       const today = getTodayLocalDate();
@@ -456,8 +435,6 @@ export function useLedgerStore() {
     updateStoreName,
     resetAllEntries,
     restoreDefaultPresets,
-    exportBackup,
-    exportCsv,
     shareBackupToDrive,
     importBackup,
   };

@@ -12,7 +12,7 @@ import {ManageSheet} from './components/ManageSheet';
 import {OfflineIndicator, PWAInstallButton} from './components/PWAControls';
 import {PaymentSheet} from './components/PaymentSheet';
 import {QuickTapPanel} from './components/QuickTapPanel';
-import {APK_DOWNLOAD_URL} from './config/appRelease';
+import {RELEASE_PAGE_URL} from './config/appRelease';
 import {useAppUpdater} from './hooks/useAppUpdater';
 import {useLedgerStore} from './hooks/useLedgerStore';
 import {PaymentEntry, PurchaseEntry, QuickPreset, StoreFilter, StoreId} from './types/ledger';
@@ -50,8 +50,6 @@ export default function App() {
     updateStoreName,
     resetAllEntries,
     restoreDefaultPresets,
-    exportBackup,
-    exportCsv,
     shareBackupToDrive,
     importBackup,
   } = useLedgerStore();
@@ -140,7 +138,7 @@ export default function App() {
                   alt="ChaKhata tea cup logo"
                   referrerPolicy="no-referrer"
                   onError={() => setLogoError(true)}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full scale-[1.12] object-cover"
                 />
               ) : (
                 <span className="font-mono text-xs font-bold text-[#A14A1A]">৳</span>
@@ -181,7 +179,7 @@ export default function App() {
             </span>
             <div className="flex items-center gap-2">
               <a
-                href={updateState.downloadUrl || APK_DOWNLOAD_URL}
+                href={updateState.downloadUrl || RELEASE_PAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap"
@@ -373,8 +371,6 @@ export default function App() {
         onDeletePreset={deletePreset}
         onRestorePresets={restoreDefaultPresets}
         onResetAllEntries={resetAllEntries}
-        onExportBackup={exportBackup}
-        onExportCsv={exportCsv}
         onShareToDrive={shareBackupToDrive}
         onImportBackup={importBackup}
         onNotify={notifyMessage}

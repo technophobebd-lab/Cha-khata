@@ -1,10 +1,11 @@
 import {useCallback, useEffect, useState} from 'react';
 import {
-  APK_DOWNLOAD_URL,
   APP_VERSION,
   LATEST_RELEASE_API,
   RELEASE_PAGE_URL,
+  ReleaseAssetSummary,
   compareVersions,
+  findVersionedApkAssetUrl,
   normalizeVersionTag,
 } from '../config/appRelease';
 
@@ -19,6 +20,7 @@ export type UpdateStatus =
 export interface AppUpdateState {
   status: UpdateStatus;
   latestVersion: string | null;
+  latestTag: string | null;
   downloadUrl: string;
   releaseUrl: string;
   errorMessage: string | null;
@@ -27,40 +29,38 @@ export interface AppUpdateState {
 interface CachedCheck {
   checkedAt: number;
   latestVersion: string;
+  latestTag: string;
   downloadUrl: string;
   releaseUrl: string;
 }
 
-const SESSION_CACHE_KEY = 'chakhata_release_check_v1';
+const SESSION_CACHE_KEY = 'chakhata_release_check_v3_2_1';
 const CACHE_TTL_MS = 15 * 60 * 1000;
-
-interface GitHubReleaseAsset {
-  name?: string;
-  browser_download_url?: string;
-}
 
 interface GitHubReleasePayload {
   tag_name?: string;
   html_url?: string;
-  assets?: GitHubReleaseAsset[];
+  assets?: ReleaseAssetSummary[];
 }
 
 export function useAppUpdater() {
   const [state, setState] = useState<AppUpdateState>({
     status: 'idle',
     latestVersion: null,
-    downloadUrl: APK_DOWNLOAD_URL,
+    latestTag: null,
+    downloadUrl: RELEASE_PAGE_URL,
     releaseUrl: RELEASE_PAGE_URL,
     errorMessage: null,
   });
 
   const applyReleaseResult = useCallback(
-    (latestVersion: string, downloadUrl: string, releaseUrl: string) => {
+    (latestVersion: string, latestTag: string, downloadUrl: string, releaseUrl: string) => {
       const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
       setState({
         status: hasNewer ? 'update-available' : 'up-to-date',
         latestVersion,
-        downloadUrl: downloadUrl || APK_DOWNLOAD_URL,
+        latestTag,
+        downloadUrl: downloadUrl || releaseUrl || RELEASE_PAGE_URL,
         releaseUrl: releaseUrl || RELEASE_PAGE_URL,
         errorMessage: null,
       });
@@ -89,12 +89,10 @@ export function useAppUpdater() {
           const cachedRaw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
           if (cachedRaw) {
             const cached = JSON.parse(cachedRaw) as CachedCheck;
-            if (
-              cached.latestVersion &&
-              Date.now() - cached.checkedAt < CACHE_TTL_MS
-            ) {
+            if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
               applyReleaseResult(
                 cached.latestVersion,
+                cached.latestTag || `v${cached.latestVersion}`,
                 cached.downloadUrl,
                 cached.releaseUrl,
               );
@@ -130,7 +128,7 @@ export function useAppUpdater() {
             setState((prev) => ({
               ...prev,
               status: 'error',
-              errorMessage: 'No GitHub Release published yet. Push a v3.1.0 tag to publish.',
+              errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`,
             }));
             return;
           }
@@ -164,14 +162,9 @@ export function useAppUpdater() {
         }
 
         const normalized = normalizeVersionTag(rawTag);
-        const apkAsset = data.assets?.find(
-          (asset) =>
-            typeof asset.name === 'string' &&
-            asset.name.toLowerCase().endsWith('.apk') &&
-            typeof asset.browser_download_url === 'string',
-        );
-        const resolvedDownload = apkAsset?.browser_download_url || APK_DOWNLOAD_URL;
         const resolvedRelease = data.html_url || RELEASE_PAGE_URL;
+        const resolvedAssetUrl = findVersionedApkAssetUrl(data.assets);
+        const resolvedDownload = resolvedAssetUrl || resolvedRelease;
 
         try {
           window.sessionStorage.setItem(
@@ -179,6 +172,7 @@ export function useAppUpdater() {
             JSON.stringify({
               checkedAt: Date.now(),
               latestVersion: normalized,
+              latestTag: rawTag.trim(),
               downloadUrl: resolvedDownload,
               releaseUrl: resolvedRelease,
             } satisfies CachedCheck),
@@ -187,7 +181,7 @@ export function useAppUpdater() {
           // Ignore storage errors
         }
 
-        applyReleaseResult(normalized, resolvedDownload, resolvedRelease);
+        applyReleaseResult(normalized, rawTag.trim(), resolvedDownload, resolvedRelease);
       } catch {
         if (!silent) {
           setState((prev) => ({

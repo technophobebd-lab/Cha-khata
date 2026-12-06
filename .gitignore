@@ -9,4 +9,6 @@ coverage/
 .env*
 !.env.example
 public/assets/aistudio/
-
+*.apk
+*.jks
+*.keystore

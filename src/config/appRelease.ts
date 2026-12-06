@@ -1,13 +1,53 @@
-export const APP_VERSION = '3.1.0';
+export const APP_VERSION = '3.2.1';
 export const GITHUB_OWNER = 'technophobebd-lab';
 export const GITHUB_REPO = 'Cha-khata';
 
 export const LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
-export const APK_DOWNLOAD_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest/download/ChaKhata.apk`;
 export const RELEASE_PAGE_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
+
+export interface ReleaseAssetSummary {
+  name?: string;
+  browser_download_url?: string;
+}
 
 export function normalizeVersionTag(tag: string): string {
   return tag.trim().replace(/^v/i, '').split('-')[0] || '0.0.0';
+}
+
+export function buildVersionedApkName(version: string = APP_VERSION): string {
+  return `ChaKhata-v${normalizeVersionTag(version)}.apk`;
+}
+
+export function buildVersionedApkUrl(tagName: string, assetName?: string): string {
+  const cleanTag = tagName.trim().startsWith('v')
+    ? tagName.trim()
+    : `v${normalizeVersionTag(tagName)}`;
+  const file = assetName && assetName.trim() ? assetName.trim() : buildVersionedApkName(cleanTag);
+  return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${cleanTag}/${file}`;
+}
+
+export function findVersionedApkAssetUrl(assets?: ReleaseAssetSummary[]): string | null {
+  if (!Array.isArray(assets) || assets.length === 0) return null;
+
+  const versionedMatch = assets.find(
+    (asset) =>
+      typeof asset.name === 'string' &&
+      /^ChaKhata-v.*\.apk$/i.test(asset.name.trim()) &&
+      typeof asset.browser_download_url === 'string' &&
+      asset.browser_download_url.length > 0,
+  );
+  if (versionedMatch?.browser_download_url) {
+    return versionedMatch.browser_download_url;
+  }
+
+  const anyApkMatch = assets.find(
+    (asset) =>
+      typeof asset.name === 'string' &&
+      asset.name.trim().toLowerCase().endsWith('.apk') &&
+      typeof asset.browser_download_url === 'string' &&
+      asset.browser_download_url.length > 0,
+  );
+  return anyApkMatch?.browser_download_url ?? null;
 }
 
 export function compareVersions(latestTag: string, currentVersion: string = APP_VERSION): number {

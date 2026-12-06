@@ -4,7 +4,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  FileSpreadsheet,
   FolderUp,
   Plus,
   RefreshCw,
@@ -15,7 +14,12 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import {APK_DOWNLOAD_URL, GITHUB_OWNER, GITHUB_REPO} from '../config/appRelease';
+import {
+  GITHUB_OWNER,
+  GITHUB_REPO,
+  RELEASE_PAGE_URL,
+  buildVersionedApkName,
+} from '../config/appRelease';
 import {AppUpdateState} from '../hooks/useAppUpdater';
 import {
   CATEGORIES_BY_STORE,
@@ -54,8 +58,6 @@ interface ManageSheetProps {
   onDeletePreset: (id: string) => void;
   onRestorePresets: () => void;
   onResetAllEntries: () => void;
-  onExportBackup: () => void;
-  onExportCsv: () => void;
   onShareToDrive: (format: 'json' | 'csv') => Promise<void>;
   onImportBackup: (rawJson: string) => {ok: boolean; error?: string};
   onNotify: (message: string) => void;
@@ -74,8 +76,6 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   onDeletePreset,
   onRestorePresets,
   onResetAllEntries,
-  onExportBackup,
-  onExportCsv,
   onShareToDrive,
   onImportBackup,
   onNotify,
@@ -166,11 +166,18 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
     }
   };
 
+  const resolvedApkOrReleaseUrl = updateState.downloadUrl || RELEASE_PAGE_URL;
+  const expectedApkLabel = buildVersionedApkName(updateState.latestVersion || appVersion);
+
   const handleCopyApkLink = async () => {
     try {
-      await navigator.clipboard.writeText(APK_DOWNLOAD_URL);
+      await navigator.clipboard.writeText(resolvedApkOrReleaseUrl);
       setCopiedUrl(true);
-      onNotify('APK download link copied');
+      onNotify(
+        resolvedApkOrReleaseUrl.endsWith('.apk')
+          ? `Copied ${expectedApkLabel} link`
+          : 'Copied latest release page link',
+      );
       window.setTimeout(() => setCopiedUrl(false), 2500);
     } catch {
       setCopiedUrl(false);
@@ -180,17 +187,15 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   const handleShareApkLink = async () => {
     const result = await shareExternalLink({
       title: 'ChaKhata Android App',
-      text: 'Download ChaKhata (tea & grocery daily ledger) APK for Android:',
-      url: APK_DOWNLOAD_URL,
+      text: `Download ChaKhata (${expectedApkLabel}) for Android:`,
+      url: resolvedApkOrReleaseUrl,
     });
     if (result === 'copied') {
       setCopiedUrl(true);
-      onNotify('APK download link copied to share');
+      onNotify('APK link copied to share');
       window.setTimeout(() => setCopiedUrl(false), 2500);
     }
   };
-
-  const activeDownloadUrl = updateState.downloadUrl || APK_DOWNLOAD_URL;
 
   return (
     <div
@@ -383,63 +388,47 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
             </ul>
           </section>
 
-          {/* Ledger Backup, Google Sheets CSV & Share to Drive */}
+          {/* Transfer Data Between Phones (Drive-First Backup & Restore) */}
           <section className="border-t border-[#E6DDD0] pt-5">
             <h3 className="text-xs font-semibold text-[#6E6256]">
-              Backup, Google Sheets &amp; Drive
+              Transfer Data Between Phones
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[#6E6256]">
-              Export a lossless <span className="font-mono text-[#1F1915]">.json</span> backup to
-              restore after reinstalling or switching phones, export{' '}
-              <span className="font-mono text-[#1F1915]">.csv</span> for Google Sheets, or send
-              either straight to Google Drive.
+              Save a lossless <span className="font-mono text-[#1F1915]">.json</span> backup or a
+              Google Sheet (<span className="font-mono text-[#1F1915]">.csv</span>) directly to
+              Google Drive, or restore a saved <span className="font-mono text-[#1F1915]">.json</span>{' '}
+              file.
             </p>
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={onExportBackup}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
-              >
-                <Download className="h-4 w-4 shrink-0 text-[#A14A1A]" />
-                <span>Export Backup (.json)</span>
-              </button>
+            <div className="mt-3 space-y-2">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  disabled={sharingFormat !== null}
+                  onClick={() => handleDriveShare('json')}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap"
+                >
+                  <FolderUp className="h-4 w-4 shrink-0" />
+                  <span>{sharingFormat === 'json' ? 'Opening...' : 'Save JSON to Drive'}</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={sharingFormat !== null}
+                  onClick={() => handleDriveShare('csv')}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap"
+                >
+                  <FolderUp className="h-4 w-4 shrink-0" />
+                  <span>{sharingFormat === 'csv' ? 'Opening...' : 'Save CSV to Drive'}</span>
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+                className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
               >
                 <Upload className="h-4 w-4 shrink-0 text-[#166534]" />
-                <span>Restore Backup</span>
-              </button>
-              <button
-                type="button"
-                onClick={onExportCsv}
-                className="col-span-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
-              >
-                <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#166534]" />
-                <span>Export to Google Sheets (.csv)</span>
-              </button>
-            </div>
-
-            <div className="mt-2.5 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                disabled={sharingFormat !== null}
-                onClick={() => handleDriveShare('json')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap"
-              >
-                <FolderUp className="h-4 w-4 shrink-0" />
-                <span>{sharingFormat === 'json' ? 'Opening...' : 'Save JSON to Drive'}</span>
-              </button>
-              <button
-                type="button"
-                disabled={sharingFormat !== null}
-                onClick={() => handleDriveShare('csv')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap"
-              >
-                <FolderUp className="h-4 w-4 shrink-0" />
-                <span>{sharingFormat === 'csv' ? 'Opening...' : 'Save CSV to Drive'}</span>
+                <span>Restore Backup (.json)</span>
               </button>
             </div>
 
@@ -455,116 +444,112 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
 
           {/* Downloadable APK, GitHub Releases Update Checker & Second Phone */}
           <section className="rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 p-3.5 text-xs text-[#6E6256]">
-            <div className="flex items-start gap-2.5">
-              <Smartphone className="mt-0.5 h-4 w-4 shrink-0 text-[#A14A1A]" />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-semibold text-[#1F1915]">Downloadable APK &amp; Second Phone</p>
-                  <span className="font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums">
-                    Installed v{appVersion}
-                  </span>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <Smartphone className="h-4 w-4 shrink-0 text-[#A14A1A]" />
+                <p className="font-semibold text-[#1F1915]">Downloadable APK &amp; Second Phone</p>
+              </div>
+              <span className="font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums">
+                Installed v{appVersion}
+              </span>
+            </div>
 
-                <p className="mt-1 text-[11px] leading-relaxed text-[#6E6256]">
-                  {GITHUB_OWNER}/{GITHUB_REPO} · Official Android releases
+            <p className="mt-1.5 truncate text-[11px] leading-relaxed text-[#6E6256]">
+              {GITHUB_OWNER}/{GITHUB_REPO} · {expectedApkLabel}
+            </p>
+
+            {/* Update Status Banner */}
+            <div className="mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2.5">
+              {updateState.status === 'checking' && (
+                <p className="text-xs font-medium text-[#6E6256]">
+                  Checking GitHub Releases for updates...
                 </p>
-
-                {/* Update Status Banner */}
-                <div className="mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2">
-                  {updateState.status === 'checking' && (
-                    <p className="text-xs font-medium text-[#6E6256]">
-                      Checking GitHub Releases for updates...
-                    </p>
-                  )}
-                  {updateState.status === 'idle' && (
-                    <p className="text-xs text-[#6E6256]">
-                      Check GitHub Releases to verify if a newer APK is available.
-                    </p>
-                  )}
-                  {updateState.status === 'up-to-date' && (
-                    <p className="flex items-center gap-1.5 text-xs font-semibold text-[#166534]">
-                      <Check className="h-3.5 w-3.5 shrink-0" />
-                      <span>You are on the latest version (v{appVersion})</span>
-                    </p>
-                  )}
-                  {updateState.status === 'update-available' && (
-                    <div className="space-y-2">
-                      <p className="text-xs font-semibold text-[#A14A1A]">
-                        Update available: v{updateState.latestVersion}
-                      </p>
-                      <a
-                        href={activeDownloadUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap"
-                      >
-                        <Download className="h-3.5 w-3.5 shrink-0" />
-                        <span>Download Update (.apk)</span>
-                      </a>
-                    </div>
-                  )}
-                  {(updateState.status === 'offline' || updateState.status === 'error') && (
-                    <p className="text-xs text-[#991B1B]">
-                      {updateState.errorMessage || 'Unable to check updates right now.'}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    disabled={updateState.status === 'checking'}
-                    onClick={onCheckForUpdates}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap"
-                  >
-                    <RefreshCw
-                      className={`h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${
-                        updateState.status === 'checking' ? 'animate-spin' : ''
-                      }`}
-                    />
-                    <span>Check for Updates</span>
-                  </button>
-
+              )}
+              {updateState.status === 'idle' && (
+                <p className="text-xs leading-relaxed text-[#6E6256]">
+                  Tap Check for Updates to check for a newer version.
+                </p>
+              )}
+              {updateState.status === 'up-to-date' && (
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#166534]">
+                  <Check className="h-3.5 w-3.5 shrink-0" />
+                  <span>You are on the latest version (v{appVersion})</span>
+                </p>
+              )}
+              {updateState.status === 'update-available' && (
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-[#A14A1A]">
+                    Update available: v{updateState.latestVersion}
+                  </p>
                   <a
-                    href={activeDownloadUrl}
+                    href={resolvedApkOrReleaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+                    className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap"
                   >
-                    <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
-                    <span>Download APK</span>
+                    <Download className="h-3.5 w-3.5 shrink-0" />
+                    <span>Download Update (.apk)</span>
                   </a>
                 </div>
+              )}
+              {(updateState.status === 'offline' || updateState.status === 'error') && (
+                <p className="text-xs leading-relaxed text-[#991B1B]">
+                  {updateState.errorMessage || 'Unable to check updates right now.'}
+                </p>
+              )}
+            </div>
 
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={handleCopyApkLink}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
-                  >
-                    {copiedUrl ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
-                        <span>APK Link Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5 shrink-0 text-[#A14A1A]" />
-                        <span>Copy APK Link</span>
-                      </>
-                    )}
-                  </button>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={updateState.status === 'checking'}
+                onClick={onCheckForUpdates}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${
+                    updateState.status === 'checking' ? 'animate-spin' : ''
+                  }`}
+                />
+                <span>Check for Updates</span>
+              </button>
 
-                  <button
-                    type="button"
-                    onClick={handleShareApkLink}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
-                  >
-                    <Share2 className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
-                    <span>Share App Link</span>
-                  </button>
-                </div>
-              </div>
+              <a
+                href={resolvedApkOrReleaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+              >
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
+                <span>Download APK</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyApkLink}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+              >
+                {copiedUrl ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
+                    <span>APK Link Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-[#A14A1A]" />
+                    <span>Copy APK Link</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShareApkLink}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+              >
+                <Share2 className="h-3.5 w-3.5 shrink-0 text-[#166534]" />
+                <span>Share App Link</span>
+              </button>
             </div>
           </section>
 
