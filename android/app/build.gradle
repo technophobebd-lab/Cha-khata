@@ -3,15 +3,15 @@ import groovy.json.JsonSlurper
 apply plugin: 'com.android.application'
 
 def pkgFile = file("${rootDir}/../package.json")
-def pkgJson = pkgFile.exists() ? new JsonSlurper().parseText(pkgFile.getText('UTF-8')) : [version: "3.2.2"]
-def pkgVersion = (pkgJson.version ?: "3.2.2").toString().trim()
+def pkgJson = pkgFile.exists() ? new JsonSlurper().parseText(pkgFile.getText('UTF-8')) : [version: "3.2.3"]
+def pkgVersion = (pkgJson.version ?: "3.2.3").toString().trim()
 def verParts = pkgVersion.tokenize('.').collect { part ->
     def digits = part.replaceAll('[^0-9]', '')
     digits ? digits.toInteger() : 0
 }
 def derivedVersionCode = (verParts.size() >= 3)
     ? (verParts[0] * 100 + verParts[1] * 10 + verParts[2])
-    : 322
+    : 323
 
 def envVersionCode = System.getenv("VERSION_CODE")
 def resolvedVersionCode = (envVersionCode != null && envVersionCode.isInteger())

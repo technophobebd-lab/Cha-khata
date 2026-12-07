@@ -1,4 +1,4 @@
-export const APP_VERSION = '3.2.2';
+export const APP_VERSION = '3.2.3';
 export const GITHUB_OWNER = 'technophobebd-lab';
 export const GITHUB_REPO = 'Cha-khata';
 

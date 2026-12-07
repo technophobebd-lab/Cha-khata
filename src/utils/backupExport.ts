@@ -367,7 +367,8 @@ export async function shareExternalLink(options: {
   }
 
   if (typeof navigator !== 'undefined' && navigator.clipboard) {
-    await navigator.clipboard.writeText(options.url);
+    const combined = options.text ? `${options.text}\n\n${options.url}` : options.url;
+    await navigator.clipboard.writeText(combined);
     return 'copied';
   }
 

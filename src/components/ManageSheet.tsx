@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  APP_VERSION,
   GITHUB_OWNER,
   GITHUB_REPO,
   RELEASE_PAGE_URL,
@@ -190,15 +191,26 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   };
 
   const handleShareApkLink = async () => {
+    const shareMessage = [
+      `Hey! I built a lightweight Android app called *ChaKhata* (v${APP_VERSION}) to track daily tea stall & grocery store expenses and dues without any hassle ☕📒`,
+      '',
+      '*What it does:*',
+      '• *1-Tap Quick Items:* Log your daily items in a single tap',
+      '• *Built-in Calculator:* Add up multiple items right inside the expense screen',
+      '• *Live Due Tracker:* Automatically updates your remaining due whenever you make a payment',
+      '• *Safe Backup:* Save your ledger directly to Google Drive (JSON or Google Sheets CSV) and restore anytime',
+      '• *Offline & Fast:* Works 100% offline with built-in update checks for future versions',
+      '',
+      '_(If Android asks, just tap "Install anyway" / allow installs from your browser, and you\'re good to go!)_',
+    ].join('\n');
+
     const result = await shareExternalLink({
-      title: 'ChaKhata Android App',
-      text: `Download ChaKhata (${resolvedApkLabel}) for Android:`,
+      title: `ChaKhata v${APP_VERSION}`,
+      text: shareMessage,
       url: resolvedApkOrReleaseUrl,
     });
     if (result === 'copied') {
-      setCopiedUrl(true);
-      onNotify('APK link copied to share');
-      window.setTimeout(() => setCopiedUrl(false), 2500);
+      onNotify('Share message & APK link copied');
     }
   };
 

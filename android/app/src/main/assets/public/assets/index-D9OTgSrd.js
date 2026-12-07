@@ -13354,7 +13354,7 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.2.2";
+var APP_VERSION = "3.2.3";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
@@ -13987,10 +13987,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DPKemS_W.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DoDh1E4y.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-C9FLVgvA.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BxjZc9V-.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14245,7 +14245,8 @@ async function shareExternalLink(options) {
 		if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
 	}
 	if (typeof navigator !== "undefined" && navigator.clipboard) {
-		await navigator.clipboard.writeText(options.url);
+		const combined = options.text ? `${options.text}\n\n${options.url}` : options.url;
+		await navigator.clipboard.writeText(combined);
 		return "copied";
 	}
 	return "cancelled";
@@ -14350,14 +14351,21 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 	};
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
-			title: "ChaKhata Android App",
-			text: `Download ChaKhata (${resolvedApkLabel}) for Android:`,
+			title: `ChaKhata v3.2.3`,
+			text: [
+				`Hey! I built a lightweight Android app called *ChaKhata* (v${APP_VERSION}) to track daily tea stall & grocery store expenses and dues without any hassle ☕📒`,
+				"",
+				"*What it does:*",
+				"• *1-Tap Quick Items:* Log your daily items in a single tap",
+				"• *Built-in Calculator:* Add up multiple items right inside the expense screen",
+				"• *Live Due Tracker:* Automatically updates your remaining due whenever you make a payment",
+				"• *Safe Backup:* Save your ledger directly to Google Drive (JSON or Google Sheets CSV) and restore anytime",
+				"• *Offline & Fast:* Works 100% offline with built-in update checks for future versions",
+				"",
+				"_(If Android asks, just tap \"Install anyway\" / allow installs from your browser, and you're good to go!)_"
+			].join("\n"),
 			url: resolvedApkOrReleaseUrl
-		}) === "copied") {
-			setCopiedUrl(true);
-			onNotify("APK link copied to share");
-			window.setTimeout(() => setCopiedUrl(false), 2500);
-		}
+		}) === "copied") onNotify("Share message & APK link copied");
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "fixed inset-0 z-50 flex items-end justify-center bg-[#1F1915]/45 backdrop-blur-xs sm:items-center sm:p-4",
@@ -15228,7 +15236,7 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 	});
 };
 // src/hooks/useAppUpdater.ts
-var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_2";
+var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_3";
 var CACHE_TTL_MS = 9e5;
 function useAppUpdater() {
 	const [state, setState] = (0, import_react.useState)({
