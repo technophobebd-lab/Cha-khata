@@ -1,4 +1,4 @@
-export const APP_VERSION = '3.2.1';
+export const APP_VERSION = '3.2.2';
 export const GITHUB_OWNER = 'technophobebd-lab';
 export const GITHUB_REPO = 'Cha-khata';
 
@@ -26,7 +26,9 @@ export function buildVersionedApkUrl(tagName: string, assetName?: string): strin
   return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${cleanTag}/${file}`;
 }
 
-export function findVersionedApkAssetUrl(assets?: ReleaseAssetSummary[]): string | null {
+export function findVersionedApkAsset(
+  assets?: ReleaseAssetSummary[],
+): {name: string; url: string} | null {
   if (!Array.isArray(assets) || assets.length === 0) return null;
 
   const versionedMatch = assets.find(
@@ -36,8 +38,8 @@ export function findVersionedApkAssetUrl(assets?: ReleaseAssetSummary[]): string
       typeof asset.browser_download_url === 'string' &&
       asset.browser_download_url.length > 0,
   );
-  if (versionedMatch?.browser_download_url) {
-    return versionedMatch.browser_download_url;
+  if (versionedMatch?.name && versionedMatch?.browser_download_url) {
+    return {name: versionedMatch.name.trim(), url: versionedMatch.browser_download_url};
   }
 
   const anyApkMatch = assets.find(
@@ -47,7 +49,14 @@ export function findVersionedApkAssetUrl(assets?: ReleaseAssetSummary[]): string
       typeof asset.browser_download_url === 'string' &&
       asset.browser_download_url.length > 0,
   );
-  return anyApkMatch?.browser_download_url ?? null;
+  if (anyApkMatch?.name && anyApkMatch?.browser_download_url) {
+    return {name: anyApkMatch.name.trim(), url: anyApkMatch.browser_download_url};
+  }
+  return null;
+}
+
+export function findVersionedApkAssetUrl(assets?: ReleaseAssetSummary[]): string | null {
+  return findVersionedApkAsset(assets)?.url ?? null;
 }
 
 export function compareVersions(latestTag: string, currentVersion: string = APP_VERSION): number {

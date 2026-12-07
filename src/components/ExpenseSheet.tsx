@@ -122,25 +122,28 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="expense-sheet-title"
-        className="max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6"
+        className="flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] shadow-xl sm:max-w-md sm:rounded-2xl"
       >
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
+        <div className="shrink-0 px-5 pt-4 pb-2 sm:px-6 sm:pt-6">
+          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
 
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="expense-sheet-title" className="font-display text-xl font-semibold text-[#1F1915]">
-            {editingEntry ? 'Edit Expense' : 'Add Daily Expense'}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#6E6256] hover:bg-[#EFE9DE]"
-            aria-label="Close modal"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="expense-sheet-title" className="font-display text-xl font-semibold text-[#1F1915]">
+              {editingEntry ? 'Edit Expense' : 'Add Daily Expense'}
+            </h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#6E6256] hover:bg-[#EFE9DE]"
+              aria-label="Close modal"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-2 sm:px-6">
           {/* Store Selection */}
           <div>
             <span className="block text-xs font-semibold text-[#6E6256]">Store</span>
@@ -278,13 +281,14 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
             )}
           </div>
 
-          {error && (
-            <p role="alert" className="text-xs font-medium text-[#991B1B]">
-              {error}
-            </p>
-          )}
+            {error && (
+              <p role="alert" className="text-xs font-medium text-[#991B1B]">
+                {error}
+              </p>
+            )}
+          </div>
 
-          <div className="flex gap-2.5 pt-2">
+          <div className="shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
             <button
               type="button"
               onClick={onClose}

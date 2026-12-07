@@ -12984,10 +12984,10 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "expense-sheet-title",
-			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] shadow-xl sm:max-w-md sm:rounded-2xl",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "shrink-0 px-5 pt-4 pb-2 sm:px-6 sm:pt-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: "expense-sheet-title",
@@ -13000,10 +13000,12 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 						"aria-label": "Close modal",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-5 w-5" })
 					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-					onSubmit: handleSubmit,
-					className: "mt-4 space-y-4",
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: handleSubmit,
+				className: "flex min-h-0 flex-1 flex-col",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-2 sm:px-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs font-semibold text-[#6E6256]",
@@ -13105,23 +13107,22 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 							role: "alert",
 							className: "text-xs font-medium text-[#991B1B]",
 							children: error
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex gap-2.5 pt-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onClose,
-								className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
-								children: "Cancel"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "submit",
-								className: "min-h-[48px] flex-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.99]",
-								children: editingEntry ? "Save Changes" : "Add Expense"
-							})]
 						})
 					]
-				})
-			]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
+						children: "Cancel"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "submit",
+						className: "min-h-[48px] flex-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.99]",
+						children: editingEntry ? "Save Changes" : "Add Expense"
+					})]
+				})]
+			})]
 		})
 	});
 };
@@ -13353,7 +13354,7 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.2.1";
+var APP_VERSION = "3.2.2";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
@@ -13364,11 +13365,19 @@ function normalizeVersionTag(tag) {
 function buildVersionedApkName(version = APP_VERSION) {
 	return `ChaKhata-v${normalizeVersionTag(version)}.apk`;
 }
-function findVersionedApkAssetUrl(assets) {
+function findVersionedApkAsset(assets) {
 	if (!Array.isArray(assets) || assets.length === 0) return null;
 	const versionedMatch = assets.find((asset) => typeof asset.name === "string" && /^ChaKhata-v.*\.apk$/i.test(asset.name.trim()) && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0);
-	if (versionedMatch?.browser_download_url) return versionedMatch.browser_download_url;
-	return assets.find((asset) => typeof asset.name === "string" && asset.name.trim().toLowerCase().endsWith(".apk") && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0)?.browser_download_url ?? null;
+	if (versionedMatch?.name && versionedMatch?.browser_download_url) return {
+		name: versionedMatch.name.trim(),
+		url: versionedMatch.browser_download_url
+	};
+	const anyApkMatch = assets.find((asset) => typeof asset.name === "string" && asset.name.trim().toLowerCase().endsWith(".apk") && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0);
+	if (anyApkMatch?.name && anyApkMatch?.browser_download_url) return {
+		name: anyApkMatch.name.trim(),
+		url: anyApkMatch.browser_download_url
+	};
+	return null;
 }
 function compareVersions(latestTag, currentVersion = APP_VERSION) {
 	const a = normalizeVersionTag(latestTag).split(".").map((part) => parseInt(part.replace(/\D+/g, ""), 10) || 0);
@@ -13978,10 +13987,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-C5J5pDy_.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DPKemS_W.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CbAuG8Ou.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-C9FLVgvA.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14327,12 +14336,13 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 		}
 	};
 	const resolvedApkOrReleaseUrl = updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
-	const expectedApkLabel = buildVersionedApkName(updateState.latestVersion || appVersion);
+	const resolvedApkLabel = updateState.latestAssetName || buildVersionedApkName(updateState.latestVersion || appVersion);
+	const isAheadOfGitHubRelease = Boolean(updateState.latestVersion) && compareVersions(updateState.latestVersion, appVersion) < 0;
 	const handleCopyApkLink = async () => {
 		try {
 			await navigator.clipboard.writeText(resolvedApkOrReleaseUrl);
 			setCopiedUrl(true);
-			onNotify(resolvedApkOrReleaseUrl.endsWith(".apk") ? `Copied ${expectedApkLabel} link` : "Copied latest release page link");
+			onNotify(resolvedApkOrReleaseUrl.endsWith(".apk") ? `Copied ${resolvedApkLabel} link` : "Copied latest release page link");
 			window.setTimeout(() => setCopiedUrl(false), 2500);
 		} catch {
 			setCopiedUrl(false);
@@ -14341,7 +14351,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
 			title: "ChaKhata Android App",
-			text: `Download ChaKhata (${expectedApkLabel}) for Android:`,
+			text: `Download ChaKhata (${resolvedApkLabel}) for Android:`,
 			url: resolvedApkOrReleaseUrl
 		}) === "copied") {
 			setCopiedUrl(true);
@@ -14358,10 +14368,10 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "manage-sheet-title",
-			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] shadow-xl sm:max-w-lg sm:rounded-2xl",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "shrink-0 px-5 pt-4 pb-3 sm:px-6 sm:pt-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-3",
@@ -14392,349 +14402,354 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 						"aria-label": "Close settings",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-5 w-5" })
 					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "mt-5 space-y-6",
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-							className: "text-xs font-semibold text-[#6E6256]",
-							children: "Store Names"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "tea-store-name",
-								className: "block text-[11px] text-[#6E6256]",
-								children: "Tea Stall Name"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "tea-store-name",
-								type: "text",
-								value: teaName,
-								onFocus: scrollFocusedIntoView$1,
-								onChange: (e) => setTeaName(e.target.value),
-								onBlur: () => onUpdateStoreName("tea", teaName),
-								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-								htmlFor: "grocery-store-name",
-								className: "block text-[11px] text-[#6E6256]",
-								children: "Grocery Shop Name"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								id: "grocery-store-name",
-								type: "text",
-								value: groceryName,
-								onFocus: scrollFocusedIntoView$1,
-								onChange: (e) => setGroceryName(e.target.value),
-								onBlur: () => onUpdateStoreName("grocery", groceryName),
-								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-							})] })]
-						})] }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-							className: "border-t border-[#E6DDD0] pt-5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-										className: "text-xs font-semibold text-[#6E6256]",
-										children: "Add Quick-Tap Item"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: onRestorePresets,
-										className: "inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[#A14A1A] hover:underline",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore defaults" })]
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-									onSubmit: handleAddPresetSubmit,
-									className: "mt-2.5 space-y-2.5",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-											className: "grid grid-cols-2 gap-2",
-											children: ["tea", "grocery"].map((sid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												onClick: () => handleStoreChange(sid),
-												className: `min-h-[40px] rounded-xl border px-3 text-xs font-semibold ${newStoreId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256]"}`,
-												children: stores[sid].name
-											}, sid))
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "grid grid-cols-1 gap-2 sm:grid-cols-3",
-											children: [
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-													type: "text",
-													value: newLabel,
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "text-xs font-semibold text-[#6E6256]",
+						children: "Store Names"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "tea-store-name",
+							className: "block text-[11px] text-[#6E6256]",
+							children: "Tea Stall Name"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "tea-store-name",
+							type: "text",
+							value: teaName,
+							onFocus: scrollFocusedIntoView$1,
+							onChange: (e) => setTeaName(e.target.value),
+							onBlur: () => onUpdateStoreName("tea", teaName),
+							className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "grocery-store-name",
+							className: "block text-[11px] text-[#6E6256]",
+							children: "Grocery Shop Name"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							id: "grocery-store-name",
+							type: "text",
+							value: groceryName,
+							onFocus: scrollFocusedIntoView$1,
+							onChange: (e) => setGroceryName(e.target.value),
+							onBlur: () => onUpdateStoreName("grocery", groceryName),
+							className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+						})] })]
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "border-t border-[#E6DDD0] pt-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-xs font-semibold text-[#6E6256]",
+									children: "Add Quick-Tap Item"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: onRestorePresets,
+									className: "inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[#A14A1A] hover:underline",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore defaults" })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+								onSubmit: handleAddPresetSubmit,
+								className: "mt-2.5 space-y-2.5",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-2 gap-2",
+										children: ["tea", "grocery"].map((sid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => handleStoreChange(sid),
+											className: `min-h-[40px] rounded-xl border px-3 text-xs font-semibold ${newStoreId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256]"}`,
+											children: stores[sid].name
+										}, sid))
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid grid-cols-1 gap-2 sm:grid-cols-3",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "text",
+												value: newLabel,
+												onFocus: scrollFocusedIntoView$1,
+												onChange: (e) => {
+													setNewLabel(e.target.value);
+													if (presetError) setPresetError("");
+												},
+												placeholder: "Item name",
+												className: "min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none sm:col-span-1"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+												value: newCategory,
+												onFocus: scrollFocusedIntoView$1,
+												onChange: (e) => setNewCategory(e.target.value),
+												className: "min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none",
+												children: CATEGORIES_BY_STORE[newStoreId].map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+													value: cat,
+													children: cat
+												}, cat))
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "number",
+													inputMode: "decimal",
+													step: "any",
+													min: "0",
+													value: newPrice,
 													onFocus: scrollFocusedIntoView$1,
 													onChange: (e) => {
-														setNewLabel(e.target.value);
+														setNewPrice(e.target.value);
 														if (presetError) setPresetError("");
 													},
-													placeholder: "Item name",
-													className: "min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none sm:col-span-1"
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
-													value: newCategory,
-													onFocus: scrollFocusedIntoView$1,
-													onChange: (e) => setNewCategory(e.target.value),
-													className: "min-h-[44px] rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none",
-													children: CATEGORIES_BY_STORE[newStoreId].map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
-														value: cat,
-														children: cat
-													}, cat))
-												}),
-												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-													className: "flex gap-2",
-													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-														type: "number",
-														inputMode: "decimal",
-														step: "any",
-														min: "0",
-														value: newPrice,
-														onFocus: scrollFocusedIntoView$1,
-														onChange: (e) => {
-															setNewPrice(e.target.value);
-															if (presetError) setPresetError("");
-														},
-														placeholder: "৳ Price",
-														className: "min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 font-mono text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-														type: "submit",
-														className: "flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#A14A1A] text-white hover:bg-[#873B12]",
-														"aria-label": "Add preset",
-														children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" })
-													})]
+													placeholder: "৳ Price",
+													className: "min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 font-mono text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "submit",
+													className: "flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl bg-[#A14A1A] text-white hover:bg-[#873B12]",
+													"aria-label": "Add preset",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-4 w-4" })
+												})]
+											})
+										]
+									}),
+									presetError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-[#991B1B]",
+										children: presetError
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "mt-3 max-h-44 divide-y divide-[#E6DDD0] overflow-y-auto rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/45 px-3",
+								children: presets.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+									className: "flex items-center justify-between gap-2 py-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "truncate text-xs font-semibold text-[#1F1915]",
+											children: preset.label
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-[11px] text-[#6E6256]",
+											children: [
+												stores[preset.storeId].name,
+												" · ",
+												preset.category,
+												" ·",
+												" ",
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-mono",
+													children: formatTaka(preset.defaultAmount)
 												})
 											]
-										}),
-										presetError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs text-[#991B1B]",
-											children: presetError
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-									className: "mt-3 max-h-44 divide-y divide-[#E6DDD0] overflow-y-auto rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/45 px-3",
-									children: presets.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-										className: "flex items-center justify-between gap-2 py-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "min-w-0",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-												className: "truncate text-xs font-semibold text-[#1F1915]",
-												children: preset.label
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-												className: "text-[11px] text-[#6E6256]",
-												children: [
-													stores[preset.storeId].name,
-													" · ",
-													preset.category,
-													" ·",
-													" ",
-													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-														className: "font-mono",
-														children: formatTaka(preset.defaultAmount)
-													})
-												]
-											})]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: () => onDeletePreset(preset.id),
-											className: "flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
-											"aria-label": `Remove ${preset.label}`,
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
 										})]
-									}, preset.id))
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-							className: "border-t border-[#E6DDD0] pt-5",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-xs font-semibold text-[#6E6256]",
-									children: "Transfer Data Between Phones"
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "mt-1 text-xs leading-relaxed text-[#6E6256]",
-									children: [
-										"Save a lossless ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono text-[#1F1915]",
-											children: ".json"
-										}),
-										" backup or a Google Sheet (",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono text-[#1F1915]",
-											children: ".csv"
-										}),
-										") directly to Google Drive, or restore a saved ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono text-[#1F1915]",
-											children: ".json"
-										}),
-										" ",
-										"file."
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-3 space-y-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "grid grid-cols-2 gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											disabled: sharingFormat !== null,
-											onClick: () => handleDriveShare("json"),
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "json" ? "Opening..." : "Save JSON to Drive" })]
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											disabled: sharingFormat !== null,
-											onClick: () => handleDriveShare("csv"),
-											className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "csv" ? "Opening..." : "Save CSV to Drive" })]
-										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => onDeletePreset(preset.id),
+										className: "flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
+										"aria-label": `Remove ${preset.label}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+									})]
+								}, preset.id))
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "border-t border-[#E6DDD0] pt-5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold text-[#6E6256]",
+								children: "Transfer Data Between Phones"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "mt-1 text-xs leading-relaxed text-[#6E6256]",
+								children: [
+									"Save a lossless ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono text-[#1F1915]",
+										children: ".json"
+									}),
+									" backup or a Google Sheet (",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono text-[#1F1915]",
+										children: ".csv"
+									}),
+									") directly to Google Drive, or restore a saved ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono text-[#1F1915]",
+										children: ".json"
+									}),
+									" ",
+									"file."
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-3 space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: sharingFormat !== null,
+										onClick: () => handleDriveShare("json"),
+										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#A14A1A]/30 bg-[#A14A1A]/8 px-3 text-xs font-semibold text-[#A14A1A] hover:bg-[#A14A1A]/15 disabled:opacity-60 whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "json" ? "Opening..." : "Save JSON to Drive" })]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
-										onClick: () => fileInputRef.current?.click(),
-										className: "flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup (.json)" })]
+										disabled: sharingFormat !== null,
+										onClick: () => handleDriveShare("csv"),
+										className: "flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#166534]/30 bg-[#166534]/8 px-3 text-xs font-semibold text-[#166534] hover:bg-[#166534]/15 disabled:opacity-60 whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FolderUp, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: sharingFormat === "csv" ? "Opening..." : "Save CSV to Drive" })]
 									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									ref: fileInputRef,
-									type: "file",
-									accept: "application/json,.json",
-									onChange: handleImportFile,
-									className: "hidden"
-								}),
-								backupError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2 text-xs text-[#991B1B]",
-									children: backupError
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
-							className: "rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 p-3.5 text-xs text-[#6E6256]",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex flex-wrap items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-1.5",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "font-semibold text-[#1F1915]",
-											children: "Downloadable APK & Second Phone"
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums",
-										children: ["Installed v", appVersion]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => fileInputRef.current?.click(),
+									className: "flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "h-4 w-4 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Backup (.json)" })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								ref: fileInputRef,
+								type: "file",
+								accept: "application/json,.json",
+								onChange: handleImportFile,
+								className: "hidden"
+							}),
+							backupError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-2 text-xs text-[#991B1B]",
+								children: backupError
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 p-3.5 text-xs text-[#6E6256]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex min-w-0 items-center gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Smartphone, { className: "h-4 w-4 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "truncate font-semibold text-[#1F1915]",
+										children: "Downloadable APK & Second Phone"
 									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "mt-1.5 truncate text-[11px] leading-relaxed text-[#6E6256]",
-									children: [
-										GITHUB_OWNER,
-										"/",
-										GITHUB_REPO,
-										" · ",
-										expectedApkLabel
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2.5",
-									children: [
-										updateState.status === "checking" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs font-medium text-[#6E6256]",
-											children: "Checking GitHub Releases for updates..."
-										}),
-										updateState.status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs leading-relaxed text-[#6E6256]",
-											children: "Tap Check for Updates to check for a newer version."
-										}),
-										updateState.status === "up-to-date" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "flex items-center gap-1.5 text-xs font-semibold text-[#166534]",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-												"You are on the latest version (v",
-												appVersion,
-												")"
-											] })]
-										}),
-										updateState.status === "update-available" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-											className: "space-y-2",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-												className: "text-xs font-semibold text-[#A14A1A]",
-												children: ["Update available: v", updateState.latestVersion]
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
-												href: resolvedApkOrReleaseUrl,
-												target: "_blank",
-												rel: "noopener noreferrer",
-												className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
-												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
-											})]
-										}),
-										(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-xs leading-relaxed text-[#991B1B]",
-											children: updateState.errorMessage || "Unable to check updates right now."
-										})
-									]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "mt-2.5 grid grid-cols-2 gap-2",
-									children: [
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											disabled: updateState.status === "checking",
-											onClick: onCheckForUpdates,
-											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "shrink-0 font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums whitespace-nowrap",
+									children: ["Running v", appVersion]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1.5 truncate text-[11px] leading-relaxed text-[#6E6256]",
+								children: updateState.latestVersion ? `${GITHUB_OWNER}/${GITHUB_REPO} · GitHub v${updateState.latestVersion} (${resolvedApkLabel})` : `${GITHUB_OWNER}/${GITHUB_REPO} · ${buildVersionedApkName(appVersion)}`
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-2.5 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2.5",
+								children: [
+									updateState.status === "checking" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-medium text-[#6E6256]",
+										children: "Checking GitHub Releases for updates..."
+									}),
+									updateState.status === "idle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs leading-relaxed text-[#6E6256]",
+										children: "Tap Check for Updates to check for a newer version."
+									}),
+									updateState.status === "up-to-date" && isAheadOfGitHubRelease && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs leading-relaxed text-[#A14A1A]",
+										children: [
+											"Running v",
+											appVersion,
+											" (GitHub Releases is still on v",
+											updateState.latestVersion,
+											"). Push to GitHub to publish v",
+											appVersion,
+											"."
+										]
+									}),
+									updateState.status === "up-to-date" && !isAheadOfGitHubRelease && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "flex items-center gap-1.5 text-xs font-semibold text-[#166534]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+											"You are on the latest version (v",
+											appVersion,
+											")"
+										] })]
+									}),
+									updateState.status === "update-available" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "text-xs font-semibold text-[#A14A1A]",
+											children: ["Update available: v", updateState.latestVersion]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 											href: resolvedApkOrReleaseUrl,
 											target: "_blank",
 											rel: "noopener noreferrer",
-											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-											type: "button",
-											onClick: handleCopyApkLink,
-											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "APK Link Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy APK Link" })] })
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-											type: "button",
-											onClick: handleShareApkLink,
-											className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share App Link" })]
-										})
-									]
-								})
-							]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-							className: "border-t border-[#E6DDD0] pt-4",
-							children: !confirmClear ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setConfirmClear(true),
-								className: "min-h-[44px] w-full rounded-xl border border-[#991B1B]/25 bg-[#FFFEFB] px-4 py-2 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/8",
-								children: "Clear All Ledger Entries"
-							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setConfirmClear(false),
-									className: "min-h-[44px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-xs font-semibold text-[#6E6256]",
-									children: "Cancel"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => {
-										onResetAllEntries();
-										setConfirmClear(false);
-										onClose();
-									},
-									className: "min-h-[44px] flex-1 rounded-xl bg-[#991B1B] text-xs font-semibold text-white hover:bg-[#7F1D1D]",
-									children: "Confirm Clear All"
-								})]
+											className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
+										})]
+									}),
+									(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs leading-relaxed text-[#991B1B]",
+										children: updateState.errorMessage || "Unable to check updates right now."
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-2.5 grid grid-cols-2 gap-2",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: updateState.status === "checking",
+										onClick: onCheckForUpdates,
+										className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+										href: resolvedApkOrReleaseUrl,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download APK" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: handleCopyApkLink,
+										className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+										children: copiedUrl ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "APK Link Copied" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "h-3.5 w-3.5 shrink-0 text-[#A14A1A]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Copy APK Link" })] })
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: handleShareApkLink,
+										className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Share App Link" })]
+									})
+								]
 							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+						className: "border-t border-[#E6DDD0] pt-4",
+						children: !confirmClear ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setConfirmClear(true),
+							className: "min-h-[44px] w-full rounded-xl border border-[#991B1B]/25 bg-[#FFFEFB] px-4 py-2 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/8",
+							children: "Clear All Ledger Entries"
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setConfirmClear(false),
+								className: "min-h-[44px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-xs font-semibold text-[#6E6256]",
+								children: "Cancel"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onResetAllEntries();
+									setConfirmClear(false);
+									onClose();
+								},
+								className: "min-h-[44px] flex-1 rounded-xl bg-[#991B1B] text-xs font-semibold text-white hover:bg-[#7F1D1D]",
+								children: "Confirm Clear All"
+							})]
 						})
-					]
-				})
-			]
+					})
+				]
+			})]
 		})
 	});
 };
@@ -14940,10 +14955,10 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 			role: "dialog",
 			"aria-modal": "true",
 			"aria-labelledby": "payment-sheet-title",
-			className: "max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-md sm:rounded-2xl sm:p-6",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] shadow-xl sm:max-w-md sm:rounded-2xl",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "shrink-0 px-5 pt-4 pb-2 sm:px-6 sm:pt-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-4",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: "payment-sheet-title",
@@ -14956,10 +14971,12 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 						"aria-label": "Close modal",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-5 w-5" })
 					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
-					onSubmit: handleSubmit,
-					className: "mt-4 space-y-4",
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: handleSubmit,
+				className: "flex min-h-0 flex-1 flex-col",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-2 sm:px-6",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 							className: "block text-xs font-semibold text-[#6E6256]",
@@ -15127,24 +15144,23 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 							role: "alert",
 							className: "text-xs font-medium text-[#991B1B]",
 							children: error
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex gap-2.5 pt-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onClose,
-								className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
-								children: "Cancel"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "submit",
-								disabled: baseDue <= 0 || exceedsDue,
-								className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
-								children: editingEntry ? "Update Payment" : "Save Payment"
-							})]
 						})
 					]
-				})
-			]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
+						children: "Cancel"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "submit",
+						disabled: baseDue <= 0 || exceedsDue,
+						className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
+						children: editingEntry ? "Update Payment" : "Save Payment"
+					})]
+				})]
+			})]
 		})
 	});
 };
@@ -15212,23 +15228,25 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 	});
 };
 // src/hooks/useAppUpdater.ts
-var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_1";
+var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_2";
 var CACHE_TTL_MS = 9e5;
 function useAppUpdater() {
 	const [state, setState] = (0, import_react.useState)({
 		status: "idle",
 		latestVersion: null,
 		latestTag: null,
+		latestAssetName: null,
 		downloadUrl: RELEASE_PAGE_URL,
 		releaseUrl: RELEASE_PAGE_URL,
 		errorMessage: null
 	});
-	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, latestTag, downloadUrl, releaseUrl) => {
+	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, latestTag, latestAssetName, downloadUrl, releaseUrl) => {
 		const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
 		setState({
 			status: hasNewer ? "update-available" : "up-to-date",
 			latestVersion,
 			latestTag,
+			latestAssetName,
 			downloadUrl: downloadUrl || releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 			releaseUrl: releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 			errorMessage: null
@@ -15250,7 +15268,7 @@ function useAppUpdater() {
 			if (cachedRaw) {
 				const cached = JSON.parse(cachedRaw);
 				if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
-					applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.downloadUrl, cached.releaseUrl);
+					applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.latestAssetName ?? null, cached.downloadUrl, cached.releaseUrl);
 					return;
 				}
 			}
@@ -15305,17 +15323,20 @@ function useAppUpdater() {
 			}
 			const normalized = normalizeVersionTag(rawTag);
 			const resolvedRelease = data.html_url || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
-			const resolvedDownload = findVersionedApkAssetUrl(data.assets) || resolvedRelease;
+			const resolvedAsset = findVersionedApkAsset(data.assets);
+			const resolvedDownload = resolvedAsset?.url || resolvedRelease;
+			const resolvedAssetName = resolvedAsset?.name ?? null;
 			try {
 				window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
 					checkedAt: Date.now(),
 					latestVersion: normalized,
 					latestTag: rawTag.trim(),
+					latestAssetName: resolvedAssetName,
 					downloadUrl: resolvedDownload,
 					releaseUrl: resolvedRelease
 				}));
 			} catch {}
-			applyReleaseResult(normalized, rawTag.trim(), resolvedDownload, resolvedRelease);
+			applyReleaseResult(normalized, rawTag.trim(), resolvedAssetName, resolvedDownload, resolvedRelease);
 		} catch {
 			if (!silent) setState((prev) => ({
 				...prev,

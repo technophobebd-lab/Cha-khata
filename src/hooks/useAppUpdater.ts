@@ -5,7 +5,7 @@ import {
   RELEASE_PAGE_URL,
   ReleaseAssetSummary,
   compareVersions,
-  findVersionedApkAssetUrl,
+  findVersionedApkAsset,
   normalizeVersionTag,
 } from '../config/appRelease';
 
@@ -21,6 +21,7 @@ export interface AppUpdateState {
   status: UpdateStatus;
   latestVersion: string | null;
   latestTag: string | null;
+  latestAssetName: string | null;
   downloadUrl: string;
   releaseUrl: string;
   errorMessage: string | null;
@@ -30,11 +31,12 @@ interface CachedCheck {
   checkedAt: number;
   latestVersion: string;
   latestTag: string;
+  latestAssetName: string | null;
   downloadUrl: string;
   releaseUrl: string;
 }
 
-const SESSION_CACHE_KEY = 'chakhata_release_check_v3_2_1';
+const SESSION_CACHE_KEY = 'chakhata_release_check_v3_2_2';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 interface GitHubReleasePayload {
@@ -48,18 +50,26 @@ export function useAppUpdater() {
     status: 'idle',
     latestVersion: null,
     latestTag: null,
+    latestAssetName: null,
     downloadUrl: RELEASE_PAGE_URL,
     releaseUrl: RELEASE_PAGE_URL,
     errorMessage: null,
   });
 
   const applyReleaseResult = useCallback(
-    (latestVersion: string, latestTag: string, downloadUrl: string, releaseUrl: string) => {
+    (
+      latestVersion: string,
+      latestTag: string,
+      latestAssetName: string | null,
+      downloadUrl: string,
+      releaseUrl: string,
+    ) => {
       const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
       setState({
         status: hasNewer ? 'update-available' : 'up-to-date',
         latestVersion,
         latestTag,
+        latestAssetName,
         downloadUrl: downloadUrl || releaseUrl || RELEASE_PAGE_URL,
         releaseUrl: releaseUrl || RELEASE_PAGE_URL,
         errorMessage: null,
@@ -93,6 +103,7 @@ export function useAppUpdater() {
               applyReleaseResult(
                 cached.latestVersion,
                 cached.latestTag || `v${cached.latestVersion}`,
+                cached.latestAssetName ?? null,
                 cached.downloadUrl,
                 cached.releaseUrl,
               );
@@ -163,8 +174,9 @@ export function useAppUpdater() {
 
         const normalized = normalizeVersionTag(rawTag);
         const resolvedRelease = data.html_url || RELEASE_PAGE_URL;
-        const resolvedAssetUrl = findVersionedApkAssetUrl(data.assets);
-        const resolvedDownload = resolvedAssetUrl || resolvedRelease;
+        const resolvedAsset = findVersionedApkAsset(data.assets);
+        const resolvedDownload = resolvedAsset?.url || resolvedRelease;
+        const resolvedAssetName = resolvedAsset?.name ?? null;
 
         try {
           window.sessionStorage.setItem(
@@ -173,6 +185,7 @@ export function useAppUpdater() {
               checkedAt: Date.now(),
               latestVersion: normalized,
               latestTag: rawTag.trim(),
+              latestAssetName: resolvedAssetName,
               downloadUrl: resolvedDownload,
               releaseUrl: resolvedRelease,
             } satisfies CachedCheck),
@@ -181,7 +194,13 @@ export function useAppUpdater() {
           // Ignore storage errors
         }
 
-        applyReleaseResult(normalized, rawTag.trim(), resolvedDownload, resolvedRelease);
+        applyReleaseResult(
+          normalized,
+          rawTag.trim(),
+          resolvedAssetName,
+          resolvedDownload,
+          resolvedRelease,
+        );
       } catch {
         if (!silent) {
           setState((prev) => ({

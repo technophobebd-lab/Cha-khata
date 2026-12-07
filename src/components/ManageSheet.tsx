@@ -19,6 +19,7 @@ import {
   GITHUB_REPO,
   RELEASE_PAGE_URL,
   buildVersionedApkName,
+  compareVersions,
 } from '../config/appRelease';
 import {AppUpdateState} from '../hooks/useAppUpdater';
 import {
@@ -167,7 +168,11 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   };
 
   const resolvedApkOrReleaseUrl = updateState.downloadUrl || RELEASE_PAGE_URL;
-  const expectedApkLabel = buildVersionedApkName(updateState.latestVersion || appVersion);
+  const resolvedApkLabel =
+    updateState.latestAssetName || buildVersionedApkName(updateState.latestVersion || appVersion);
+  const isAheadOfGitHubRelease =
+    Boolean(updateState.latestVersion) &&
+    compareVersions(updateState.latestVersion as string, appVersion) < 0;
 
   const handleCopyApkLink = async () => {
     try {
@@ -175,7 +180,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
       setCopiedUrl(true);
       onNotify(
         resolvedApkOrReleaseUrl.endsWith('.apk')
-          ? `Copied ${expectedApkLabel} link`
+          ? `Copied ${resolvedApkLabel} link`
           : 'Copied latest release page link',
       );
       window.setTimeout(() => setCopiedUrl(false), 2500);
@@ -187,7 +192,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   const handleShareApkLink = async () => {
     const result = await shareExternalLink({
       title: 'ChaKhata Android App',
-      text: `Download ChaKhata (${expectedApkLabel}) for Android:`,
+      text: `Download ChaKhata (${resolvedApkLabel}) for Android:`,
       url: resolvedApkOrReleaseUrl,
     });
     if (result === 'copied') {
@@ -208,44 +213,46 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="manage-sheet-title"
-        className="max-h-[85dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))] shadow-xl sm:max-w-lg sm:rounded-2xl sm:p-6"
+        className="flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#E6DDD0] bg-[#FFFEFB] shadow-xl sm:max-w-lg sm:rounded-2xl"
       >
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
+        <div className="shrink-0 px-5 pt-4 pb-3 sm:px-6 sm:pt-6">
+          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E6DDD0] sm:hidden" />
 
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]">
-              {!imgFailed ? (
-                <img
-                  src={LOGO_SRC}
-                  alt="ChaKhata tea cup icon"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <span className="font-mono text-sm font-bold text-[#A14A1A]">৳</span>
-              )}
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]">
+                {!imgFailed ? (
+                  <img
+                    src={LOGO_SRC}
+                    alt="ChaKhata tea cup icon"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="font-mono text-sm font-bold text-[#A14A1A]">৳</span>
+                )}
+              </div>
+              <div>
+                <h2 id="manage-sheet-title" className="font-display text-lg font-semibold text-[#1F1915]">
+                  Stores &amp; Quick Presets
+                </h2>
+                <p className="text-xs text-[#6E6256]">ChaKhata · Version {appVersion}</p>
+              </div>
             </div>
-            <div>
-              <h2 id="manage-sheet-title" className="font-display text-lg font-semibold text-[#1F1915]">
-                Stores &amp; Quick Presets
-              </h2>
-              <p className="text-xs text-[#6E6256]">ChaKhata · Version {appVersion}</p>
-            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#6E6256] hover:bg-[#EFE9DE]"
+              aria-label="Close settings"
+            >
+              <X className="h-5 w-5" />
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#6E6256] hover:bg-[#EFE9DE]"
-            aria-label="Close settings"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
-        <div className="mt-5 space-y-6">
+        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
           {/* Rename Stores */}
           <section>
             <h3 className="text-xs font-semibold text-[#6E6256]">Store Names</h3>
@@ -444,18 +451,22 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
 
           {/* Downloadable APK, GitHub Releases Update Checker & Second Phone */}
           <section className="rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 p-3.5 text-xs text-[#6E6256]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <Smartphone className="h-4 w-4 shrink-0 text-[#A14A1A]" />
-                <p className="font-semibold text-[#1F1915]">Downloadable APK &amp; Second Phone</p>
+                <p className="truncate font-semibold text-[#1F1915]">
+                  Downloadable APK &amp; Second Phone
+                </p>
               </div>
-              <span className="font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums">
-                Installed v{appVersion}
+              <span className="shrink-0 font-mono text-[11px] font-semibold text-[#1F1915] tabular-nums whitespace-nowrap">
+                Running v{appVersion}
               </span>
             </div>
 
             <p className="mt-1.5 truncate text-[11px] leading-relaxed text-[#6E6256]">
-              {GITHUB_OWNER}/{GITHUB_REPO} · {expectedApkLabel}
+              {updateState.latestVersion
+                ? `${GITHUB_OWNER}/${GITHUB_REPO} · GitHub v${updateState.latestVersion} (${resolvedApkLabel})`
+                : `${GITHUB_OWNER}/${GITHUB_REPO} · ${buildVersionedApkName(appVersion)}`}
             </p>
 
             {/* Update Status Banner */}
@@ -470,7 +481,13 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                   Tap Check for Updates to check for a newer version.
                 </p>
               )}
-              {updateState.status === 'up-to-date' && (
+              {updateState.status === 'up-to-date' && isAheadOfGitHubRelease && (
+                <p className="text-xs leading-relaxed text-[#A14A1A]">
+                  Running v{appVersion} (GitHub Releases is still on v{updateState.latestVersion}).
+                  Push to GitHub to publish v{appVersion}.
+                </p>
+              )}
+              {updateState.status === 'up-to-date' && !isAheadOfGitHubRelease && (
                 <p className="flex items-center gap-1.5 text-xs font-semibold text-[#166534]">
                   <Check className="h-3.5 w-3.5 shrink-0" />
                   <span>You are on the latest version (v{appVersion})</span>

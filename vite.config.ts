@@ -27,7 +27,7 @@ export default defineConfig(() => {
           name: 'ChaKhata — Tea & Grocery Expense Ledger',
           short_name: 'ChaKhata',
           description:
-            'Version 3.2.1 offline-first daily expense tracker for your tea store and grocery store with quick-tap presets, inline calculator, payments, Google Drive backup, and automatic due calculation in BDT (৳).',
+            'Version 3.2.2 offline-first daily expense tracker for your tea store and grocery store with quick-tap presets, inline calculator, payments, Google Drive backup, and automatic due calculation in BDT (৳).',
           theme_color: '#FFFEFB',
           background_color: '#F7F3EC',
           display: 'standalone',

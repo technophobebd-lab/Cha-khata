@@ -601,6 +601,10 @@
     max-height: 85dvh;
   }
 
+  .min-h-0 {
+    min-height: 0;
+  }
+
   .min-h-\[32px\] {
     min-height: 32px;
   }
@@ -760,6 +764,10 @@
 
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flex-col {
+    flex-direction: column;
   }
 
   .flex-wrap {
@@ -1164,6 +1172,10 @@
     padding-top: calc(var(--spacing) * 2.5);
   }
 
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
@@ -1190,6 +1202,10 @@
 
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
+  }
+
+  .pb-\[max\(16px\,env\(safe-area-inset-bottom\)\)\] {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
   .pb-\[max\(20px\,env\(safe-area-inset-bottom\)\)\] {
@@ -1606,6 +1622,14 @@
 
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
+    }
+
+    .sm\:pt-6 {
+      padding-top: calc(var(--spacing) * 6);
+    }
+
+    .sm\:pb-6 {
+      padding-bottom: calc(var(--spacing) * 6);
     }
 
     .sm\:text-4xl {

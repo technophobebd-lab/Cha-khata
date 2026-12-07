@@ -106,6 +106,7 @@ jobs:
             ls -la android/app/build/outputs/apk/release/ || true
             exit 1
           fi
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$BUILT_APK"
           cp "$BUILT_APK" "$APK_NAME"
           ls -lh "$APK_NAME"
 
@@ -116,7 +117,7 @@ jobs:
           path: ${{ steps.meta.outputs.apk_name }}
 
       - name: Publish versioned APK to GitHub Releases
-        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
