@@ -6,6 +6,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  FileSpreadsheet,
   FolderUp,
   Pencil,
   Plus,
@@ -110,6 +111,7 @@ interface ManageSheetProps {
   onResetAllEntries: () => Promise<void>;
   onShareToDrive: (format: 'json' | 'csv') => Promise<void>;
   onImportBackup: (rawJson: string) => {ok: boolean; error?: string};
+  onOpenMonthlyReport: () => void;
   onNotify: (message: string) => void;
 }
 
@@ -133,6 +135,7 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
   onResetAllEntries,
   onShareToDrive,
   onImportBackup,
+  onOpenMonthlyReport,
   onNotify,
 }) => {
   const [teaName, setTeaName] = useState(stores.tea.name);
@@ -777,6 +780,15 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
               >
                 <Upload className="h-4 w-4 shrink-0 text-[#166534]" />
                 <span>Restore Backup (.json)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenMonthlyReport}
+                className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/80 px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] whitespace-nowrap"
+              >
+                <FileSpreadsheet className="h-4 w-4 shrink-0 text-[#A14A1A]" />
+                <span>Monthly Report &amp; Excel (.xlsx)</span>
               </button>
             </div>
 

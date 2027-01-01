@@ -4,11 +4,12 @@
  */
 
 import {useEffect, useRef, useState} from 'react';
-import {Banknote, Check, Download, Plus, Settings2, Undo2, X} from 'lucide-react';
+import {Banknote, Check, Download, FileSpreadsheet, Plus, Settings2, Undo2, X} from 'lucide-react';
 import {DashboardSummary} from './components/DashboardSummary';
 import {ExpenseSheet} from './components/ExpenseSheet';
 import {LedgerList} from './components/LedgerList';
 import {ManageSheet} from './components/ManageSheet';
+import {MonthlyReportSheet} from './components/MonthlyReportSheet';
 import {OfflineIndicator, PWAInstallButton} from './components/PWAControls';
 import {PaymentSheet} from './components/PaymentSheet';
 import {QuickTapPanel} from './components/QuickTapPanel';
@@ -79,6 +80,7 @@ export default function App() {
   const [editingPayment, setEditingPayment] = useState<PaymentEntry | null>(null);
 
   const [manageSheetOpen, setManageSheetOpen] = useState(false);
+  const [reportSheetOpen, setReportSheetOpen] = useState(false);
 
   // Swipe-to-dismiss state for dark Undo bar
   const [toastSwipeX, setToastSwipeX] = useState(0);
@@ -108,7 +110,7 @@ export default function App() {
     };
   }, []);
 
-  const anyModalOpen = expenseSheetOpen || paymentSheetOpen || manageSheetOpen;
+  const anyModalOpen = expenseSheetOpen || paymentSheetOpen || manageSheetOpen || reportSheetOpen;
   const hideBottomBar = anyModalOpen || isInputFocused;
 
   const activeTotals = getFilteredTotals(activeStore);
@@ -175,7 +177,7 @@ export default function App() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <PWAInstallButton />
             <button
               type="button"
@@ -194,8 +196,18 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setReportSheetOpen(true)}
+              aria-label="Open Monthly Report"
+              title="Monthly Report"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0"
+            >
+              <FileSpreadsheet className="h-4 w-4 text-[#A14A1A]" />
+              <span>Report</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setManageSheetOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0"
             >
               <Settings2 className="h-4 w-4 text-[#6E6256]" />
               <span>
@@ -466,6 +478,18 @@ export default function App() {
         onResetAllEntries={resetAllEntries}
         onShareToDrive={shareBackupToDrive}
         onImportBackup={importBackup}
+        onOpenMonthlyReport={() => {
+          setManageSheetOpen(false);
+          setReportSheetOpen(true);
+        }}
+        onNotify={notifyMessage}
+      />
+
+      <MonthlyReportSheet
+        isOpen={reportSheetOpen}
+        entries={entries}
+        stores={stores}
+        onClose={() => setReportSheetOpen(false)}
         onNotify={notifyMessage}
       />
     </div>

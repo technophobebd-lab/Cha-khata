@@ -1,0 +1,7 @@
+# ChaKhata v3.4.0 Release Notes
+
+- **In-App Monthly Report View**: Added a dedicated read-only **Report** screen (accessible from the top header and the Manage modal) with a month picker displaying Store Breakdown (`Purchased`, `Paid`, `Remaining Due` for Tea Store, Grocery Store, and Combined Total), Category Breakdown (`Grocery`, `Smoke`, `Snacks`, `Tea`), and an Item-Wise Summary sorted highest spend first.
+- **One-Tap Multi-Tab Excel (`.xlsx`) Export**: Added **Export Monthly Report (.xlsx)** powered by SheetJS, generating a 6-tab workbook (`Summary`, `Item-Wise`, `Tea Store`, `Grocery Store`, `Grocery Items`, `Cigarettes`) via native Android Share/Drive or direct browser download.
+- **GitHub Actions Immutable Release Fix**: Updated the release workflow to check whether `v<version>` is already published before uploading assets (`overwrite_files: false`), skipping cleanly when immutable so follow-up commits stay green while still uploading signed APK artifacts.
+- **Rate-Limit-Resilient In-App Updater**: Preserved the token-free 6-hour `localStorage` release cache and public `releases/latest` fallback when GitHub API returns HTTP 403/429.
+- **Full Data Compatibility**: Preserved `com.chakhata.ledger` package ID, release signing config, all `localStorage` keys, store IDs (`"tea"`, `"grocery"`), JSON backup/restore compatibility with `v3.2.3`/`v3.3.0`, and Drive JSON/CSV exports.
