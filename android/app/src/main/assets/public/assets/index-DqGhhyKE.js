@@ -13527,6 +13527,10 @@ function normalizeVersionTag(tag) {
 function buildVersionedApkName(version = APP_VERSION) {
 	return `ChaKhata-v${normalizeVersionTag(version)}.apk`;
 }
+function buildVersionedApkUrl(tagName, assetName) {
+	const cleanTag = tagName.trim().startsWith("v") ? tagName.trim() : `v${normalizeVersionTag(tagName)}`;
+	return `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/${cleanTag}/${assetName && assetName.trim() ? assetName.trim() : buildVersionedApkName(cleanTag)}`;
+}
 function findVersionedApkAsset(assets) {
 	if (!Array.isArray(assets) || assets.length === 0) return null;
 	const versionedMatch = assets.find((asset) => typeof asset.name === "string" && /^ChaKhata-v.*\.apk$/i.test(asset.name.trim()) && typeof asset.browser_download_url === "string" && asset.browser_download_url.length > 0);
@@ -13552,6 +13556,20 @@ function compareVersions(latestTag, currentVersion = APP_VERSION) {
 		if (left < right) return -1;
 	}
 	return 0;
+}
+function extractTagFromReleasesUrl(resolvedUrl) {
+	if (!resolvedUrl) return null;
+	const match = resolvedUrl.match(/\/releases\/tag\/([^/?#]+)/i);
+	if (!match?.[1]) return null;
+	try {
+		return decodeURIComponent(match[1]).trim() || null;
+	} catch {
+		return match[1].trim() || null;
+	}
+}
+function extractTagFromReleasesHtml(html) {
+	if (!html) return null;
+	return html.match(/\/technophobebd-lab\/Cha-khata\/releases\/tag\/(v?\d+\.\d+\.\d+[^"'\s<#?]*)/i)?.[1]?.trim() || null;
 }
 // node_modules/@capacitor/core/dist/index.js
 /*! Capacitor: https://capacitorjs.com/ - MIT License */
@@ -14149,10 +14167,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BjVLm2gF.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-__ZZSbfN.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Bb_jLS5F.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-DC_yIidR.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14456,6 +14474,12 @@ function formatLastBackupLabel(timestamp) {
 function getDaysRemaining(deletedAt) {
 	const leftMs = Math.max(0, deletedAt + SEVEN_DAYS_MS$1 - Date.now());
 	return Math.max(1, Math.ceil(leftMs / 864e5));
+}
+function formatLastCheckedLabel(timestamp, fromCache) {
+	if (!timestamp) return null;
+	const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 6e4));
+	const when = mins < 1 ? "just now" : mins < 60 ? `${mins}m ago` : `${Math.floor(mins / 60)}h ago`;
+	return fromCache ? `Checked ${when} (6h cache)` : `Checked ${when}`;
 }
 var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBackupAt, updateState, onCheckForUpdates, onClose, onUpdateStoreProfile, onAddPreset, onUpdatePreset, onDeletePreset, onRestoreDeletedEntry, onPermanentlyDeleteTrash, onRestorePresets, onResetAllEntries, onShareToDrive, onImportBackup, onNotify }) => {
 	const [teaName, setTeaName] = (0, import_react.useState)(stores.tea.name);
@@ -15130,9 +15154,26 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBa
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Download Update (.apk)" })]
 										})]
 									}),
+									updateState.status === "rate-limited" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "space-y-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs leading-relaxed text-[#A14A1A]",
+											children: updateState.errorMessage || "GitHub API limit reached — open Releases directly to download the latest APK."
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+											href: "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
+											target: "_blank",
+											rel: "noopener noreferrer",
+											className: "inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Open Releases Page" })]
+										})]
+									}),
 									(updateState.status === "offline" || updateState.status === "error") && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs leading-relaxed text-[#991B1B]",
 										children: updateState.errorMessage || "Unable to check updates right now."
+									}),
+									formatLastCheckedLabel(updateState.lastCheckedAt, updateState.fromCache) && updateState.status !== "checking" && updateState.status !== "rate-limited" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "mt-1 text-[11px] text-[#6E6256]",
+										children: formatLastCheckedLabel(updateState.lastCheckedAt, updateState.fromCache)
 									})
 								]
 							}),
@@ -15829,8 +15870,31 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 	});
 };
 // src/hooks/useAppUpdater.ts
-var SESSION_CACHE_KEY = "chakhata_release_check_v3_3_0";
-var CACHE_TTL_MS = 9e5;
+var RELEASE_CACHE_KEY = "chakhata_release_check_v1";
+var CACHE_TTL_MS = 216e5;
+function readCachedReleaseCheck() {
+	if (typeof window === "undefined") return null;
+	try {
+		const raw = window.localStorage.getItem(RELEASE_CACHE_KEY);
+		if (!raw) return null;
+		const parsed = JSON.parse(raw);
+		if (!parsed || typeof parsed.latestVersion !== "string" || typeof parsed.checkedAt !== "number") return null;
+		if (parsed.appVersion && parsed.appVersion !== "3.3.0") return null;
+		if (Date.now() - parsed.checkedAt >= CACHE_TTL_MS) return null;
+		return parsed;
+	} catch {
+		return null;
+	}
+}
+function writeCachedReleaseCheck(entry) {
+	if (typeof window === "undefined") return;
+	try {
+		window.localStorage.setItem(RELEASE_CACHE_KEY, JSON.stringify({
+			...entry,
+			appVersion: APP_VERSION
+		}));
+	} catch {}
+}
 function useAppUpdater() {
 	const [state, setState] = (0, import_react.useState)({
 		status: "idle",
@@ -15839,9 +15903,11 @@ function useAppUpdater() {
 		latestAssetName: null,
 		downloadUrl: RELEASE_PAGE_URL,
 		releaseUrl: RELEASE_PAGE_URL,
+		lastCheckedAt: null,
+		fromCache: false,
 		errorMessage: null
 	});
-	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, latestTag, latestAssetName, downloadUrl, releaseUrl) => {
+	const applyReleaseResult = (0, import_react.useCallback)((latestVersion, latestTag, latestAssetName, downloadUrl, releaseUrl, checkedAt, fromCache) => {
 		const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
 		setState({
 			status: hasNewer ? "update-available" : "up-to-date",
@@ -15850,30 +15916,53 @@ function useAppUpdater() {
 			latestAssetName,
 			downloadUrl: downloadUrl || releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
 			releaseUrl: releaseUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest",
+			lastCheckedAt: checkedAt,
+			fromCache,
 			errorMessage: null
 		});
 	}, []);
+	const tryPublicRedirectFallback = (0, import_react.useCallback)(async (signal) => {
+		try {
+			const res = await fetch(RELEASE_PAGE_URL, {
+				redirect: "follow",
+				cache: "no-store",
+				signal
+			});
+			let tag = extractTagFromReleasesUrl(res.url);
+			if (!tag && res.ok) tag = extractTagFromReleasesHtml(await res.text());
+			if (!tag) return null;
+			const normalized = normalizeVersionTag(tag);
+			const assetName = buildVersionedApkName(normalized);
+			const cleanTag = tag.startsWith("v") ? tag : `v${normalized}`;
+			return {
+				appVersion: APP_VERSION,
+				checkedAt: Date.now(),
+				latestVersion: normalized,
+				latestTag: cleanTag,
+				latestAssetName: assetName,
+				downloadUrl: buildVersionedApkUrl(cleanTag, assetName),
+				releaseUrl: `${RELEASE_PAGE_URL.replace(/\/latest$/, "")}/tag/${cleanTag}`
+			};
+		} catch {
+			return null;
+		}
+	}, []);
 	const checkForUpdates = (0, import_react.useCallback)(async (options) => {
-		const force = Boolean(options?.force);
 		const silent = Boolean(options?.silent);
+		const cached = readCachedReleaseCheck();
+		if (cached) {
+			applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.latestAssetName ?? null, cached.downloadUrl, cached.releaseUrl, cached.checkedAt, true);
+			return;
+		}
 		if (typeof navigator !== "undefined" && !navigator.onLine) {
 			if (!silent) setState((prev) => ({
 				...prev,
 				status: "offline",
+				fromCache: false,
 				errorMessage: "Offline — connect to internet to check GitHub Releases."
 			}));
 			return;
 		}
-		if (!force && typeof window !== "undefined") try {
-			const cachedRaw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
-			if (cachedRaw) {
-				const cached = JSON.parse(cachedRaw);
-				if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
-					applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.latestAssetName ?? null, cached.downloadUrl, cached.releaseUrl);
-					return;
-				}
-			}
-		} catch {}
 		if (!silent) setState((prev) => ({
 			...prev,
 			status: "checking",
@@ -15888,26 +15977,37 @@ function useAppUpdater() {
 				signal: controller.signal
 			});
 			if (!res.ok) {
+				if (res.status === 403 || res.status === 429) {
+					const fallbackResult = await tryPublicRedirectFallback(controller.signal);
+					if (fallbackResult) {
+						writeCachedReleaseCheck(fallbackResult);
+						applyReleaseResult(fallbackResult.latestVersion, fallbackResult.latestTag, fallbackResult.latestAssetName, fallbackResult.downloadUrl, fallbackResult.releaseUrl, fallbackResult.checkedAt, false);
+						return;
+					}
+					if (!silent) setState((prev) => ({
+						...prev,
+						status: "rate-limited",
+						downloadUrl: RELEASE_PAGE_URL,
+						releaseUrl: RELEASE_PAGE_URL,
+						fromCache: false,
+						errorMessage: "GitHub API limit reached — open Releases directly to check or download the latest APK."
+					}));
+					return;
+				}
 				if (silent) return;
 				if (res.status === 404) {
 					setState((prev) => ({
 						...prev,
 						status: "error",
+						fromCache: false,
 						errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`
-					}));
-					return;
-				}
-				if (res.status === 403 || res.status === 429) {
-					setState((prev) => ({
-						...prev,
-						status: "error",
-						errorMessage: "GitHub API rate limit reached. Try again later."
 					}));
 					return;
 				}
 				setState((prev) => ({
 					...prev,
 					status: "error",
+					fromCache: false,
 					errorMessage: `Update check failed (HTTP ${res.status}).`
 				}));
 				return;
@@ -15918,6 +16018,7 @@ function useAppUpdater() {
 				if (!silent) setState((prev) => ({
 					...prev,
 					status: "error",
+					fromCache: false,
 					errorMessage: "Latest release tag missing in GitHub response."
 				}));
 				return;
@@ -15927,36 +16028,34 @@ function useAppUpdater() {
 			const resolvedAsset = findVersionedApkAsset(data.assets);
 			const resolvedDownload = resolvedAsset?.url || resolvedRelease;
 			const resolvedAssetName = resolvedAsset?.name ?? null;
-			try {
-				window.sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify({
-					checkedAt: Date.now(),
-					latestVersion: normalized,
-					latestTag: rawTag.trim(),
-					latestAssetName: resolvedAssetName,
-					downloadUrl: resolvedDownload,
-					releaseUrl: resolvedRelease
-				}));
-			} catch {}
-			applyReleaseResult(normalized, rawTag.trim(), resolvedAssetName, resolvedDownload, resolvedRelease);
+			const checkedAt = Date.now();
+			writeCachedReleaseCheck({
+				appVersion: APP_VERSION,
+				checkedAt,
+				latestVersion: normalized,
+				latestTag: rawTag.trim(),
+				latestAssetName: resolvedAssetName,
+				downloadUrl: resolvedDownload,
+				releaseUrl: resolvedRelease
+			});
+			applyReleaseResult(normalized, rawTag.trim(), resolvedAssetName, resolvedDownload, resolvedRelease, checkedAt, false);
 		} catch {
 			if (!silent) setState((prev) => ({
 				...prev,
 				status: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "error",
+				fromCache: false,
 				errorMessage: typeof navigator !== "undefined" && !navigator.onLine ? "Offline — connect to internet to check GitHub Releases." : "Could not reach GitHub Releases right now."
 			}));
 		} finally {
 			window.clearTimeout(timeoutId);
 		}
-	}, [applyReleaseResult]);
+	}, [applyReleaseResult, tryPublicRedirectFallback]);
 	(0, import_react.useEffect)(() => {
 		checkForUpdates({ silent: true });
 	}, [checkForUpdates]);
 	return {
 		updateState: state,
-		checkForUpdates: () => checkForUpdates({
-			force: true,
-			silent: false
-		})
+		checkForUpdates: () => checkForUpdates({ silent: false })
 	};
 }
 // src/hooks/useLedgerStore.ts

@@ -76,3 +76,20 @@ export function compareVersions(latestTag: string, currentVersion: string = APP_
   }
   return 0;
 }
+
+export function extractTagFromReleasesUrl(resolvedUrl?: string | null): string | null {
+  if (!resolvedUrl) return null;
+  const match = resolvedUrl.match(/\/releases\/tag\/([^/?#]+)/i);
+  if (!match?.[1]) return null;
+  try {
+    return decodeURIComponent(match[1]).trim() || null;
+  } catch {
+    return match[1].trim() || null;
+  }
+}
+
+export function extractTagFromReleasesHtml(html?: string | null): string | null {
+  if (!html) return null;
+  const match = html.match(/\/technophobebd-lab\/Cha-khata\/releases\/tag\/(v?\d+\.\d+\.\d+[^"'\s<#?]*)/i);
+  return match?.[1]?.trim() || null;
+}

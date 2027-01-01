@@ -4,7 +4,11 @@ import {
   LATEST_RELEASE_API,
   RELEASE_PAGE_URL,
   ReleaseAssetSummary,
+  buildVersionedApkName,
+  buildVersionedApkUrl,
   compareVersions,
+  extractTagFromReleasesHtml,
+  extractTagFromReleasesUrl,
   findVersionedApkAsset,
   normalizeVersionTag,
 } from '../config/appRelease';
@@ -14,6 +18,7 @@ export type UpdateStatus =
   | 'checking'
   | 'up-to-date'
   | 'update-available'
+  | 'rate-limited'
   | 'offline'
   | 'error';
 
@@ -24,10 +29,13 @@ export interface AppUpdateState {
   latestAssetName: string | null;
   downloadUrl: string;
   releaseUrl: string;
+  lastCheckedAt: number | null;
+  fromCache: boolean;
   errorMessage: string | null;
 }
 
 interface CachedCheck {
+  appVersion?: string;
   checkedAt: number;
   latestVersion: string;
   latestTag: string;
@@ -36,13 +44,50 @@ interface CachedCheck {
   releaseUrl: string;
 }
 
-const SESSION_CACHE_KEY = 'chakhata_release_check_v3_3_0';
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const RELEASE_CACHE_KEY = 'chakhata_release_check_v1';
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 interface GitHubReleasePayload {
   tag_name?: string;
   html_url?: string;
   assets?: ReleaseAssetSummary[];
+}
+
+function readCachedReleaseCheck(): CachedCheck | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(RELEASE_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CachedCheck;
+    if (
+      !parsed ||
+      typeof parsed.latestVersion !== 'string' ||
+      typeof parsed.checkedAt !== 'number'
+    ) {
+      return null;
+    }
+    if (parsed.appVersion && parsed.appVersion !== APP_VERSION) {
+      return null;
+    }
+    if (Date.now() - parsed.checkedAt >= CACHE_TTL_MS) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedReleaseCheck(entry: CachedCheck): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(
+      RELEASE_CACHE_KEY,
+      JSON.stringify({...entry, appVersion: APP_VERSION}),
+    );
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
 }
 
 export function useAppUpdater() {
@@ -53,6 +98,8 @@ export function useAppUpdater() {
     latestAssetName: null,
     downloadUrl: RELEASE_PAGE_URL,
     releaseUrl: RELEASE_PAGE_URL,
+    lastCheckedAt: null,
+    fromCache: false,
     errorMessage: null,
   });
 
@@ -63,6 +110,8 @@ export function useAppUpdater() {
       latestAssetName: string | null,
       downloadUrl: string,
       releaseUrl: string,
+      checkedAt: number,
+      fromCache: boolean,
     ) => {
       const hasNewer = compareVersions(latestVersion, APP_VERSION) > 0;
       setState({
@@ -72,47 +121,77 @@ export function useAppUpdater() {
         latestAssetName,
         downloadUrl: downloadUrl || releaseUrl || RELEASE_PAGE_URL,
         releaseUrl: releaseUrl || RELEASE_PAGE_URL,
+        lastCheckedAt: checkedAt,
+        fromCache,
         errorMessage: null,
       });
     },
     [],
   );
 
+  const tryPublicRedirectFallback = useCallback(
+    async (signal: AbortSignal): Promise<CachedCheck | null> => {
+      try {
+        const res = await fetch(RELEASE_PAGE_URL, {
+          redirect: 'follow',
+          cache: 'no-store',
+          signal,
+        });
+        let tag = extractTagFromReleasesUrl(res.url);
+        if (!tag && res.ok) {
+          const html = await res.text();
+          tag = extractTagFromReleasesHtml(html);
+        }
+        if (!tag) return null;
+
+        const normalized = normalizeVersionTag(tag);
+        const assetName = buildVersionedApkName(normalized);
+        const cleanTag = tag.startsWith('v') ? tag : `v${normalized}`;
+        return {
+          appVersion: APP_VERSION,
+          checkedAt: Date.now(),
+          latestVersion: normalized,
+          latestTag: cleanTag,
+          latestAssetName: assetName,
+          downloadUrl: buildVersionedApkUrl(cleanTag, assetName),
+          releaseUrl: `${RELEASE_PAGE_URL.replace(/\/latest$/, '')}/tag/${cleanTag}`,
+        };
+      } catch {
+        return null;
+      }
+    },
+    [],
+  );
+
   const checkForUpdates = useCallback(
-    async (options?: {force?: boolean; silent?: boolean}) => {
-      const force = Boolean(options?.force);
+    async (options?: {silent?: boolean}) => {
       const silent = Boolean(options?.silent);
+
+      // Reuse 6-hour localStorage cache for both launch checks and manual taps until expired
+      const cached = readCachedReleaseCheck();
+      if (cached) {
+        applyReleaseResult(
+          cached.latestVersion,
+          cached.latestTag || `v${cached.latestVersion}`,
+          cached.latestAssetName ?? null,
+          cached.downloadUrl,
+          cached.releaseUrl,
+          cached.checkedAt,
+          true,
+        );
+        return;
+      }
 
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
         if (!silent) {
           setState((prev) => ({
             ...prev,
             status: 'offline',
+            fromCache: false,
             errorMessage: 'Offline — connect to internet to check GitHub Releases.',
           }));
         }
         return;
-      }
-
-      if (!force && typeof window !== 'undefined') {
-        try {
-          const cachedRaw = window.sessionStorage.getItem(SESSION_CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw) as CachedCheck;
-            if (cached.latestVersion && Date.now() - cached.checkedAt < CACHE_TTL_MS) {
-              applyReleaseResult(
-                cached.latestVersion,
-                cached.latestTag || `v${cached.latestVersion}`,
-                cached.latestAssetName ?? null,
-                cached.downloadUrl,
-                cached.releaseUrl,
-              );
-              return;
-            }
-          }
-        } catch {
-          // Ignore invalid cache
-        }
       }
 
       if (!silent) {
@@ -134,26 +213,49 @@ export function useAppUpdater() {
         });
 
         if (!res.ok) {
+          if (res.status === 403 || res.status === 429) {
+            const fallbackResult = await tryPublicRedirectFallback(controller.signal);
+            if (fallbackResult) {
+              writeCachedReleaseCheck(fallbackResult);
+              applyReleaseResult(
+                fallbackResult.latestVersion,
+                fallbackResult.latestTag,
+                fallbackResult.latestAssetName,
+                fallbackResult.downloadUrl,
+                fallbackResult.releaseUrl,
+                fallbackResult.checkedAt,
+                false,
+              );
+              return;
+            }
+            if (!silent) {
+              setState((prev) => ({
+                ...prev,
+                status: 'rate-limited',
+                downloadUrl: RELEASE_PAGE_URL,
+                releaseUrl: RELEASE_PAGE_URL,
+                fromCache: false,
+                errorMessage:
+                  'GitHub API limit reached — open Releases directly to check or download the latest APK.',
+              }));
+            }
+            return;
+          }
+
           if (silent) return;
           if (res.status === 404) {
             setState((prev) => ({
               ...prev,
               status: 'error',
+              fromCache: false,
               errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`,
-            }));
-            return;
-          }
-          if (res.status === 403 || res.status === 429) {
-            setState((prev) => ({
-              ...prev,
-              status: 'error',
-              errorMessage: 'GitHub API rate limit reached. Try again later.',
             }));
             return;
           }
           setState((prev) => ({
             ...prev,
             status: 'error',
+            fromCache: false,
             errorMessage: `Update check failed (HTTP ${res.status}).`,
           }));
           return;
@@ -166,6 +268,7 @@ export function useAppUpdater() {
             setState((prev) => ({
               ...prev,
               status: 'error',
+              fromCache: false,
               errorMessage: 'Latest release tag missing in GitHub response.',
             }));
           }
@@ -177,22 +280,17 @@ export function useAppUpdater() {
         const resolvedAsset = findVersionedApkAsset(data.assets);
         const resolvedDownload = resolvedAsset?.url || resolvedRelease;
         const resolvedAssetName = resolvedAsset?.name ?? null;
+        const checkedAt = Date.now();
 
-        try {
-          window.sessionStorage.setItem(
-            SESSION_CACHE_KEY,
-            JSON.stringify({
-              checkedAt: Date.now(),
-              latestVersion: normalized,
-              latestTag: rawTag.trim(),
-              latestAssetName: resolvedAssetName,
-              downloadUrl: resolvedDownload,
-              releaseUrl: resolvedRelease,
-            } satisfies CachedCheck),
-          );
-        } catch {
-          // Ignore storage errors
-        }
+        writeCachedReleaseCheck({
+          appVersion: APP_VERSION,
+          checkedAt,
+          latestVersion: normalized,
+          latestTag: rawTag.trim(),
+          latestAssetName: resolvedAssetName,
+          downloadUrl: resolvedDownload,
+          releaseUrl: resolvedRelease,
+        });
 
         applyReleaseResult(
           normalized,
@@ -200,12 +298,15 @@ export function useAppUpdater() {
           resolvedAssetName,
           resolvedDownload,
           resolvedRelease,
+          checkedAt,
+          false,
         );
       } catch {
         if (!silent) {
           setState((prev) => ({
             ...prev,
             status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
+            fromCache: false,
             errorMessage:
               typeof navigator !== 'undefined' && !navigator.onLine
                 ? 'Offline — connect to internet to check GitHub Releases.'
@@ -216,7 +317,7 @@ export function useAppUpdater() {
         window.clearTimeout(timeoutId);
       }
     },
-    [applyReleaseResult],
+    [applyReleaseResult, tryPublicRedirectFallback],
   );
 
   useEffect(() => {
@@ -225,6 +326,6 @@ export function useAppUpdater() {
 
   return {
     updateState: state,
-    checkForUpdates: () => checkForUpdates({force: true, silent: false}),
+    checkForUpdates: () => checkForUpdates({silent: false}),
   };
 }

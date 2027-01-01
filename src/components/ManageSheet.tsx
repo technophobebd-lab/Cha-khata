@@ -63,6 +63,18 @@ function getDaysRemaining(deletedAt: number): number {
   return Math.max(1, Math.ceil(leftMs / (24 * 60 * 60 * 1000)));
 }
 
+function formatLastCheckedLabel(timestamp: number | null, fromCache: boolean): string | null {
+  if (!timestamp) return null;
+  const mins = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+  const when =
+    mins < 1
+      ? 'just now'
+      : mins < 60
+        ? `${mins}m ago`
+        : `${Math.floor(mins / 60)}h ago`;
+  return fromCache ? `Checked ${when} (6h cache)` : `Checked ${when}`;
+}
+
 interface ManageSheetProps {
   isOpen: boolean;
   appVersion: string;
@@ -838,11 +850,35 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                   </a>
                 </div>
               )}
+              {updateState.status === 'rate-limited' && (
+                <div className="space-y-2">
+                  <p className="text-xs leading-relaxed text-[#A14A1A]">
+                    {updateState.errorMessage ||
+                      'GitHub API limit reached — open Releases directly to download the latest APK.'}
+                  </p>
+                  <a
+                    href={RELEASE_PAGE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12] whitespace-nowrap"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                    <span>Open Releases Page</span>
+                  </a>
+                </div>
+              )}
               {(updateState.status === 'offline' || updateState.status === 'error') && (
                 <p className="text-xs leading-relaxed text-[#991B1B]">
                   {updateState.errorMessage || 'Unable to check updates right now.'}
                 </p>
               )}
+              {formatLastCheckedLabel(updateState.lastCheckedAt, updateState.fromCache) &&
+                updateState.status !== 'checking' &&
+                updateState.status !== 'rate-limited' && (
+                  <p className="mt-1 text-[11px] text-[#6E6256]">
+                    {formatLastCheckedLabel(updateState.lastCheckedAt, updateState.fromCache)}
+                  </p>
+                )}
             </div>
 
             <div className="mt-2.5 grid grid-cols-2 gap-2">
