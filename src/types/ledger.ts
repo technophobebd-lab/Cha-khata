@@ -9,6 +9,7 @@ export type ItemCategory = 'Tea' | 'Snacks' | 'Smoke' | 'Grocery';
 export interface StoreProfile {
   id: StoreId;
   name: string;
+  shortName?: string;
 }
 
 export interface PurchaseEntry {
@@ -40,6 +41,12 @@ export interface QuickPreset {
   label: string;
   category: ItemCategory;
   defaultAmount: number;
+  askPriceOnTap?: boolean;
+}
+
+export interface DeletedLedgerItem {
+  entry: LedgerEntry;
+  deletedAt: number;
 }
 
 export interface StoreSummary {
@@ -67,21 +74,28 @@ export const DEFAULT_STORES: Record<StoreId, StoreProfile> = {
 };
 
 export const DEFAULT_PRESETS: QuickPreset[] = [
-  {id: 'preset-milk-tea', storeId: 'tea', label: 'Milk Tea', category: 'Tea', defaultAmount: 15},
-  {id: 'preset-black-tea', storeId: 'tea', label: 'Black Tea', category: 'Tea', defaultAmount: 10},
-  {id: 'preset-singara', storeId: 'tea', label: 'Singara', category: 'Snacks', defaultAmount: 15},
-  {id: 'preset-biscuit', storeId: 'tea', label: 'Biscuit', category: 'Snacks', defaultAmount: 10},
-  {id: 'preset-chips', storeId: 'tea', label: 'Chips', category: 'Snacks', defaultAmount: 20},
-  {id: 'preset-smoke', storeId: 'tea', label: 'Smoke', category: 'Smoke', defaultAmount: 18},
-  {id: 'preset-bread', storeId: 'grocery', label: 'Bread', category: 'Grocery', defaultAmount: 45},
-  {id: 'preset-eggs', storeId: 'grocery', label: 'Eggs (4 pcs)', category: 'Grocery', defaultAmount: 55},
-  {id: 'preset-milk', storeId: 'grocery', label: 'Milk (500ml)', category: 'Grocery', defaultAmount: 50},
-  {id: 'preset-water', storeId: 'grocery', label: 'Water', category: 'Grocery', defaultAmount: 20},
-  {id: 'preset-noodles', storeId: 'grocery', label: 'Noodles', category: 'Grocery', defaultAmount: 30},
-  {id: 'preset-oil', storeId: 'grocery', label: 'Cooking Oil', category: 'Grocery', defaultAmount: 180},
+  {id: 'preset-milk-tea', storeId: 'tea', label: 'Milk Tea', category: 'Tea', defaultAmount: 15, askPriceOnTap: false},
+  {id: 'preset-black-tea', storeId: 'tea', label: 'Black Tea', category: 'Tea', defaultAmount: 10, askPriceOnTap: false},
+  {id: 'preset-singara', storeId: 'tea', label: 'Singara', category: 'Snacks', defaultAmount: 15, askPriceOnTap: false},
+  {id: 'preset-biscuit', storeId: 'tea', label: 'Biscuit', category: 'Snacks', defaultAmount: 10, askPriceOnTap: false},
+  {id: 'preset-chips', storeId: 'tea', label: 'Chips', category: 'Snacks', defaultAmount: 20, askPriceOnTap: false},
+  {id: 'preset-smoke', storeId: 'tea', label: 'Smoke', category: 'Smoke', defaultAmount: 18, askPriceOnTap: false},
+  {id: 'preset-bread', storeId: 'grocery', label: 'Bread', category: 'Grocery', defaultAmount: 45, askPriceOnTap: false},
+  {id: 'preset-eggs', storeId: 'grocery', label: 'Eggs (4 pcs)', category: 'Grocery', defaultAmount: 55, askPriceOnTap: false},
+  {id: 'preset-milk', storeId: 'grocery', label: 'Milk (500ml)', category: 'Grocery', defaultAmount: 50, askPriceOnTap: false},
+  {id: 'preset-water', storeId: 'grocery', label: 'Water', category: 'Grocery', defaultAmount: 20, askPriceOnTap: false},
+  {id: 'preset-noodles', storeId: 'grocery', label: 'Noodles', category: 'Grocery', defaultAmount: 30, askPriceOnTap: false},
+  {id: 'preset-oil', storeId: 'grocery', label: 'Cooking Oil', category: 'Grocery', defaultAmount: 180, askPriceOnTap: false},
 ];
 
 export const CATEGORIES_BY_STORE: Record<StoreId, ItemCategory[]> = {
   tea: ['Tea', 'Snacks', 'Smoke'],
   grocery: ['Grocery', 'Snacks'],
 };
+
+export function getStoreDisplayName(store: StoreProfile, preferShort = false): string {
+  if (preferShort && store.shortName && store.shortName.trim().length > 0) {
+    return store.shortName.trim();
+  }
+  return store.name;
+}

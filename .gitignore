@@ -12,3 +12,5 @@ public/assets/aistudio/
 *.apk
 *.jks
 *.keystore
+chakhata-*.json
+*.csv

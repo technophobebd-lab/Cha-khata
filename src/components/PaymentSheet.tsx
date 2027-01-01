@@ -1,6 +1,12 @@
 import React, {useEffect, useState} from 'react';
-import {Calculator, X} from 'lucide-react';
-import {PaymentEntry, StoreId, StoreProfile, StoreSummary} from '../types/ledger';
+import {Calculator, Trash2, X} from 'lucide-react';
+import {
+  PaymentEntry,
+  StoreId,
+  StoreProfile,
+  StoreSummary,
+  getStoreDisplayName,
+} from '../types/ledger';
 import {formatTaka, getTodayLocalDate} from '../utils/format';
 import {InlineCalculator} from './InlineCalculator';
 
@@ -12,6 +18,7 @@ interface PaymentSheetProps {
   storeSummaries: Record<StoreId, StoreSummary>;
   onClose: () => void;
   onSave: (data: {storeId: StoreId; amount: number; date: string; note: string}) => void;
+  onDelete?: (entry: PaymentEntry) => void;
 }
 
 const scrollFocusedIntoView = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -29,6 +36,7 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
   storeSummaries,
   onClose,
   onSave,
+  onDelete,
 }) => {
   const [storeId, setStoreId] = useState<StoreId>(initialStoreId);
   const [amount, setAmount] = useState('');
@@ -158,7 +166,9 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
                         : 'border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]'
                     }`}
                   >
-                    <p className="truncate text-xs font-semibold">{stores[sid].name}</p>
+                    <p className="truncate text-xs font-semibold">
+                      {getStoreDisplayName(stores[sid], true)}
+                    </p>
                     <p className="mt-0.5 font-mono text-[11px] text-[#6E6256] tabular-nums">
                       Due: {formatTaka(due)}
                     </p>
@@ -329,7 +339,20 @@ export const PaymentSheet: React.FC<PaymentSheetProps> = ({
             )}
           </div>
 
-          <div className="shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+          <div className="shrink-0 flex gap-2 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+            {editingEntry && onDelete && (
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(editingEntry);
+                  onClose();
+                }}
+                aria-label="Delete payment"
+                className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-[#991B1B]/30 bg-[#991B1B]/6 text-[#991B1B] transition-colors hover:bg-[#991B1B]/14"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}

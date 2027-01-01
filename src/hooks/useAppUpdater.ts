@@ -36,7 +36,7 @@ interface CachedCheck {
   releaseUrl: string;
 }
 
-const SESSION_CACHE_KEY = 'chakhata_release_check_v3_2_3';
+const SESSION_CACHE_KEY = 'chakhata_release_check_v3_3_0';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 interface GitHubReleasePayload {

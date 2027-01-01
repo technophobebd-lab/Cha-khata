@@ -1,11 +1,13 @@
-import React, {useEffect, useState} from 'react';
-import {Calculator, X} from 'lucide-react';
+import React, {useEffect, useRef, useState} from 'react';
+import {Calculator, Trash2, X} from 'lucide-react';
 import {
   CATEGORIES_BY_STORE,
   ItemCategory,
   PurchaseEntry,
+  QuickPreset,
   StoreId,
   StoreProfile,
+  getStoreDisplayName,
 } from '../types/ledger';
 import {getTodayLocalDate} from '../utils/format';
 import {InlineCalculator} from './InlineCalculator';
@@ -14,6 +16,7 @@ interface ExpenseSheetProps {
   isOpen: boolean;
   initialStoreId: StoreId;
   editingEntry: PurchaseEntry | null;
+  prefillPreset?: QuickPreset | null;
   stores: Record<StoreId, StoreProfile>;
   onClose: () => void;
   onSave: (data: {
@@ -23,6 +26,7 @@ interface ExpenseSheetProps {
     amount: number;
     date: string;
   }) => void;
+  onDelete?: (entry: PurchaseEntry) => void;
 }
 
 const scrollFocusedIntoView = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -36,9 +40,11 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
   isOpen,
   initialStoreId,
   editingEntry,
+  prefillPreset,
   stores,
   onClose,
   onSave,
+  onDelete,
 }) => {
   const [storeId, setStoreId] = useState<StoreId>(initialStoreId);
   const [itemName, setItemName] = useState('');
@@ -48,6 +54,8 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
   const [showCalc, setShowCalc] = useState(false);
   const [error, setError] = useState('');
 
+  const amountInputRef = useRef<HTMLInputElement | null>(null);
+
   useEffect(() => {
     if (!isOpen) return;
     if (editingEntry) {
@@ -56,6 +64,16 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
       setCategory(editingEntry.category);
       setAmount(String(editingEntry.amount));
       setDate(editingEntry.date);
+    } else if (prefillPreset) {
+      setStoreId(prefillPreset.storeId);
+      setItemName(prefillPreset.label);
+      setCategory(prefillPreset.category);
+      setAmount(String(prefillPreset.defaultAmount));
+      setDate(getTodayLocalDate());
+      window.setTimeout(() => {
+        amountInputRef.current?.focus();
+        amountInputRef.current?.select();
+      }, 90);
     } else {
       setStoreId(initialStoreId);
       setItemName('');
@@ -65,7 +83,7 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
     }
     setShowCalc(false);
     setError('');
-  }, [isOpen, editingEntry, initialStoreId]);
+  }, [isOpen, editingEntry, prefillPreset, initialStoreId]);
 
   if (!isOpen) return null;
 
@@ -129,7 +147,11 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
 
           <div className="flex items-center justify-between gap-4">
             <h2 id="expense-sheet-title" className="font-display text-xl font-semibold text-[#1F1915]">
-              {editingEntry ? 'Edit Expense' : 'Add Daily Expense'}
+              {editingEntry
+                ? 'Edit Expense'
+                : prefillPreset
+                  ? `Set Price · ${prefillPreset.label}`
+                  : 'Add Daily Expense'}
             </h2>
             <button
               type="button"
@@ -144,142 +166,143 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-2 sm:px-6">
-          {/* Store Selection */}
-          <div>
-            <span className="block text-xs font-semibold text-[#6E6256]">Store</span>
-            <div className="mt-1.5 grid grid-cols-2 gap-2">
-              {(['tea', 'grocery'] as StoreId[]).map((sid) => (
-                <button
-                  key={sid}
-                  type="button"
-                  onClick={() => handleStoreChange(sid)}
-                  className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${
-                    storeId === sid
-                      ? 'border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]'
-                      : 'border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]'
-                  }`}
-                >
-                  {stores[sid].name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Category */}
-          <div>
-            <span className="block text-xs font-semibold text-[#6E6256]">Category</span>
-            <div className="mt-1.5 flex flex-wrap gap-2">
-              {availableCategories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategory(cat)}
-                  className={`min-h-[44px] flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                    category === cat
-                      ? 'border-[#1F1915] bg-[#1F1915] text-white'
-                      : 'border-[#E6DDD0] bg-[#FFFEFB] text-[#6E6256] hover:text-[#1F1915]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Item Name */}
-          <div>
-            <label htmlFor="expense-item-name" className="block text-xs font-semibold text-[#6E6256]">
-              Item Name
-            </label>
-            <input
-              id="expense-item-name"
-              type="text"
-              value={itemName}
-              onFocus={scrollFocusedIntoView}
-              onChange={(e) => {
-                setItemName(e.target.value);
-                if (error) setError('');
-              }}
-              placeholder={
-                storeId === 'tea'
-                  ? 'e.g., 2x Milk Tea, Singara, Smoke'
-                  : 'e.g., Bread, Eggs, Cooking Oil'
-              }
-              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3.5 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-            />
-          </div>
-
-          {/* Amount & Date */}
-          <div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <div className="flex items-center justify-between gap-1">
-                  <label htmlFor="expense-amount" className="block text-xs font-semibold text-[#6E6256]">
-                    Amount (৳)
-                  </label>
+            {/* Store Selection */}
+            <div>
+              <span className="block text-xs font-semibold text-[#6E6256]">Store</span>
+              <div className="mt-1.5 grid grid-cols-2 gap-2">
+                {(['tea', 'grocery'] as StoreId[]).map((sid) => (
                   <button
+                    key={sid}
                     type="button"
-                    onClick={handleToggleCalc}
-                    aria-expanded={showCalc}
-                    className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-semibold transition-colors ${
-                      showCalc
-                        ? 'bg-[#A14A1A] text-white'
-                        : 'text-[#A14A1A] hover:bg-[#A14A1A]/10'
+                    onClick={() => handleStoreChange(sid)}
+                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+                      storeId === sid
+                        ? 'border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]'
+                        : 'border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]'
                     }`}
                   >
-                    <Calculator className="h-3 w-3" />
-                    <span>{showCalc ? 'Hide' : 'Calc'}</span>
+                    {getStoreDisplayName(stores[sid], true)}
                   </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Category */}
+            <div>
+              <span className="block text-xs font-semibold text-[#6E6256]">Category</span>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {availableCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`min-h-[44px] flex-1 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                      category === cat
+                        ? 'border-[#1F1915] bg-[#1F1915] text-white'
+                        : 'border-[#E6DDD0] bg-[#FFFEFB] text-[#6E6256] hover:text-[#1F1915]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Item Name */}
+            <div>
+              <label htmlFor="expense-item-name" className="block text-xs font-semibold text-[#6E6256]">
+                Item Name
+              </label>
+              <input
+                id="expense-item-name"
+                type="text"
+                value={itemName}
+                onFocus={scrollFocusedIntoView}
+                onChange={(e) => {
+                  setItemName(e.target.value);
+                  if (error) setError('');
+                }}
+                placeholder={
+                  storeId === 'tea'
+                    ? 'e.g., 2x Milk Tea, Singara, Smoke'
+                    : 'e.g., Bread, Eggs, Cooking Oil'
+                }
+                className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3.5 py-2.5 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+              />
+            </div>
+
+            {/* Amount & Date */}
+            <div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <div className="flex items-center justify-between gap-1">
+                    <label htmlFor="expense-amount" className="block text-xs font-semibold text-[#6E6256]">
+                      Amount (৳)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={handleToggleCalc}
+                      aria-expanded={showCalc}
+                      className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                        showCalc
+                          ? 'bg-[#A14A1A] text-white'
+                          : 'text-[#A14A1A] hover:bg-[#A14A1A]/10'
+                      }`}
+                    >
+                      <Calculator className="h-3 w-3" />
+                      <span>{showCalc ? 'Hide' : 'Calc'}</span>
+                    </button>
+                  </div>
+                  <div className="relative mt-1.5">
+                    <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]">
+                      ৳
+                    </span>
+                    <input
+                      ref={amountInputRef}
+                      id="expense-amount"
+                      type="number"
+                      inputMode="decimal"
+                      step="any"
+                      min="0"
+                      value={amount}
+                      onFocus={scrollFocusedIntoView}
+                      onChange={(e) => {
+                        setAmount(e.target.value);
+                        if (error) setError('');
+                      }}
+                      placeholder="0"
+                      className="min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-sm font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+                    />
+                  </div>
                 </div>
-                <div className="relative mt-1.5">
-                  <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]">
-                    ৳
-                  </span>
+
+                <div>
+                  <label htmlFor="expense-date" className="block text-xs font-semibold text-[#6E6256]">
+                    Date
+                  </label>
                   <input
-                    id="expense-amount"
-                    type="number"
-                    inputMode="decimal"
-                    step="any"
-                    min="0"
-                    value={amount}
+                    id="expense-date"
+                    type="date"
+                    value={date}
                     onFocus={scrollFocusedIntoView}
-                    onChange={(e) => {
-                      setAmount(e.target.value);
-                      if (error) setError('');
-                    }}
-                    placeholder="0"
-                    className="min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 py-2.5 pl-8 pr-3 font-mono text-sm font-semibold text-[#1F1915] tabular-nums placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+                    onChange={(e) => setDate(e.target.value)}
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="expense-date" className="block text-xs font-semibold text-[#6E6256]">
-                  Date
-                </label>
-                <input
-                  id="expense-date"
-                  type="date"
-                  value={date}
-                  onFocus={scrollFocusedIntoView}
-                  onChange={(e) => setDate(e.target.value)}
-                  className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2.5 font-mono text-xs font-medium text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+              {showCalc && (
+                <InlineCalculator
+                  initialAmount={amount}
+                  accentTone="chai"
+                  onApply={(val) => {
+                    setAmount(val);
+                    setShowCalc(false);
+                    if (error) setError('');
+                  }}
                 />
-              </div>
+              )}
             </div>
-
-            {showCalc && (
-              <InlineCalculator
-                initialAmount={amount}
-                accentTone="chai"
-                onApply={(val) => {
-                  setAmount(val);
-                  setShowCalc(false);
-                  if (error) setError('');
-                }}
-              />
-            )}
-          </div>
 
             {error && (
               <p role="alert" className="text-xs font-medium text-[#991B1B]">
@@ -288,7 +311,20 @@ export const ExpenseSheet: React.FC<ExpenseSheetProps> = ({
             )}
           </div>
 
-          <div className="shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+          <div className="shrink-0 flex gap-2 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6">
+            {editingEntry && onDelete && (
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(editingEntry);
+                  onClose();
+                }}
+                aria-label="Delete expense"
+                className="flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-[#991B1B]/30 bg-[#991B1B]/6 text-[#991B1B] transition-colors hover:bg-[#991B1B]/14"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}

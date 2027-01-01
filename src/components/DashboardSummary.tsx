@@ -1,6 +1,12 @@
 import React from 'react';
 import {Coffee, ShoppingBag} from 'lucide-react';
-import {StoreFilter, StoreId, StoreProfile, StoreSummary} from '../types/ledger';
+import {
+  StoreFilter,
+  StoreId,
+  StoreProfile,
+  StoreSummary,
+  getStoreDisplayName,
+} from '../types/ledger';
 import {formatTaka} from '../utils/format';
 
 interface DashboardSummaryProps {
@@ -29,6 +35,8 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
   onQuickPayStore,
 }) => {
   const hasDue = activeTotals.remainingDue > 0;
+  const teaTabLabel = getStoreDisplayName(stores.tea, true);
+  const groceryTabLabel = getStoreDisplayName(stores.grocery, true);
 
   return (
     <section aria-label="Account Summary" className="space-y-4">
@@ -43,7 +51,7 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
           role="tab"
           aria-selected={activeStore === 'all'}
           onClick={() => onSelectStore('all')}
-          className={`min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
+          className={`min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
             activeStore === 'all'
               ? 'bg-[#FFFEFB] text-[#1F1915] shadow-xs'
               : 'text-[#6E6256] hover:text-[#1F1915]'
@@ -56,26 +64,26 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
           role="tab"
           aria-selected={activeStore === 'tea'}
           onClick={() => onSelectStore('tea')}
-          className={`min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
+          className={`min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
             activeStore === 'tea'
               ? 'bg-[#FFFEFB] text-[#1F1915] shadow-xs'
               : 'text-[#6E6256] hover:text-[#1F1915]'
           }`}
         >
-          {stores.tea.name}
+          {teaTabLabel}
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeStore === 'grocery'}
           onClick={() => onSelectStore('grocery')}
-          className={`min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
+          className={`min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${
             activeStore === 'grocery'
               ? 'bg-[#FFFEFB] text-[#1F1915] shadow-xs'
               : 'text-[#6E6256] hover:text-[#1F1915]'
           }`}
         >
-          {stores.grocery.name}
+          {groceryTabLabel}
         </button>
       </div>
 
@@ -157,7 +165,7 @@ export const DashboardSummary: React.FC<DashboardSummaryProps> = ({
                     <StoreIcon className="h-4 w-4 shrink-0 text-[#A14A1A]" />
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-[#1F1915]">
-                        {summary.storeName}
+                        {getStoreDisplayName(stores[sid], true)}
                       </p>
                       <p className="font-mono text-xs text-[#6E6256] tabular-nums">
                         Bought {formatTaka(summary.totalPurchased)}

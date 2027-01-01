@@ -207,6 +207,9 @@ export function validateAndNormalizeBackup(rawJson: string):
         typeof rawTea.name === 'string' && rawTea.name.trim().length > 0
           ? rawTea.name.trim()
           : DEFAULT_STORES.tea.name,
+      ...(typeof rawTea.shortName === 'string' && rawTea.shortName.trim().length > 0
+        ? {shortName: rawTea.shortName.trim()}
+        : {}),
     },
     grocery: {
       id: 'grocery',
@@ -214,6 +217,9 @@ export function validateAndNormalizeBackup(rawJson: string):
         typeof rawGrocery.name === 'string' && rawGrocery.name.trim().length > 0
           ? rawGrocery.name.trim()
           : DEFAULT_STORES.grocery.name,
+      ...(typeof rawGrocery.shortName === 'string' && rawGrocery.shortName.trim().length > 0
+        ? {shortName: rawGrocery.shortName.trim()}
+        : {}),
     },
   };
 
@@ -246,6 +252,7 @@ export function validateAndNormalizeBackup(rawJson: string):
         label,
         category: cat,
         defaultAmount: Math.round(defaultAmount * 100) / 100,
+        askPriceOnTap: Boolean(item.askPriceOnTap),
       });
     }
     if (validPresets.length > 0) {
@@ -275,6 +282,31 @@ export function downloadTextFile(filename: string, content: string, mimeType: st
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export async function downloadSafetySnapshot(
+  state: LedgerState,
+  reason: 'pre-clear' | 'pre-reset',
+): Promise<string> {
+  const today = getTodayLocalDate();
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  const filename = `chakhata-safety-${reason}-${today}-${stamp}.json`;
+  const content = buildJsonBackupPayload(state);
+  try {
+    if (Capacitor.isNativePlatform()) {
+      await Filesystem.writeFile({
+        path: filename,
+        data: content,
+        directory: Directory.Documents,
+        encoding: Encoding.UTF8,
+      });
+      return filename;
+    }
+  } catch {
+    // Fall back to standard browser download if Documents write is unavailable
+  }
+  downloadTextFile(filename, content, 'application/json');
+  return filename;
 }
 
 export async function shareBackupFile(options: {

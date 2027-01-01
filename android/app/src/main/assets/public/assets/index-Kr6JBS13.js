@@ -11799,6 +11799,16 @@ var Check = createLucideIcon("check", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Cigarette = createLucideIcon("cigarette", [
 	["path", {
 		d: "M17 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h14",
@@ -12237,6 +12247,39 @@ var Trash2 = createLucideIcon("trash-2", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var TriangleAlert = createLucideIcon("triangle-alert", [
+	["path", {
+		d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+		key: "wmoenq"
+	}],
+	["path", {
+		d: "M12 9v4",
+		key: "juzpu7"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Undo2 = createLucideIcon("undo-2", [["path", {
+	d: "M9 14 4 9l5-5",
+	key: "102s5s"
+}], ["path", {
+	d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11",
+	key: "f3b9sd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Upload = createLucideIcon("upload", [
 	["path", {
 		d: "M12 3v12",
@@ -12300,6 +12343,127 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
+// src/types/ledger.ts
+var DEFAULT_STORES = {
+	tea: {
+		id: "tea",
+		name: "Tea Store"
+	},
+	grocery: {
+		id: "grocery",
+		name: "Grocery Store"
+	}
+};
+var DEFAULT_PRESETS = [
+	{
+		id: "preset-milk-tea",
+		storeId: "tea",
+		label: "Milk Tea",
+		category: "Tea",
+		defaultAmount: 15,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-black-tea",
+		storeId: "tea",
+		label: "Black Tea",
+		category: "Tea",
+		defaultAmount: 10,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-singara",
+		storeId: "tea",
+		label: "Singara",
+		category: "Snacks",
+		defaultAmount: 15,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-biscuit",
+		storeId: "tea",
+		label: "Biscuit",
+		category: "Snacks",
+		defaultAmount: 10,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-chips",
+		storeId: "tea",
+		label: "Chips",
+		category: "Snacks",
+		defaultAmount: 20,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-smoke",
+		storeId: "tea",
+		label: "Smoke",
+		category: "Smoke",
+		defaultAmount: 18,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-bread",
+		storeId: "grocery",
+		label: "Bread",
+		category: "Grocery",
+		defaultAmount: 45,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-eggs",
+		storeId: "grocery",
+		label: "Eggs (4 pcs)",
+		category: "Grocery",
+		defaultAmount: 55,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-milk",
+		storeId: "grocery",
+		label: "Milk (500ml)",
+		category: "Grocery",
+		defaultAmount: 50,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-water",
+		storeId: "grocery",
+		label: "Water",
+		category: "Grocery",
+		defaultAmount: 20,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-noodles",
+		storeId: "grocery",
+		label: "Noodles",
+		category: "Grocery",
+		defaultAmount: 30,
+		askPriceOnTap: false
+	},
+	{
+		id: "preset-oil",
+		storeId: "grocery",
+		label: "Cooking Oil",
+		category: "Grocery",
+		defaultAmount: 180,
+		askPriceOnTap: false
+	}
+];
+var CATEGORIES_BY_STORE = {
+	tea: [
+		"Tea",
+		"Snacks",
+		"Smoke"
+	],
+	grocery: ["Grocery", "Snacks"]
+};
+function getStoreDisplayName(store, preferShort = false) {
+	if (preferShort && store.shortName && store.shortName.trim().length > 0) return store.shortName.trim();
+	return store.name;
+}
 // src/utils/format.ts
 function getTodayLocalDate() {
 	const now = /* @__PURE__ */ new Date();
@@ -12385,6 +12549,8 @@ var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 })))();
 var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, storeSummaries, onQuickPayStore }) => {
 	const hasDue = activeTotals.remainingDue > 0;
+	const teaTabLabel = getStoreDisplayName(stores.tea, true);
+	const groceryTabLabel = getStoreDisplayName(stores.grocery, true);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": "Account Summary",
 		className: "space-y-4",
@@ -12398,7 +12564,7 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 					role: "tab",
 					"aria-selected": activeStore === "all",
 					onClick: () => onSelectStore("all"),
-					className: `min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "all" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
+					className: `min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "all" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
 					children: "All Stores"
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -12406,16 +12572,16 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 					role: "tab",
 					"aria-selected": activeStore === "tea",
 					onClick: () => onSelectStore("tea"),
-					className: `min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "tea" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
-					children: stores.tea.name
+					className: `min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "tea" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
+					children: teaTabLabel
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					role: "tab",
 					"aria-selected": activeStore === "grocery",
 					onClick: () => onSelectStore("grocery"),
-					className: `min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "grocery" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
-					children: stores.grocery.name
+					className: `min-h-[44px] rounded-xl px-2.5 py-2 text-xs font-semibold transition-all whitespace-nowrap truncate ${activeStore === "grocery" ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
+					children: groceryTabLabel
 				})
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -12506,7 +12672,7 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 									className: "min-w-0",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-xs font-semibold text-[#1F1915]",
-										children: summary.storeName
+										children: getStoreDisplayName(stores[sid], true)
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 										className: "font-mono text-xs text-[#6E6256] tabular-nums",
 										children: ["Bought ", formatTaka(summary.totalPurchased)]
@@ -12536,111 +12702,6 @@ var DashboardSummary = ({ activeStore, onSelectStore, stores, activeTotals, stor
 			]
 		})]
 	});
-};
-// src/types/ledger.ts
-var DEFAULT_STORES = {
-	tea: {
-		id: "tea",
-		name: "Tea Store"
-	},
-	grocery: {
-		id: "grocery",
-		name: "Grocery Store"
-	}
-};
-var DEFAULT_PRESETS = [
-	{
-		id: "preset-milk-tea",
-		storeId: "tea",
-		label: "Milk Tea",
-		category: "Tea",
-		defaultAmount: 15
-	},
-	{
-		id: "preset-black-tea",
-		storeId: "tea",
-		label: "Black Tea",
-		category: "Tea",
-		defaultAmount: 10
-	},
-	{
-		id: "preset-singara",
-		storeId: "tea",
-		label: "Singara",
-		category: "Snacks",
-		defaultAmount: 15
-	},
-	{
-		id: "preset-biscuit",
-		storeId: "tea",
-		label: "Biscuit",
-		category: "Snacks",
-		defaultAmount: 10
-	},
-	{
-		id: "preset-chips",
-		storeId: "tea",
-		label: "Chips",
-		category: "Snacks",
-		defaultAmount: 20
-	},
-	{
-		id: "preset-smoke",
-		storeId: "tea",
-		label: "Smoke",
-		category: "Smoke",
-		defaultAmount: 18
-	},
-	{
-		id: "preset-bread",
-		storeId: "grocery",
-		label: "Bread",
-		category: "Grocery",
-		defaultAmount: 45
-	},
-	{
-		id: "preset-eggs",
-		storeId: "grocery",
-		label: "Eggs (4 pcs)",
-		category: "Grocery",
-		defaultAmount: 55
-	},
-	{
-		id: "preset-milk",
-		storeId: "grocery",
-		label: "Milk (500ml)",
-		category: "Grocery",
-		defaultAmount: 50
-	},
-	{
-		id: "preset-water",
-		storeId: "grocery",
-		label: "Water",
-		category: "Grocery",
-		defaultAmount: 20
-	},
-	{
-		id: "preset-noodles",
-		storeId: "grocery",
-		label: "Noodles",
-		category: "Grocery",
-		defaultAmount: 30
-	},
-	{
-		id: "preset-oil",
-		storeId: "grocery",
-		label: "Cooking Oil",
-		category: "Grocery",
-		defaultAmount: 180
-	}
-];
-var CATEGORIES_BY_STORE = {
-	tea: [
-		"Tea",
-		"Snacks",
-		"Smoke"
-	],
-	grocery: ["Grocery", "Snacks"]
 };
 // src/utils/calculator.ts
 var OPERATORS = /* @__PURE__ */ new Set([
@@ -12911,7 +12972,7 @@ var scrollFocusedIntoView$2 = (e) => {
 		});
 	}, 120);
 };
-var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onSave }) => {
+var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, prefillPreset, stores, onClose, onSave, onDelete }) => {
 	const [storeId, setStoreId] = (0, import_react.useState)(initialStoreId);
 	const [itemName, setItemName] = (0, import_react.useState)("");
 	const [category, setCategory] = (0, import_react.useState)("Tea");
@@ -12919,6 +12980,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 	const [date, setDate] = (0, import_react.useState)(getTodayLocalDate());
 	const [showCalc, setShowCalc] = (0, import_react.useState)(false);
 	const [error, setError] = (0, import_react.useState)("");
+	const amountInputRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		if (!isOpen) return;
 		if (editingEntry) {
@@ -12927,6 +12989,16 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 			setCategory(editingEntry.category);
 			setAmount(String(editingEntry.amount));
 			setDate(editingEntry.date);
+		} else if (prefillPreset) {
+			setStoreId(prefillPreset.storeId);
+			setItemName(prefillPreset.label);
+			setCategory(prefillPreset.category);
+			setAmount(String(prefillPreset.defaultAmount));
+			setDate(getTodayLocalDate());
+			window.setTimeout(() => {
+				amountInputRef.current?.focus();
+				amountInputRef.current?.select();
+			}, 90);
 		} else {
 			setStoreId(initialStoreId);
 			setItemName("");
@@ -12939,6 +13011,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 	}, [
 		isOpen,
 		editingEntry,
+		prefillPreset,
 		initialStoreId
 	]);
 	if (!isOpen) return null;
@@ -12992,7 +13065,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 						id: "expense-sheet-title",
 						className: "font-display text-xl font-semibold text-[#1F1915]",
-						children: editingEntry ? "Edit Expense" : "Add Daily Expense"
+						children: editingEntry ? "Edit Expense" : prefillPreset ? `Set Price · ${prefillPreset.label}` : "Add Daily Expense"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onClose,
@@ -13016,7 +13089,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 								type: "button",
 								onClick: () => handleStoreChange(sid),
 								className: `min-h-[44px] rounded-xl border px-3 py-2 text-xs font-semibold transition-colors whitespace-nowrap truncate ${storeId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]"}`,
-								children: stores[sid].name
+								children: getStoreDisplayName(stores[sid], true)
 							}, sid))
 						})] }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -13068,6 +13141,7 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 									className: "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-semibold text-[#6E6256]",
 									children: "৳"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									ref: amountInputRef,
 									id: "expense-amount",
 									type: "number",
 									inputMode: "decimal",
@@ -13110,35 +13184,55 @@ var ExpenseSheet = ({ isOpen, initialStoreId, editingEntry, stores, onClose, onS
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onClose,
-						className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
-						children: "Cancel"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "submit",
-						className: "min-h-[48px] flex-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.99]",
-						children: editingEntry ? "Save Changes" : "Add Expense"
-					})]
+					className: "shrink-0 flex gap-2 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
+					children: [
+						editingEntry && onDelete && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								onDelete(editingEntry);
+								onClose();
+							},
+							"aria-label": "Delete expense",
+							className: "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-[#991B1B]/30 bg-[#991B1B]/6 text-[#991B1B] transition-colors hover:bg-[#991B1B]/14",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
+							children: "Cancel"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "submit",
+							className: "min-h-[48px] flex-2 rounded-xl bg-[#A14A1A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#873B12] active:scale-[0.99]",
+							children: editingEntry ? "Save Changes" : "Add Expense"
+						})
+					]
 				})]
 			})]
 		})
 	});
 };
 // src/components/LedgerList.tsx
-var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment, onDeleteEntry, onOpenAddExpense }) => {
+var SWIPE_DELETE_THRESHOLD = -84;
+var MAX_SWIPE_LEFT = -108;
+var LedgerList = ({ entries, activeStore, stores, highlightedEntryId, onEditPurchase, onEditPayment, onDeleteEntry, onOpenAddExpense }) => {
 	const [typeFilter, setTypeFilter] = (0, import_react.useState)("all");
 	const [searchQuery, setSearchQuery] = (0, import_react.useState)("");
+	const [swipingId, setSwipingId] = (0, import_react.useState)(null);
+	const [swipeOffset, setSwipeOffset] = (0, import_react.useState)(0);
+	const gestureRef = (0, import_react.useRef)(null);
+	const suppressClickIdRef = (0, import_react.useRef)(null);
 	const filteredEntries = (0, import_react.useMemo)(() => {
 		const query = searchQuery.trim().toLowerCase();
 		return entries.filter((entry) => {
 			if (activeStore !== "all" && entry.storeId !== activeStore) return false;
 			if (typeFilter !== "all" && entry.type !== typeFilter) return false;
 			if (!query) return true;
-			const storeName = stores[entry.storeId].name.toLowerCase();
-			if (entry.type === "purchase") return entry.itemName.toLowerCase().includes(query) || entry.category.toLowerCase().includes(query) || storeName.includes(query);
-			return "payment".includes(query) || entry.note.toLowerCase().includes(query) || storeName.includes(query);
+			const storeFull = stores[entry.storeId].name.toLowerCase();
+			const storeShort = getStoreDisplayName(stores[entry.storeId], true).toLowerCase();
+			if (entry.type === "purchase") return entry.itemName.toLowerCase().includes(query) || entry.category.toLowerCase().includes(query) || storeFull.includes(query) || storeShort.includes(query);
+			return "payment".includes(query) || entry.note.toLowerCase().includes(query) || storeFull.includes(query) || storeShort.includes(query);
 		}).sort((a, b) => {
 			if (a.date !== b.date) return b.date.localeCompare(a.date);
 			return b.createdAt - a.createdAt;
@@ -13181,6 +13275,61 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 			default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShoppingBag, { className: "h-4 w-4 text-[#A14A1A]" });
 		}
 	};
+	const handleTouchStart = (id, e) => {
+		const touch = e.touches[0];
+		if (!touch) return;
+		gestureRef.current = {
+			id,
+			startX: touch.clientX,
+			startY: touch.clientY,
+			lockedAxis: "none",
+			didSwipe: false
+		};
+	};
+	const handleTouchMove = (id, e) => {
+		const g = gestureRef.current;
+		if (!g || g.id !== id) return;
+		const touch = e.touches[0];
+		if (!touch) return;
+		const dx = touch.clientX - g.startX;
+		const dy = touch.clientY - g.startY;
+		if (g.lockedAxis === "none") {
+			if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+				g.lockedAxis = "y";
+				return;
+			}
+			if (dx < -10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+				g.lockedAxis = "x";
+				g.didSwipe = true;
+				setSwipingId(id);
+			} else return;
+		}
+		if (g.lockedAxis === "x") setSwipeOffset(Math.max(MAX_SWIPE_LEFT, Math.min(0, dx)));
+	};
+	const handleTouchEnd = (entry) => {
+		const g = gestureRef.current;
+		if (!g || g.id !== entry.id) {
+			setSwipingId(null);
+			setSwipeOffset(0);
+			return;
+		}
+		if (g.didSwipe) {
+			suppressClickIdRef.current = entry.id;
+			window.setTimeout(() => {
+				if (suppressClickIdRef.current === entry.id) suppressClickIdRef.current = null;
+			}, 250);
+		}
+		if (g.lockedAxis === "x" && swipeOffset <= SWIPE_DELETE_THRESHOLD) {
+			setSwipingId(null);
+			setSwipeOffset(0);
+			gestureRef.current = null;
+			onDeleteEntry(entry);
+			return;
+		}
+		setSwipingId(null);
+		setSwipeOffset(0);
+		gestureRef.current = null;
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": "Daily Khata Ledger",
 		className: "rounded-2xl border border-[#E6DDD0] bg-[#FFFEFB] p-4 sm:p-5",
@@ -13196,7 +13345,7 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 						filteredEntries.length,
 						" ",
 						filteredEntries.length === 1 ? "entry" : "entries",
-						" recorded"
+						" · tap to edit or swipe left to delete"
 					]
 				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					role: "group",
@@ -13277,74 +13426,87 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 					className: "divide-y divide-[#E6DDD0]/80",
 					children: group.items.map((entry) => {
 						const isPayment = entry.type === "payment";
+						const storeLabel = getStoreDisplayName(stores[entry.storeId], true);
+						const isSwiping = swipingId === entry.id;
+						const rowOffset = isSwiping ? swipeOffset : 0;
+						const readyToDelete = rowOffset <= SWIPE_DELETE_THRESHOLD;
+						const isHighlighted = highlightedEntryId === entry.id;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-							className: "flex min-h-[60px] items-center justify-between gap-2 py-2.5",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex min-w-0 flex-1 items-center gap-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isPayment ? "bg-[#166534]/10" : "bg-[#F7F3EC]"}`,
-									children: renderCategoryIcon(entry)
+							className: "relative overflow-hidden",
+							children: [isSwiping && rowOffset < -4 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								"aria-hidden": "true",
+								className: `absolute inset-y-0 right-0 flex items-center justify-end px-4 transition-colors ${readyToDelete ? "bg-[#991B1B] text-white" : "bg-[#991B1B]/15 text-[#991B1B]"}`,
+								style: { width: "100%" },
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-1.5 text-xs font-semibold",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: readyToDelete ? "Release to delete" : "Delete" })]
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onTouchStart: (e) => handleTouchStart(entry.id, e),
+								onTouchMove: (e) => handleTouchMove(entry.id, e),
+								onTouchEnd: () => handleTouchEnd(entry),
+								onTouchCancel: () => {
+									setSwipingId(null);
+									setSwipeOffset(0);
+									gestureRef.current = null;
+								},
+								onClick: () => {
+									if (suppressClickIdRef.current === entry.id) return;
+									if (isPayment) onEditPayment(entry);
+									else onEditPurchase(entry);
+								},
+								style: { transform: rowOffset !== 0 ? `translateX(${rowOffset}px)` : void 0 },
+								className: `relative z-10 flex min-h-[60px] w-full touch-pan-y items-center justify-between gap-3 px-1.5 py-2.5 text-left ${isSwiping ? "" : "transition-all duration-150"} ${isHighlighted ? "rounded-xl bg-[#166534]/10 ring-1 ring-[#166534]/25" : "bg-[#FFFEFB] hover:bg-[#F7F3EC]/60 active:bg-[#EFE9DE]/70"}`,
+								"aria-label": isPayment ? `Edit payment to ${storeLabel}` : `Edit ${entry.itemName}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex min-w-0 flex-1 items-center gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: `flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${isPayment ? "bg-[#166534]/10" : "bg-[#F7F3EC]"}`,
+										children: renderCategoryIcon(entry)
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "min-w-0 flex-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "line-clamp-2 text-sm font-semibold leading-snug text-[#1F1915]",
+											children: isPayment ? `Payment to ${storeLabel}` : entry.itemName
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-0.5 truncate text-xs text-[#6E6256]",
+											children: isPayment ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Paid" }),
+												entry.note && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.note })] }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTimeShort(entry.createdAt) })
+											] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: storeLabel }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.category }),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													children: " · "
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTimeShort(entry.createdAt) })
+											] })
+										})]
+									})]
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "min-w-0 flex-1",
+									className: "shrink-0 text-right",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "truncate text-sm font-semibold text-[#1F1915]",
-										children: isPayment ? `Payment to ${stores[entry.storeId].name}` : entry.itemName
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "mt-0.5 truncate text-xs text-[#6E6256]",
-										children: isPayment ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Paid" }),
-											entry.note && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												"aria-hidden": "true",
-												children: " · "
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.note })] }),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												"aria-hidden": "true",
-												children: " · "
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTimeShort(entry.createdAt) })
-										] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: stores[entry.storeId].name }),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												"aria-hidden": "true",
-												children: " · "
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: entry.category }),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												"aria-hidden": "true",
-												children: " · "
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatTimeShort(entry.createdAt) })
-										] })
+										className: `font-mono text-sm font-semibold tabular-nums ${isPayment ? "text-[#166534]" : "text-[#1F1915]"}`,
+										children: isPayment ? `-${formatTaka(entry.amount)}` : formatTaka(entry.amount)
+									}), isPayment && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] font-medium text-[#166534]",
+										children: "Paid"
 									})]
 								})]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1 shrink-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "mr-1 text-right",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: `font-mono text-sm font-semibold tabular-nums ${isPayment ? "text-[#166534]" : "text-[#1F1915]"}`,
-											children: isPayment ? `-${formatTaka(entry.amount)}` : formatTaka(entry.amount)
-										}), isPayment && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "text-[11px] font-medium text-[#166534]",
-											children: "Paid"
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => isPayment ? onEditPayment(entry) : onEditPurchase(entry),
-										className: "flex min-h-[44px] min-w-[40px] items-center justify-center rounded-xl text-[#6E6256] transition-colors hover:bg-[#EFE9DE] hover:text-[#1F1915]",
-										"aria-label": isPayment ? "Edit payment" : `Edit ${entry.itemName}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-4 w-4" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => onDeleteEntry(entry),
-										className: "flex min-h-[44px] min-w-[40px] items-center justify-center rounded-xl text-[#6E6256] transition-colors hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
-										"aria-label": isPayment ? "Delete payment" : `Delete ${entry.itemName}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
-									})
-								]
 							})]
 						}, entry.id);
 					})
@@ -13354,7 +13516,7 @@ var LedgerList = ({ entries, activeStore, stores, onEditPurchase, onEditPayment,
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.2.3";
+var APP_VERSION = "3.3.0";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
@@ -13987,10 +14149,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-DoDh1E4y.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BjVLm2gF.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BxjZc9V-.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-Bb_jLS5F.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14139,11 +14301,13 @@ function validateAndNormalizeBackup(rawJson) {
 	const stores = {
 		tea: {
 			id: "tea",
-			name: typeof rawTea.name === "string" && rawTea.name.trim().length > 0 ? rawTea.name.trim() : DEFAULT_STORES.tea.name
+			name: typeof rawTea.name === "string" && rawTea.name.trim().length > 0 ? rawTea.name.trim() : DEFAULT_STORES.tea.name,
+			...typeof rawTea.shortName === "string" && rawTea.shortName.trim().length > 0 ? { shortName: rawTea.shortName.trim() } : {}
 		},
 		grocery: {
 			id: "grocery",
-			name: typeof rawGrocery.name === "string" && rawGrocery.name.trim().length > 0 ? rawGrocery.name.trim() : DEFAULT_STORES.grocery.name
+			name: typeof rawGrocery.name === "string" && rawGrocery.name.trim().length > 0 ? rawGrocery.name.trim() : DEFAULT_STORES.grocery.name,
+			...typeof rawGrocery.shortName === "string" && rawGrocery.shortName.trim().length > 0 ? { shortName: rawGrocery.shortName.trim() } : {}
 		}
 	};
 	let presets = DEFAULT_PRESETS;
@@ -14161,7 +14325,8 @@ function validateAndNormalizeBackup(rawJson) {
 				storeId: sid,
 				label,
 				category: cat,
-				defaultAmount: Math.round(defaultAmount * 100) / 100
+				defaultAmount: Math.round(defaultAmount * 100) / 100,
+				askPriceOnTap: Boolean(item.askPriceOnTap)
 			});
 		}
 		if (validPresets.length > 0) presets = validPresets;
@@ -14187,6 +14352,23 @@ function downloadTextFile(filename, content, mimeType) {
 	a.click();
 	document.body.removeChild(a);
 	URL.revokeObjectURL(url);
+}
+async function downloadSafetySnapshot(state, reason) {
+	const filename = `chakhata-safety-${reason}-${getTodayLocalDate()}-${(/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-").slice(0, 19)}.json`;
+	const content = buildJsonBackupPayload(state);
+	try {
+		if (Capacitor.isNativePlatform()) {
+			await Filesystem.writeFile({
+				path: filename,
+				data: content,
+				directory: Directory.Documents,
+				encoding: Encoding.UTF8
+			});
+			return filename;
+		}
+	} catch {}
+	downloadTextFile(filename, content, "application/json");
+	return filename;
 }
 async function shareBackupFile(options) {
 	if (Capacitor.isNativePlatform()) try {
@@ -14253,6 +14435,7 @@ async function shareExternalLink(options) {
 }
 // src/components/ManageSheet.tsx
 var LOGO_SRC$1 = "./icon.svg";
+var SEVEN_DAYS_MS$1 = 6048e5;
 var scrollFocusedIntoView$1 = (e) => {
 	const el = e.currentTarget;
 	window.setTimeout(() => {
@@ -14262,31 +14445,67 @@ var scrollFocusedIntoView$1 = (e) => {
 		});
 	}, 120);
 };
-var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckForUpdates, onClose, onUpdateStoreName, onAddPreset, onDeletePreset, onRestorePresets, onResetAllEntries, onShareToDrive, onImportBackup, onNotify }) => {
+function formatLastBackupLabel(timestamp) {
+	if (!timestamp) return "Last backup: Not yet saved";
+	const diffMs = Math.max(0, Date.now() - timestamp);
+	const diffDays = Math.floor(diffMs / 864e5);
+	if (diffDays === 0) return "Last backup: Today";
+	if (diffDays === 1) return "Last backup: 1 day ago";
+	return `Last backup: ${diffDays} days ago`;
+}
+function getDaysRemaining(deletedAt) {
+	const leftMs = Math.max(0, deletedAt + SEVEN_DAYS_MS$1 - Date.now());
+	return Math.max(1, Math.ceil(leftMs / 864e5));
+}
+var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBackupAt, updateState, onCheckForUpdates, onClose, onUpdateStoreProfile, onAddPreset, onUpdatePreset, onDeletePreset, onRestoreDeletedEntry, onPermanentlyDeleteTrash, onRestorePresets, onResetAllEntries, onShareToDrive, onImportBackup, onNotify }) => {
 	const [teaName, setTeaName] = (0, import_react.useState)(stores.tea.name);
+	const [teaShortName, setTeaShortName] = (0, import_react.useState)(stores.tea.shortName ?? "");
 	const [groceryName, setGroceryName] = (0, import_react.useState)(stores.grocery.name);
+	const [groceryShortName, setGroceryShortName] = (0, import_react.useState)(stores.grocery.shortName ?? "");
 	const [newStoreId, setNewStoreId] = (0, import_react.useState)("tea");
 	const [newLabel, setNewLabel] = (0, import_react.useState)("");
 	const [newCategory, setNewCategory] = (0, import_react.useState)("Tea");
 	const [newPrice, setNewPrice] = (0, import_react.useState)("");
+	const [newAskPrice, setNewAskPrice] = (0, import_react.useState)(false);
 	const [presetError, setPresetError] = (0, import_react.useState)("");
+	const [presetFilter, setPresetFilter] = (0, import_react.useState)("all");
+	const [editingPresetId, setEditingPresetId] = (0, import_react.useState)(null);
+	const [editStoreId, setEditStoreId] = (0, import_react.useState)("tea");
+	const [editLabel, setEditLabel] = (0, import_react.useState)("");
+	const [editCategory, setEditCategory] = (0, import_react.useState)("Tea");
+	const [editPrice, setEditPrice] = (0, import_react.useState)("");
+	const [editAskPrice, setEditAskPrice] = (0, import_react.useState)(false);
+	const [editPresetError, setEditPresetError] = (0, import_react.useState)("");
 	const [backupError, setBackupError] = (0, import_react.useState)("");
 	const [sharingFormat, setSharingFormat] = (0, import_react.useState)(null);
-	const [confirmClear, setConfirmClear] = (0, import_react.useState)(false);
 	const [copiedUrl, setCopiedUrl] = (0, import_react.useState)(false);
 	const [imgFailed, setImgFailed] = (0, import_react.useState)(false);
+	const [dangerOpen, setDangerOpen] = (0, import_react.useState)(false);
+	const [dangerAction, setDangerAction] = (0, import_react.useState)(null);
+	const [confirmPhrase, setConfirmPhrase] = (0, import_react.useState)("");
+	const [dangerBusy, setDangerBusy] = (0, import_react.useState)(false);
 	const fileInputRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
 		if (!isOpen) return;
 		setTeaName(stores.tea.name);
+		setTeaShortName(stores.tea.shortName ?? "");
 		setGroceryName(stores.grocery.name);
-		setConfirmClear(false);
+		setGroceryShortName(stores.grocery.shortName ?? "");
 		setPresetError("");
+		setEditingPresetId(null);
+		setEditPresetError("");
 		setBackupError("");
 		setCopiedUrl(false);
 		setSharingFormat(null);
+		setDangerOpen(false);
+		setDangerAction(null);
+		setConfirmPhrase("");
+		setDangerBusy(false);
 	}, [isOpen, stores]);
 	if (!isOpen) return null;
+	const teaShortLabel = getStoreDisplayName(stores.tea, true);
+	const groceryShortLabel = getStoreDisplayName(stores.grocery, true);
+	const filteredPresets = presetFilter === "all" ? presets : presets.filter((p) => p.storeId === presetFilter);
 	const handleStoreChange = (sid) => {
 		setNewStoreId(sid);
 		setNewCategory(CATEGORIES_BY_STORE[sid][0]);
@@ -14306,11 +14525,42 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 			storeId: newStoreId,
 			label: newLabel.trim(),
 			category: newCategory,
-			defaultAmount: numeric
+			defaultAmount: numeric,
+			askPriceOnTap: newAskPrice
 		});
 		setNewLabel("");
 		setNewPrice("");
+		setNewAskPrice(false);
 		setPresetError("");
+	};
+	const startEditingPreset = (preset) => {
+		setEditingPresetId(preset.id);
+		setEditStoreId(preset.storeId);
+		setEditLabel(preset.label);
+		setEditCategory(preset.category);
+		setEditPrice(String(preset.defaultAmount));
+		setEditAskPrice(Boolean(preset.askPriceOnTap));
+		setEditPresetError("");
+	};
+	const saveEditingPreset = (id) => {
+		const numeric = parseFloat(editPrice);
+		if (!editLabel.trim()) {
+			setEditPresetError("Enter an item name.");
+			return;
+		}
+		if (!Number.isFinite(numeric) || numeric <= 0) {
+			setEditPresetError("Enter a valid ৳ price.");
+			return;
+		}
+		onUpdatePreset(id, {
+			storeId: editStoreId,
+			label: editLabel.trim(),
+			category: editCategory,
+			defaultAmount: numeric,
+			askPriceOnTap: editAskPrice
+		});
+		setEditingPresetId(null);
+		setEditPresetError("");
 	};
 	const handleImportFile = async (e) => {
 		const file = e.target.files?.[0];
@@ -14336,6 +14586,26 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 			setSharingFormat(null);
 		}
 	};
+	const requiredKeyword = dangerAction === "clear-entries" ? "CLEAR" : "RESET";
+	const phraseMatches = confirmPhrase.trim() === requiredKeyword;
+	const handleConfirmDangerAction = async () => {
+		if (!dangerAction || !phraseMatches || dangerBusy) return;
+		setDangerBusy(true);
+		try {
+			if (dangerAction === "clear-entries") {
+				await onResetAllEntries();
+				setDangerAction(null);
+				setConfirmPhrase("");
+				onClose();
+			} else {
+				await onRestorePresets();
+				setDangerAction(null);
+				setConfirmPhrase("");
+			}
+		} finally {
+			setDangerBusy(false);
+		}
+	};
 	const resolvedApkOrReleaseUrl = updateState.downloadUrl || "https://github.com/technophobebd-lab/Cha-khata/releases/latest";
 	const resolvedApkLabel = updateState.latestAssetName || buildVersionedApkName(updateState.latestVersion || appVersion);
 	const isAheadOfGitHubRelease = Boolean(updateState.latestVersion) && compareVersions(updateState.latestVersion, appVersion) < 0;
@@ -14351,7 +14621,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 	};
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
-			title: `ChaKhata v3.2.3`,
+			title: `ChaKhata v3.3.0`,
 			text: [
 				`Hey! I built a lightweight Android app called *ChaKhata* (v${APP_VERSION}) to track daily tea stall & grocery store expenses and dues without any hassle ☕📒`,
 				"",
@@ -14418,47 +14688,71 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 						className: "text-xs font-semibold text-[#6E6256]",
 						children: "Store Names"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "tea-store-name",
-							className: "block text-[11px] text-[#6E6256]",
-							children: "Tea Stall Name"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							id: "tea-store-name",
-							type: "text",
-							value: teaName,
-							onFocus: scrollFocusedIntoView$1,
-							onChange: (e) => setTeaName(e.target.value),
-							onBlur: () => onUpdateStoreName("tea", teaName),
-							className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
-							htmlFor: "grocery-store-name",
-							className: "block text-[11px] text-[#6E6256]",
-							children: "Grocery Shop Name"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-							id: "grocery-store-name",
-							type: "text",
-							value: groceryName,
-							onFocus: scrollFocusedIntoView$1,
-							onChange: (e) => setGroceryName(e.target.value),
-							onBlur: () => onUpdateStoreName("grocery", groceryName),
-							className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
-						})] })]
+						className: "mt-2 space-y-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 gap-2 sm:grid-cols-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "tea-store-name",
+								className: "block text-[11px] text-[#6E6256]",
+								children: "Tea Stall Name"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "tea-store-name",
+								type: "text",
+								value: teaName,
+								onFocus: scrollFocusedIntoView$1,
+								onChange: (e) => setTeaName(e.target.value),
+								onBlur: () => onUpdateStoreProfile("tea", { name: teaName }),
+								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "tea-short-name",
+								className: "block text-[11px] text-[#6E6256]",
+								children: "Short Display Name (Tabs)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "tea-short-name",
+								type: "text",
+								value: teaShortName,
+								placeholder: "e.g., Polash Kaka",
+								onFocus: scrollFocusedIntoView$1,
+								onChange: (e) => setTeaShortName(e.target.value),
+								onBlur: () => onUpdateStoreProfile("tea", { shortName: teaShortName }),
+								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+							})] })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-1 gap-2 sm:grid-cols-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "grocery-store-name",
+								className: "block text-[11px] text-[#6E6256]",
+								children: "Grocery Shop Name"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "grocery-store-name",
+								type: "text",
+								value: groceryName,
+								onFocus: scrollFocusedIntoView$1,
+								onChange: (e) => setGroceryName(e.target.value),
+								onBlur: () => onUpdateStoreProfile("grocery", { name: groceryName }),
+								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+								htmlFor: "grocery-short-name",
+								className: "block text-[11px] text-[#6E6256]",
+								children: "Short Display Name (Tabs)"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "grocery-short-name",
+								type: "text",
+								value: groceryShortName,
+								placeholder: "e.g., Rahim Store",
+								onFocus: scrollFocusedIntoView$1,
+								onChange: (e) => setGroceryShortName(e.target.value),
+								onBlur: () => onUpdateStoreProfile("grocery", { shortName: groceryShortName }),
+								className: "mt-1 min-h-[44px] w-full rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/50 px-3 py-2 text-sm text-[#1F1915] placeholder:text-[#6E6256]/60 focus:border-[#A14A1A] focus:bg-[#FFFEFB] focus:outline-none"
+							})] })]
+						})]
 					})] }),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "border-t border-[#E6DDD0] pt-5",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "text-xs font-semibold text-[#6E6256]",
-									children: "Add Quick-Tap Item"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: onRestorePresets,
-									className: "inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-[#A14A1A] hover:underline",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore defaults" })]
-								})]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-xs font-semibold text-[#6E6256]",
+								children: "Add Quick-Tap Item"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 								onSubmit: handleAddPresetSubmit,
@@ -14469,8 +14763,8 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 										children: ["tea", "grocery"].map((sid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => handleStoreChange(sid),
-											className: `min-h-[40px] rounded-xl border px-3 text-xs font-semibold ${newStoreId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256]"}`,
-											children: stores[sid].name
+											className: `min-h-[40px] rounded-xl border px-3 text-xs font-semibold truncate ${newStoreId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256]"}`,
+											children: getStoreDisplayName(stores[sid], true)
 										}, sid))
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -14521,52 +14815,197 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 											})
 										]
 									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+										className: "flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/45 px-3 py-2 text-xs text-[#1F1915]",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "checkbox",
+											checked: newAskPrice,
+											onChange: (e) => setNewAskPrice(e.target.checked),
+											className: "h-4 w-4 accent-[#A14A1A]"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ask price on tap (for variable-price items like eggs, rice)" })]
+									}),
 									presetError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs text-[#991B1B]",
 										children: presetError
 									})
 								]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-								className: "mt-3 max-h-44 divide-y divide-[#E6DDD0] overflow-y-auto rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/45 px-3",
-								children: presets.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-									className: "flex items-center justify-between gap-2 py-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "min-w-0",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-											className: "truncate text-xs font-semibold text-[#1F1915]",
-											children: preset.label
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-											className: "text-[11px] text-[#6E6256]",
-											children: [
-												stores[preset.storeId].name,
-												" · ",
-												preset.category,
-												" ·",
-												" ",
-												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-													className: "font-mono",
-													children: formatTaka(preset.defaultAmount)
-												})
-											]
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-4 flex items-center justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-xs font-semibold text-[#6E6256]",
+									children: [
+										"Saved Presets (",
+										filteredPresets.length,
+										")"
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									role: "group",
+									"aria-label": "Filter saved presets by store",
+									className: "flex items-center gap-1 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC] p-1",
+									children: [
+										"all",
+										"tea",
+										"grocery"
+									].map((sid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
-										onClick: () => onDeletePreset(preset.id),
-										className: "flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
-										"aria-label": `Remove ${preset.label}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
-									})]
-								}, preset.id))
+										onClick: () => {
+											setPresetFilter(sid);
+											setEditingPresetId(null);
+										},
+										className: `min-h-[32px] max-w-[110px] truncate rounded-lg px-2.5 text-[11px] font-semibold transition-colors ${presetFilter === sid ? "bg-[#FFFEFB] text-[#1F1915] shadow-xs" : "text-[#6E6256] hover:text-[#1F1915]"}`,
+										children: sid === "all" ? "All" : sid === "tea" ? teaShortLabel : groceryShortLabel
+									}, sid))
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "mt-2.5 max-h-64 divide-y divide-[#E6DDD0] overflow-y-auto rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/45 px-3",
+								children: filteredPresets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+									className: "py-4 text-center text-xs text-[#6E6256]",
+									children: "No quick-tap presets in this filter."
+								}) : filteredPresets.map((preset) => {
+									if (editingPresetId === preset.id) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+										className: "space-y-2 py-3",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "grid grid-cols-2 gap-1.5",
+												children: ["tea", "grocery"].map((sid) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setEditStoreId(sid);
+														if (!CATEGORIES_BY_STORE[sid].includes(editCategory)) setEditCategory(CATEGORIES_BY_STORE[sid][0]);
+													},
+													className: `min-h-[36px] truncate rounded-lg border px-2 text-[11px] font-semibold ${editStoreId === sid ? "border-[#A14A1A] bg-[#A14A1A]/10 text-[#A14A1A]" : "border-[#E6DDD0] bg-[#FFFEFB] text-[#6E6256]"}`,
+													children: getStoreDisplayName(stores[sid], true)
+												}, sid))
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "grid grid-cols-1 gap-1.5 sm:grid-cols-3",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														type: "text",
+														value: editLabel,
+														onFocus: scrollFocusedIntoView$1,
+														onChange: (e) => {
+															setEditLabel(e.target.value);
+															if (editPresetError) setEditPresetError("");
+														},
+														placeholder: "Item name",
+														className: "min-h-[40px] rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 text-xs text-[#1F1915] focus:border-[#A14A1A] focus:outline-none"
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+														value: editCategory,
+														onFocus: scrollFocusedIntoView$1,
+														onChange: (e) => setEditCategory(e.target.value),
+														className: "min-h-[40px] rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-2 text-xs text-[#1F1915] focus:border-[#A14A1A] focus:outline-none",
+														children: CATEGORIES_BY_STORE[editStoreId].map((cat) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+															value: cat,
+															children: cat
+														}, cat))
+													}),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+														type: "number",
+														inputMode: "decimal",
+														step: "any",
+														min: "0",
+														value: editPrice,
+														onFocus: scrollFocusedIntoView$1,
+														onChange: (e) => {
+															setEditPrice(e.target.value);
+															if (editPresetError) setEditPresetError("");
+														},
+														placeholder: "৳ Price",
+														className: "min-h-[40px] rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 font-mono text-xs text-[#1F1915] focus:border-[#A14A1A] focus:outline-none"
+													})
+												]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+												className: "flex min-h-[36px] cursor-pointer items-center gap-2 text-[11px] text-[#1F1915]",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "checkbox",
+													checked: editAskPrice,
+													onChange: (e) => setEditAskPrice(e.target.checked),
+													className: "h-3.5 w-3.5 accent-[#A14A1A]"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ask price on tap" })]
+											}),
+											editPresetError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "text-[11px] text-[#991B1B]",
+												children: editPresetError
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex justify-end gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => {
+														setEditingPresetId(null);
+														setEditPresetError("");
+													},
+													className: "min-h-[36px] rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3 text-xs font-semibold text-[#6E6256]",
+													children: "Cancel"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													onClick: () => saveEditingPreset(preset.id),
+													className: "min-h-[36px] rounded-lg bg-[#A14A1A] px-3 text-xs font-semibold text-white hover:bg-[#873B12]",
+													children: "Save"
+												})]
+											})
+										]
+									}, preset.id);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+										className: "flex items-center justify-between gap-2 py-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 flex-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "line-clamp-2 text-xs font-semibold leading-snug text-[#1F1915]",
+												children: preset.label
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-[11px] text-[#6E6256]",
+												children: [
+													getStoreDisplayName(stores[preset.storeId], true),
+													" · ",
+													preset.category,
+													" ·",
+													" ",
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-mono",
+														children: formatTaka(preset.defaultAmount)
+													}),
+													preset.askPriceOnTap ? " · Ask price" : ""
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-0.5 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => startEditingPreset(preset),
+												className: "flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#EFE9DE] hover:text-[#1F1915]",
+												"aria-label": `Edit ${preset.label}`,
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pencil, { className: "h-3.5 w-3.5" })
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onDeletePreset(preset.id),
+												className: "flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
+												"aria-label": `Remove ${preset.label}`,
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+											})]
+										})]
+									}, preset.id);
+								})
 							})
 						]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 						className: "border-t border-[#E6DDD0] pt-5",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-								className: "text-xs font-semibold text-[#6E6256]",
-								children: "Transfer Data Between Phones"
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-baseline justify-between gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "text-xs font-semibold text-[#6E6256]",
+									children: "Transfer Data Between Phones"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] text-[#6E6256]",
+									children: formatLastBackupLabel(lastBackupAt)
+								})]
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "mt-1 text-xs leading-relaxed text-[#6E6256]",
@@ -14730,31 +15169,137 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, updateState, onCheckFo
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-						className: "border-t border-[#E6DDD0] pt-4",
-						children: !confirmClear ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+						className: "border-t-2 border-[#991B1B]/20 pt-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 							type: "button",
-							onClick: () => setConfirmClear(true),
-							className: "min-h-[44px] w-full rounded-xl border border-[#991B1B]/25 bg-[#FFFEFB] px-4 py-2 text-xs font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/8",
-							children: "Clear All Ledger Entries"
-						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setConfirmClear(false),
-								className: "min-h-[44px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] text-xs font-semibold text-[#6E6256]",
-								children: "Cancel"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => {
-									onResetAllEntries();
-									setConfirmClear(false);
-									onClose();
-								},
-								className: "min-h-[44px] flex-1 rounded-xl bg-[#991B1B] text-xs font-semibold text-white hover:bg-[#7F1D1D]",
-								children: "Confirm Clear All"
+							"aria-expanded": dangerOpen,
+							onClick: () => {
+								setDangerOpen((prev) => !prev);
+								setDangerAction(null);
+								setConfirmPhrase("");
+							},
+							className: "flex min-h-[46px] w-full items-center justify-between gap-2 rounded-xl border border-[#991B1B]/25 bg-[#991B1B]/5 px-3.5 py-2.5 text-left text-xs font-semibold text-[#991B1B] transition-colors hover:bg-[#991B1B]/10",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-4 w-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Danger Zone · Recently Deleted", deletedEntries.length > 0 ? ` (${deletedEntries.length})` : ""] })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: `h-4 w-4 shrink-0 transition-transform duration-150 ${dangerOpen ? "rotate-180" : ""}` })]
+						}), dangerOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3 space-y-4 rounded-xl border border-[#991B1B]/25 bg-[#991B1B]/4 p-3.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+								className: "text-xs font-semibold text-[#1F1915]",
+								children: "Recently Deleted (Last 7 Days)"
+							}), deletedEntries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-[11px] text-[#6E6256]",
+								children: "No recently deleted entries. Deleted items stay recoverable here for 7 days."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "mt-2 max-h-44 divide-y divide-[#E6DDD0] overflow-y-auto rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] px-3",
+								children: deletedEntries.map((item) => {
+									const entry = item.entry;
+									const label = entry.type === "payment" ? `Payment to ${getStoreDisplayName(stores[entry.storeId], true)}` : entry.itemName;
+									const daysLeft = getDaysRemaining(item.deletedAt);
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+										className: "flex items-center justify-between gap-2 py-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "min-w-0 flex-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												className: "truncate text-xs font-semibold text-[#1F1915]",
+												children: label
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+												className: "text-[11px] text-[#6E6256]",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-mono",
+														children: formatTaka(entry.amount)
+													}),
+													" ·",
+													" ",
+													formatDateHeading(entry.date),
+													" · ",
+													daysLeft,
+													"d left"
+												]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-1 shrink-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onRestoreDeletedEntry(entry.id),
+												className: "min-h-[34px] rounded-lg border border-[#166534]/30 bg-[#166534]/8 px-2.5 text-[11px] font-semibold text-[#166534] hover:bg-[#166534]/15",
+												children: "Restore"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onPermanentlyDeleteTrash(entry.id),
+												"aria-label": `Permanently remove ${label}`,
+												className: "flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg text-[#6E6256] hover:bg-[#991B1B]/10 hover:text-[#991B1B]",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-3.5 w-3.5" })
+											})]
+										})]
+									}, entry.id);
+								})
+							})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2 border-t border-[#991B1B]/15 pt-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] leading-relaxed text-[#991B1B]",
+									children: "Both actions below automatically download a JSON backup snapshot first and require typing a confirmation word."
+								}), dangerAction === null ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-1 gap-2 sm:grid-cols-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											setDangerAction("reset-presets");
+											setConfirmPhrase("");
+										},
+										className: "inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#991B1B]/30 bg-[#FFFEFB] px-3 text-xs font-semibold text-[#991B1B] hover:bg-[#991B1B]/8",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Restore Defaults" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											setDangerAction("clear-entries");
+											setConfirmPhrase("");
+										},
+										className: "inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#991B1B]/40 bg-[#FFFEFB] px-3 text-xs font-semibold text-[#991B1B] hover:bg-[#991B1B]/10",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Clear All Entries" })]
+									})]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-2 rounded-xl border border-[#991B1B]/30 bg-[#FFFEFB] p-3",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-[#991B1B]",
+											children: dangerAction === "clear-entries" ? "Type CLEAR to snapshot & wipe all ledger entries:" : "Type RESET to snapshot & restore default presets:"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "text",
+											value: confirmPhrase,
+											onFocus: scrollFocusedIntoView$1,
+											onChange: (e) => setConfirmPhrase(e.target.value),
+											placeholder: `Type ${requiredKeyword}`,
+											autoCapitalize: "characters",
+											className: "min-h-[42px] w-full rounded-lg border border-[#991B1B]/30 bg-[#F7F3EC]/40 px-3 font-mono text-xs font-semibold text-[#1F1915] focus:border-[#991B1B] focus:bg-[#FFFEFB] focus:outline-none"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												disabled: dangerBusy,
+												onClick: () => {
+													setDangerAction(null);
+													setConfirmPhrase("");
+												},
+												className: "min-h-[40px] flex-1 rounded-lg border border-[#E6DDD0] bg-[#FFFEFB] text-xs font-semibold text-[#6E6256]",
+												children: "Cancel"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												disabled: !phraseMatches || dangerBusy,
+												onClick: () => void handleConfirmDangerAction(),
+												className: "min-h-[40px] flex-1 rounded-lg bg-[#991B1B] text-xs font-semibold text-white transition-colors hover:bg-[#7F1D1D] disabled:cursor-not-allowed disabled:opacity-40",
+												children: dangerBusy ? "Saving backup..." : dangerAction === "clear-entries" ? "Confirm Clear" : "Confirm Reset"
+											})]
+										})
+									]
+								})]
 							})]
-						})
+						})]
 					})
 				]
 			})]
@@ -14890,7 +15435,7 @@ var scrollFocusedIntoView = (e) => {
 		});
 	}, 120);
 };
-var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummaries, onClose, onSave }) => {
+var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummaries, onClose, onSave, onDelete }) => {
 	const [storeId, setStoreId] = (0, import_react.useState)(initialStoreId);
 	const [amount, setAmount] = (0, import_react.useState)("");
 	const [date, setDate] = (0, import_react.useState)(getTodayLocalDate());
@@ -15002,7 +15547,7 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 									className: `min-h-[52px] rounded-xl border px-3 py-2 text-left transition-colors ${storeId === sid ? "border-[#166534] bg-[#166534]/8 text-[#1F1915]" : "border-[#E6DDD0] bg-[#F7F3EC]/60 text-[#6E6256] hover:text-[#1F1915]"}`,
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "truncate text-xs font-semibold",
-										children: stores[sid].name
+										children: getStoreDisplayName(stores[sid], true)
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 										className: "mt-0.5 font-mono text-[11px] text-[#6E6256] tabular-nums",
 										children: ["Due: ", formatTaka(due)]
@@ -15155,18 +15700,31 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 						})
 					]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "shrink-0 flex gap-2.5 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: onClose,
-						className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
-						children: "Cancel"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "submit",
-						disabled: baseDue <= 0 || exceedsDue,
-						className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
-						children: editingEntry ? "Update Payment" : "Save Payment"
-					})]
+					className: "shrink-0 flex gap-2 border-t border-[#E6DDD0] bg-[#FFFEFB] px-5 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6",
+					children: [
+						editingEntry && onDelete && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								onDelete(editingEntry);
+								onClose();
+							},
+							"aria-label": "Delete payment",
+							className: "flex min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-xl border border-[#991B1B]/30 bg-[#991B1B]/6 text-[#991B1B] transition-colors hover:bg-[#991B1B]/14",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-4 w-4" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "min-h-[48px] flex-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-4 py-2.5 text-sm font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE]",
+							children: "Cancel"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "submit",
+							disabled: baseDue <= 0 || exceedsDue,
+							className: "min-h-[48px] flex-2 rounded-xl bg-[#166534] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#14532D] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
+							children: editingEntry ? "Update Payment" : "Save Payment"
+						})
+					]
 				})]
 			})]
 		})
@@ -15174,28 +15732,40 @@ var PaymentSheet = ({ isOpen, initialStoreId, editingEntry, stores, storeSummari
 };
 // src/components/QuickTapPanel.tsx
 var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePresets, onOpenCustomExpense }) => {
-	const visiblePresets = activeStore === "all" ? presets : presets.filter((p) => p.storeId === activeStore);
+	const isAllStores = activeStore === "all";
+	const visiblePresets = isAllStores ? presets : presets.filter((p) => p.storeId === activeStore);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		"aria-label": "Quick-Tap Presets",
-		className: "rounded-2xl border border-[#E6DDD0] bg-[#FFFEFB] p-4 sm:p-5",
+		className: `rounded-2xl border border-[#E6DDD0] bg-[#FFFEFB] ${isAllStores ? "p-3.5 sm:p-4" : "p-4 sm:p-5"}`,
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "flex items-center justify-between gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-					className: "font-display text-base font-semibold text-[#1F1915]",
-					children: "Quick-Tap Items"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-xs text-[#6E6256]",
-					children: "Tap once to log today's purchase"
-				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: onOpenManagePresets,
-					className: "inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE] hover:text-[#1F1915] whitespace-nowrap shrink-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Edit" })]
+				className: "flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						className: "font-display text-base font-semibold text-[#1F1915]",
+						children: "Quick-Tap Items"
+					}), !isAllStores && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs text-[#6E6256]",
+						children: "Tap to log · items marked ~ open price pad"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1 shrink-0",
+					children: [isAllStores && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onOpenCustomExpense,
+						className: "inline-flex min-h-[40px] items-center gap-1 rounded-xl px-2.5 text-xs font-semibold text-[#A14A1A] transition-colors hover:bg-[#A14A1A]/10 whitespace-nowrap",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Custom" })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: onOpenManagePresets,
+						className: "inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-[#6E6256] transition-colors hover:bg-[#EFE9DE] hover:text-[#1F1915] whitespace-nowrap",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Edit" })]
+					})]
 				})]
 			}),
 			visiblePresets.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "mt-4 rounded-xl border border-dashed border-[#E6DDD0] bg-[#F7F3EC]/60 p-4 text-center",
+				className: "mt-3 rounded-xl border border-dashed border-[#E6DDD0] bg-[#F7F3EC]/60 p-4 text-center",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs text-[#6E6256]",
 					children: "No quick-tap presets for this store yet."
@@ -15205,28 +15775,51 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 					className: "mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#A14A1A] px-3.5 py-2 text-xs font-semibold text-white",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Add Quick Item" })]
 				})]
+			}) : isAllStores ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-2.5 flex snap-x gap-2 overflow-x-auto pb-1",
+				children: visiblePresets.map((preset) => {
+					const storeLabel = getStoreDisplayName(stores[preset.storeId], true);
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => onTapPreset(preset),
+						className: "group flex min-h-[58px] min-w-[152px] max-w-[178px] shrink-0 snap-start items-center justify-between gap-2 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/70 px-3 py-2 text-left transition-all duration-150 hover:border-[#A14A1A]/40 hover:bg-[#EFE9DE]/80 active:scale-[0.97]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0 flex-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "line-clamp-2 text-xs font-semibold leading-snug text-[#1F1915]",
+								children: preset.label
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-0.5 truncate text-[11px] text-[#6E6256]",
+								children: storeLabel
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "shrink-0 font-mono text-xs font-semibold text-[#A14A1A] tabular-nums",
+							children: preset.askPriceOnTap ? `~${formatTaka(preset.defaultAmount)}` : formatTaka(preset.defaultAmount)
+						})]
+					}, preset.id);
+				})
 			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2",
 				children: visiblePresets.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => onTapPreset(preset),
-					className: "group flex min-h-[54px] items-center justify-between gap-2 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/65 px-3 py-2.5 text-left transition-all duration-150 hover:border-[#A14A1A]/40 hover:bg-[#EFE9DE]/80 active:scale-[0.97]",
+					className: "group flex min-h-[58px] items-center justify-between gap-2 rounded-xl border border-[#E6DDD0] bg-[#F7F3EC]/65 px-3 py-2.5 text-left transition-all duration-150 hover:border-[#A14A1A]/40 hover:bg-[#EFE9DE]/80 active:scale-[0.97]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
+						className: "min-w-0 flex-1",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "truncate text-xs font-semibold text-[#1F1915] sm:text-sm",
+							className: "line-clamp-2 text-xs font-semibold leading-snug text-[#1F1915] sm:text-sm",
 							children: preset.label
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 							className: "mt-0.5 truncate text-[11px] text-[#6E6256]",
-							children: [preset.category, activeStore === "all" ? ` · ${stores[preset.storeId].name}` : ""]
+							children: [preset.category, preset.askPriceOnTap ? " · Set price" : ""]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "shrink-0 font-mono text-xs font-semibold text-[#A14A1A] tabular-nums sm:text-sm",
-						children: formatTaka(preset.defaultAmount)
+						children: preset.askPriceOnTap ? `~${formatTaka(preset.defaultAmount)}` : formatTaka(preset.defaultAmount)
 					})]
 				}, preset.id))
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			!isAllStores && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: onOpenCustomExpense,
 				className: "mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] active:scale-[0.99]",
@@ -15236,7 +15829,7 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 	});
 };
 // src/hooks/useAppUpdater.ts
-var SESSION_CACHE_KEY = "chakhata_release_check_v3_2_3";
+var SESSION_CACHE_KEY = "chakhata_release_check_v3_3_0";
 var CACHE_TTL_MS = 9e5;
 function useAppUpdater() {
 	const [state, setState] = (0, import_react.useState)({
@@ -15368,7 +15961,13 @@ function useAppUpdater() {
 }
 // src/hooks/useLedgerStore.ts
 var STORAGE_KEY = "chakhata_ledger_v1";
-function loadInitialState() {
+var DELETED_STORAGE_KEY = "chakhata_deleted_v1";
+var LAST_BACKUP_KEY = "chakhata_last_backup_v1";
+var SEVEN_DAYS_MS = 6048e5;
+function pruneExpiredDeleted(items, now = Date.now()) {
+	return items.filter((item) => item && item.entry && typeof item.deletedAt === "number" && now - item.deletedAt < SEVEN_DAYS_MS);
+}
+function loadInitialLedger() {
 	if (typeof window === "undefined") return {
 		version: 1,
 		stores: DEFAULT_STORES,
@@ -15384,14 +15983,27 @@ function loadInitialState() {
 			presets: DEFAULT_PRESETS
 		};
 		const parsed = JSON.parse(raw);
+		const teaProfile = parsed.stores?.tea;
+		const groceryProfile = parsed.stores?.grocery;
 		return {
 			version: 1,
 			stores: {
-				tea: parsed.stores?.tea?.name ? parsed.stores.tea : DEFAULT_STORES.tea,
-				grocery: parsed.stores?.grocery?.name ? parsed.stores.grocery : DEFAULT_STORES.grocery
+				tea: teaProfile?.name ? {
+					id: "tea",
+					name: teaProfile.name,
+					...typeof teaProfile.shortName === "string" && teaProfile.shortName.trim() ? { shortName: teaProfile.shortName.trim() } : {}
+				} : DEFAULT_STORES.tea,
+				grocery: groceryProfile?.name ? {
+					id: "grocery",
+					name: groceryProfile.name,
+					...typeof groceryProfile.shortName === "string" && groceryProfile.shortName.trim() ? { shortName: groceryProfile.shortName.trim() } : {}
+				} : DEFAULT_STORES.grocery
 			},
 			entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-			presets: Array.isArray(parsed.presets) ? parsed.presets : DEFAULT_PRESETS
+			presets: Array.isArray(parsed.presets) ? parsed.presets.map((p) => ({
+				...p,
+				askPriceOnTap: Boolean(p.askPriceOnTap)
+			})) : DEFAULT_PRESETS
 		};
 	} catch {
 		return {
@@ -15402,19 +16014,119 @@ function loadInitialState() {
 		};
 	}
 }
+function loadInitialDeleted() {
+	if (typeof window === "undefined") return [];
+	try {
+		const raw = window.localStorage.getItem(DELETED_STORAGE_KEY);
+		if (!raw) return [];
+		const parsed = JSON.parse(raw);
+		if (!Array.isArray(parsed)) return [];
+		return pruneExpiredDeleted(parsed);
+	} catch {
+		return [];
+	}
+}
+function loadInitialLastBackupAt() {
+	if (typeof window === "undefined") return null;
+	try {
+		const raw = window.localStorage.getItem(LAST_BACKUP_KEY);
+		if (!raw) return null;
+		const num = Number(raw);
+		return Number.isFinite(num) && num > 0 ? num : null;
+	} catch {
+		return null;
+	}
+}
 function useLedgerStore() {
-	const [state, setState] = (0, import_react.useState)(loadInitialState);
+	const [bundle, setBundle] = (0, import_react.useState)(() => ({
+		ledger: loadInitialLedger(),
+		deleted: loadInitialDeleted(),
+		undoStack: []
+	}));
+	const [lastBackupAt, setLastBackupAt] = (0, import_react.useState)(loadInitialLastBackupAt);
 	const [toast, setToast] = (0, import_react.useState)(null);
+	const [highlightedEntryId, setHighlightedEntryId] = (0, import_react.useState)(null);
+	const highlightTimerRef = (0, import_react.useRef)(null);
+	const state = bundle.ledger;
+	const deletedEntries = bundle.deleted;
+	const undoStack = bundle.undoStack;
 	(0, import_react.useEffect)(() => {
 		try {
 			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 		} catch {}
 	}, [state]);
 	(0, import_react.useEffect)(() => {
+		try {
+			const fresh = pruneExpiredDeleted(deletedEntries);
+			window.localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(fresh));
+		} catch {}
+	}, [deletedEntries]);
+	(0, import_react.useEffect)(() => {
 		if (!toast) return;
-		const timer = window.setTimeout(() => setToast(null), 4500);
+		const timer = window.setTimeout(() => setToast(null), toast.durationMs);
 		return () => window.clearTimeout(timer);
 	}, [toast]);
+	const recordBackupTimestamp = (0, import_react.useCallback)((ts = Date.now()) => {
+		setLastBackupAt(ts);
+		try {
+			window.localStorage.setItem(LAST_BACKUP_KEY, String(ts));
+		} catch {}
+	}, []);
+	const flashHighlightedEntry = (0, import_react.useCallback)((entryId) => {
+		if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
+		setHighlightedEntryId(entryId);
+		highlightTimerRef.current = window.setTimeout(() => {
+			setHighlightedEntryId((curr) => curr === entryId ? null : curr);
+			highlightTimerRef.current = null;
+		}, 2500);
+	}, []);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (highlightTimerRef.current !== null) window.clearTimeout(highlightTimerRef.current);
+		};
+	}, []);
+	const undoLastAction = (0, import_react.useCallback)(() => {
+		setBundle((prev) => {
+			if (prev.undoStack.length === 0) return prev;
+			const top = prev.undoStack[prev.undoStack.length - 1];
+			setToast({
+				id: generateId("undid"),
+				message: `Undid: ${top.label}`,
+				variant: "add-pill",
+				durationMs: 2500
+			});
+			return {
+				ledger: top.ledger,
+				deleted: pruneExpiredDeleted(top.deleted),
+				undoStack: prev.undoStack.slice(0, -1)
+			};
+		});
+	}, []);
+	const undoSnapshotOrRestore = (0, import_react.useCallback)((snapshotId, fallbackLabel, fallbackRestore) => {
+		setBundle((prev) => {
+			const top = prev.undoStack[prev.undoStack.length - 1];
+			if (top && top.id === snapshotId) return {
+				ledger: top.ledger,
+				deleted: pruneExpiredDeleted(top.deleted),
+				undoStack: prev.undoStack.slice(0, -1)
+			};
+			return {
+				...fallbackRestore(prev),
+				undoStack: [...prev.undoStack.slice(-9), {
+					id: generateId("undo"),
+					label: `Undo ${fallbackLabel}`,
+					ledger: prev.ledger,
+					deleted: prev.deleted
+				}]
+			};
+		});
+		setToast({
+			id: generateId("undone"),
+			message: `Restored: ${fallbackLabel}`,
+			variant: "add-pill",
+			durationMs: 2400
+		});
+	}, []);
 	const computeStoreSummary = (0, import_react.useCallback)((storeId) => {
 		let totalPurchased = 0;
 		let totalPaid = 0;
@@ -15476,40 +16188,73 @@ function useLedgerStore() {
 			amount: Math.round(input.amount * 100) / 100,
 			createdAt: Date.now()
 		};
-		setState((prev) => ({
+		const snapshotId = generateId("undo");
+		const label = `Add ${entry.itemName} (৳${entry.amount})`;
+		setBundle((prev) => ({
 			...prev,
-			entries: [entry, ...prev.entries]
+			ledger: {
+				...prev.ledger,
+				entries: [entry, ...prev.ledger.entries]
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
+		flashHighlightedEntry(entry.id);
+		const storeLabel = getStoreDisplayName(state.stores[entry.storeId], true);
 		setToast({
 			id: entry.id,
-			message: `Added ${entry.itemName} (৳${entry.amount}) to ${state.stores[entry.storeId].name}`,
-			undo: input.allowUndo ? () => {
-				setState((prev) => ({
-					...prev,
-					entries: prev.entries.filter((item) => item.id !== entry.id)
-				}));
-				setToast(null);
-			} : void 0
+			message: `Added ${entry.itemName} · ৳${entry.amount} (${storeLabel})`,
+			variant: "add-pill",
+			durationMs: 2500
 		});
 		return entry;
-	}, [state.stores]);
+	}, [flashHighlightedEntry, state.stores]);
 	const updatePurchase = (0, import_react.useCallback)((id, updates) => {
-		setState((prev) => ({
+		const snapshotId = generateId("undo");
+		const cleanName = updates.itemName.trim();
+		const label = `Edit ${cleanName}`;
+		const previousEntry = state.entries.find((e) => e.id === id);
+		setBundle((prev) => ({
 			...prev,
-			entries: prev.entries.map((entry) => entry.id === id && entry.type === "purchase" ? {
-				...entry,
-				storeId: updates.storeId,
-				itemName: updates.itemName.trim(),
-				category: updates.category,
-				amount: Math.round(updates.amount * 100) / 100,
-				date: updates.date
-			} : entry)
+			ledger: {
+				...prev.ledger,
+				entries: prev.ledger.entries.map((entry) => entry.id === id && entry.type === "purchase" ? {
+					...entry,
+					storeId: updates.storeId,
+					itemName: cleanName,
+					category: updates.category,
+					amount: Math.round(updates.amount * 100) / 100,
+					date: updates.date
+				} : entry)
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
 		setToast({
 			id: generateId("toast"),
-			message: `Updated ${updates.itemName.trim()}`
+			message: `Updated ${cleanName}`,
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: () => undoSnapshotOrRestore(snapshotId, cleanName, (prev) => {
+				if (!previousEntry) return prev;
+				return {
+					...prev,
+					ledger: {
+						...prev.ledger,
+						entries: prev.ledger.entries.map((e) => e.id === id ? previousEntry : e)
+					}
+				};
+			})
 		});
-	}, []);
+	}, [state.entries, undoSnapshotOrRestore]);
 	const addPayment = (0, import_react.useCallback)((input) => {
 		const entry = {
 			id: generateId("pay"),
@@ -15520,55 +16265,141 @@ function useLedgerStore() {
 			note: (input.note || "").trim(),
 			createdAt: Date.now()
 		};
-		setState((prev) => ({
+		const snapshotId = generateId("undo");
+		const storeLabel = getStoreDisplayName(state.stores[entry.storeId], true);
+		const label = `Pay ৳${entry.amount} (${storeLabel})`;
+		setBundle((prev) => ({
 			...prev,
-			entries: [entry, ...prev.entries]
+			ledger: {
+				...prev.ledger,
+				entries: [entry, ...prev.ledger.entries]
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
+		flashHighlightedEntry(entry.id);
 		setToast({
 			id: entry.id,
-			message: `Paid ৳${entry.amount} to ${state.stores[entry.storeId].name}`,
-			undo: () => {
-				setState((prev) => ({
-					...prev,
-					entries: prev.entries.filter((item) => item.id !== entry.id)
-				}));
-				setToast(null);
-			}
+			message: `Paid ৳${entry.amount} to ${storeLabel}`,
+			variant: "add-pill",
+			durationMs: 2500
 		});
 		return entry;
-	}, [state.stores]);
+	}, [flashHighlightedEntry, state.stores]);
 	const updatePayment = (0, import_react.useCallback)((id, updates) => {
-		setState((prev) => ({
+		const snapshotId = generateId("undo");
+		const previousEntry = state.entries.find((e) => e.id === id);
+		setBundle((prev) => ({
 			...prev,
-			entries: prev.entries.map((entry) => entry.id === id && entry.type === "payment" ? {
-				...entry,
-				storeId: updates.storeId,
-				amount: Math.round(updates.amount * 100) / 100,
-				date: updates.date,
-				note: updates.note.trim()
-			} : entry)
+			ledger: {
+				...prev.ledger,
+				entries: prev.ledger.entries.map((entry) => entry.id === id && entry.type === "payment" ? {
+					...entry,
+					storeId: updates.storeId,
+					amount: Math.round(updates.amount * 100) / 100,
+					date: updates.date,
+					note: updates.note.trim()
+				} : entry)
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label: "Edit payment",
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
 		setToast({
 			id: generateId("toast"),
-			message: "Payment updated"
+			message: "Payment updated",
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: () => undoSnapshotOrRestore(snapshotId, "payment edit", (prev) => {
+				if (!previousEntry) return prev;
+				return {
+					...prev,
+					ledger: {
+						...prev.ledger,
+						entries: prev.ledger.entries.map((e) => e.id === id ? previousEntry : e)
+					}
+				};
+			})
 		});
-	}, []);
+	}, [state.entries, undoSnapshotOrRestore]);
 	const deleteEntry = (0, import_react.useCallback)((entry) => {
-		setState((prev) => ({
-			...prev,
-			entries: prev.entries.filter((item) => item.id !== entry.id)
-		}));
+		const snapshotId = generateId("undo");
+		const itemLabel = entry.type === "purchase" ? `${entry.itemName} (৳${entry.amount})` : `payment of ৳${entry.amount}`;
+		setBundle((prev) => {
+			const now = Date.now();
+			const freshDeleted = pruneExpiredDeleted(prev.deleted, now).filter((item) => item.entry.id !== entry.id);
+			return {
+				ledger: {
+					...prev.ledger,
+					entries: prev.ledger.entries.filter((item) => item.id !== entry.id)
+				},
+				deleted: [{
+					entry,
+					deletedAt: now
+				}, ...freshDeleted],
+				undoStack: [...prev.undoStack.slice(-9), {
+					id: snapshotId,
+					label: `Delete ${itemLabel}`,
+					ledger: prev.ledger,
+					deleted: prev.deleted
+				}]
+			};
+		});
 		setToast({
 			id: generateId("del"),
-			message: entry.type === "purchase" ? `Removed ${entry.itemName} (৳${entry.amount})` : `Removed payment of ৳${entry.amount}`,
-			undo: () => {
-				setState((prev) => ({
-					...prev,
-					entries: [entry, ...prev.entries]
-				}));
-				setToast(null);
-			}
+			message: `Removed ${itemLabel}`,
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: () => undoSnapshotOrRestore(snapshotId, itemLabel, (prev) => ({
+				...prev,
+				ledger: {
+					...prev.ledger,
+					entries: prev.ledger.entries.some((e) => e.id === entry.id) ? prev.ledger.entries : [entry, ...prev.ledger.entries]
+				},
+				deleted: prev.deleted.filter((item) => item.entry.id !== entry.id)
+			}))
 		});
+	}, [undoSnapshotOrRestore]);
+	const restoreDeletedEntry = (0, import_react.useCallback)((entryId) => {
+		const matched = deletedEntries.find((item) => item.entry.id === entryId);
+		const restoredLabel = matched ? matched.entry.type === "purchase" ? matched.entry.itemName : `৳${matched.entry.amount} payment` : "entry";
+		setBundle((prev) => {
+			const target = prev.deleted.find((item) => item.entry.id === entryId);
+			if (!target) return prev;
+			const exists = prev.ledger.entries.some((e) => e.id === entryId);
+			return {
+				ledger: {
+					...prev.ledger,
+					entries: exists ? prev.ledger.entries : [target.entry, ...prev.ledger.entries]
+				},
+				deleted: prev.deleted.filter((item) => item.entry.id !== entryId),
+				undoStack: [...prev.undoStack.slice(-9), {
+					id: generateId("undo"),
+					label: `Restore ${restoredLabel}`,
+					ledger: prev.ledger,
+					deleted: prev.deleted
+				}]
+			};
+		});
+		setToast({
+			id: generateId("restore-del"),
+			message: `Restored ${restoredLabel}`,
+			variant: "add-pill",
+			durationMs: 2500
+		});
+	}, [deletedEntries]);
+	const permanentlyDeleteFromTrash = (0, import_react.useCallback)((entryId) => {
+		setBundle((prev) => ({
+			...prev,
+			deleted: prev.deleted.filter((item) => item.entry.id !== entryId)
+		}));
 	}, []);
 	const addPreset = (0, import_react.useCallback)((input) => {
 		const preset = {
@@ -15576,57 +16407,180 @@ function useLedgerStore() {
 			storeId: input.storeId,
 			label: input.label.trim(),
 			category: input.category,
-			defaultAmount: Math.round(input.defaultAmount * 100) / 100
+			defaultAmount: Math.round(input.defaultAmount * 100) / 100,
+			askPriceOnTap: Boolean(input.askPriceOnTap)
 		};
-		setState((prev) => ({
+		setBundle((prev) => ({
 			...prev,
-			presets: [...prev.presets, preset]
+			ledger: {
+				...prev.ledger,
+				presets: [...prev.ledger.presets, preset]
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: generateId("undo"),
+				label: `Add preset "${preset.label}"`,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
 		setToast({
 			id: preset.id,
-			message: `Added quick button "${preset.label}"`
+			message: `Added quick button "${preset.label}"`,
+			variant: "add-pill",
+			durationMs: 2500
 		});
 	}, []);
+	const updatePreset = (0, import_react.useCallback)((id, updates) => {
+		const cleanLabel = updates.label.trim();
+		const snapshotId = generateId("undo");
+		const prevPreset = state.presets.find((p) => p.id === id);
+		setBundle((prev) => ({
+			...prev,
+			ledger: {
+				...prev.ledger,
+				presets: prev.ledger.presets.map((p) => p.id === id ? {
+					...p,
+					storeId: updates.storeId,
+					label: cleanLabel,
+					category: updates.category,
+					defaultAmount: Math.round(updates.defaultAmount * 100) / 100,
+					askPriceOnTap: updates.askPriceOnTap
+				} : p)
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label: `Edit preset "${cleanLabel}"`,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
+		}));
+		setToast({
+			id: generateId("pre-upd"),
+			message: `Updated preset "${cleanLabel}"`,
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: () => undoSnapshotOrRestore(snapshotId, `preset "${cleanLabel}"`, (prev) => {
+				if (!prevPreset) return prev;
+				return {
+					...prev,
+					ledger: {
+						...prev.ledger,
+						presets: prev.ledger.presets.map((p) => p.id === id ? prevPreset : p)
+					}
+				};
+			})
+		});
+	}, [state.presets, undoSnapshotOrRestore]);
 	const deletePreset = (0, import_react.useCallback)((id) => {
-		setState((prev) => ({
+		const snapshotId = generateId("undo");
+		const removedPreset = state.presets.find((p) => p.id === id);
+		setBundle((prev) => ({
 			...prev,
-			presets: prev.presets.filter((p) => p.id !== id)
+			ledger: {
+				...prev.ledger,
+				presets: prev.ledger.presets.filter((p) => p.id !== id)
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: snapshotId,
+				label: `Delete preset "${removedPreset?.label || "item"}"`,
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
-	}, []);
-	const updateStoreName = (0, import_react.useCallback)((storeId, name) => {
-		const clean = name.trim();
-		if (!clean) return;
-		setState((prev) => ({
-			...prev,
-			stores: {
-				...prev.stores,
-				[storeId]: {
-					...prev.stores[storeId],
-					name: clean
+		if (removedPreset) {
+			const deletedLabel = removedPreset.label;
+			setToast({
+				id: generateId("pre-del"),
+				message: `Removed preset "${deletedLabel}"`,
+				variant: "undo-bar",
+				durationMs: 5500,
+				undo: () => undoSnapshotOrRestore(snapshotId, `preset "${deletedLabel}"`, (prev) => ({
+					...prev,
+					ledger: {
+						...prev.ledger,
+						presets: prev.ledger.presets.some((p) => p.id === id) ? prev.ledger.presets : [...prev.ledger.presets, removedPreset]
+					}
+				}))
+			});
+		}
+	}, [state.presets, undoSnapshotOrRestore]);
+	const updateStoreProfile = (0, import_react.useCallback)((storeId, updates) => {
+		setBundle((prev) => {
+			const current = prev.ledger.stores[storeId];
+			const nextName = typeof updates.name === "string" && updates.name.trim().length > 0 ? updates.name.trim() : current.name;
+			const nextShort = typeof updates.shortName === "string" ? updates.shortName.trim() : current.shortName ?? "";
+			return {
+				...prev,
+				ledger: {
+					...prev.ledger,
+					stores: {
+						...prev.ledger.stores,
+						[storeId]: {
+							id: storeId,
+							name: nextName,
+							...nextShort ? { shortName: nextShort } : {}
+						}
+					}
 				}
-			}
-		}));
+			};
+		});
 	}, []);
-	const resetAllEntries = (0, import_react.useCallback)(() => {
-		setState((prev) => ({
+	const resetAllEntries = (0, import_react.useCallback)(async () => {
+		const filename = await downloadSafetySnapshot(state, "pre-clear");
+		recordBackupTimestamp();
+		setBundle((prev) => ({
 			...prev,
-			entries: []
+			ledger: {
+				...prev.ledger,
+				entries: []
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: generateId("undo"),
+				label: "Clear all entries",
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
 		setToast({
 			id: generateId("rst"),
-			message: "All ledger entries cleared"
+			message: `Saved ${filename} & cleared all entries`,
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: undoLastAction
 		});
-	}, []);
-	const restoreDefaultPresets = (0, import_react.useCallback)(() => {
-		setState((prev) => ({
+	}, [
+		recordBackupTimestamp,
+		state,
+		undoLastAction
+	]);
+	const restoreDefaultPresets = (0, import_react.useCallback)(async () => {
+		const filename = await downloadSafetySnapshot(state, "pre-reset");
+		recordBackupTimestamp();
+		setBundle((prev) => ({
 			...prev,
-			presets: DEFAULT_PRESETS
+			ledger: {
+				...prev.ledger,
+				presets: DEFAULT_PRESETS
+			},
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: generateId("undo"),
+				label: "Restore default presets",
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
 		}));
 		setToast({
 			id: generateId("pre-rst"),
-			message: "Default quick-tap presets restored"
+			message: `Saved ${filename} & restored defaults`,
+			variant: "undo-bar",
+			durationMs: 5500,
+			undo: undoLastAction
 		});
-	}, []);
+	}, [
+		recordBackupTimestamp,
+		state,
+		undoLastAction
+	]);
 	const shareBackupToDrive = (0, import_react.useCallback)(async (format) => {
 		const today = getTodayLocalDate();
 		const isJson = format === "json";
@@ -15638,32 +16592,50 @@ function useLedgerStore() {
 			title: isJson ? "Save ChaKhata Backup (.json)" : "Save ChaKhata Ledger (.csv)",
 			text: isJson ? "ChaKhata lossless ledger backup (.json) — select Google Drive to save." : "ChaKhata ledger spreadsheet (.csv) for Google Sheets / Google Drive."
 		});
+		if (result.status !== "cancelled" && isJson) recordBackupTimestamp();
 		if (result.status === "shared") setToast({
 			id: generateId("drv"),
-			message: `Ready to save ${isJson ? ".json backup" : ".csv sheet"} to Google Drive`
+			message: `Ready to save ${isJson ? ".json backup" : ".csv sheet"} to Google Drive`,
+			variant: "add-pill",
+			durationMs: 3e3
 		});
 		else if (result.status === "downloaded") setToast({
 			id: generateId("drv"),
-			message: `Downloaded ${filename} (upload to Google Drive anytime)`
+			message: `Downloaded ${filename} (upload to Google Drive anytime)`,
+			variant: "add-pill",
+			durationMs: 3e3
 		});
-	}, [state]);
+	}, [recordBackupTimestamp, state]);
 	const importBackup = (0, import_react.useCallback)((rawJson) => {
 		const result = validateAndNormalizeBackup(rawJson);
 		if (!result.ok) return {
 			ok: false,
 			error: result.error
 		};
-		setState(result.state);
+		setBundle((prev) => ({
+			...prev,
+			ledger: result.state,
+			undoStack: [...prev.undoStack.slice(-9), {
+				id: generateId("undo"),
+				label: "Import backup",
+				ledger: prev.ledger,
+				deleted: prev.deleted
+			}]
+		}));
 		setToast({
 			id: generateId("imp"),
-			message: `Restored ${result.restoredCount} ledger entries cleanly`
+			message: `Restored ${result.restoredCount} ledger entries cleanly`,
+			variant: "add-pill",
+			durationMs: 3e3
 		});
 		return { ok: true };
 	}, []);
 	const notifyMessage = (0, import_react.useCallback)((message) => {
 		setToast({
 			id: generateId("msg"),
-			message
+			message,
+			variant: "add-pill",
+			durationMs: 2600
 		});
 	}, []);
 	return {
@@ -15671,19 +16643,28 @@ function useLedgerStore() {
 		stores: state.stores,
 		entries: state.entries,
 		presets: state.presets,
+		deletedEntries: pruneExpiredDeleted(deletedEntries),
+		lastBackupAt,
+		undoCount: undoStack.length,
+		canUndo: undoStack.length > 0,
+		highlightedEntryId,
 		storeSummaries,
 		getFilteredTotals,
 		toast,
 		dismissToast: () => setToast(null),
+		undoLastAction,
 		notifyMessage,
 		addPurchase,
 		updatePurchase,
 		addPayment,
 		updatePayment,
 		deleteEntry,
+		restoreDeletedEntry,
+		permanentlyDeleteFromTrash,
 		addPreset,
+		updatePreset,
 		deletePreset,
-		updateStoreName,
+		updateStoreProfile,
 		resetAllEntries,
 		restoreDefaultPresets,
 		shareBackupToDrive,
@@ -15713,7 +16694,7 @@ function isTextInputElement(target) {
 	return target.isContentEditable;
 }
 function App() {
-	const { appVersion, stores, entries, presets, storeSummaries, getFilteredTotals, toast, dismissToast, notifyMessage, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, addPreset, deletePreset, updateStoreName, resetAllEntries, restoreDefaultPresets, shareBackupToDrive, importBackup } = useLedgerStore();
+	const { appVersion, stores, entries, presets, deletedEntries, lastBackupAt, undoCount, canUndo, highlightedEntryId, storeSummaries, getFilteredTotals, toast, dismissToast, undoLastAction, notifyMessage, addPurchase, updatePurchase, addPayment, updatePayment, deleteEntry, restoreDeletedEntry, permanentlyDeleteFromTrash, addPreset, updatePreset, deletePreset, updateStoreProfile, resetAllEntries, restoreDefaultPresets, shareBackupToDrive, importBackup } = useLedgerStore();
 	const { updateState, checkForUpdates } = useAppUpdater();
 	const [dismissedUpdateNotice, setDismissedUpdateNotice] = (0, import_react.useState)(false);
 	const [activeStore, setActiveStore] = (0, import_react.useState)("all");
@@ -15721,10 +16702,17 @@ function App() {
 	const [isInputFocused, setIsInputFocused] = (0, import_react.useState)(false);
 	const [expenseSheetOpen, setExpenseSheetOpen] = (0, import_react.useState)(false);
 	const [editingPurchase, setEditingPurchase] = (0, import_react.useState)(null);
+	const [prefillPreset, setPrefillPreset] = (0, import_react.useState)(null);
 	const [paymentSheetOpen, setPaymentSheetOpen] = (0, import_react.useState)(false);
 	const [paymentTargetStore, setPaymentTargetStore] = (0, import_react.useState)("tea");
 	const [editingPayment, setEditingPayment] = (0, import_react.useState)(null);
 	const [manageSheetOpen, setManageSheetOpen] = (0, import_react.useState)(false);
+	const [toastSwipeX, setToastSwipeX] = (0, import_react.useState)(0);
+	const toastStartXRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		setToastSwipeX(0);
+		toastStartXRef.current = null;
+	}, [toast?.id]);
 	(0, import_react.useEffect)(() => {
 		const handleFocusIn = (e) => {
 			if (isTextInputElement(e.target)) setIsInputFocused(true);
@@ -15746,6 +16734,12 @@ function App() {
 	const defaultStoreForNewEntry = activeStore === "grocery" ? "grocery" : "tea";
 	const preferredPayStore = activeStore !== "all" ? activeStore : storeSummaries.grocery.remainingDue > storeSummaries.tea.remainingDue ? "grocery" : "tea";
 	const handleTapPreset = (preset) => {
+		if (preset.askPriceOnTap) {
+			setEditingPurchase(null);
+			setPrefillPreset(preset);
+			setExpenseSheetOpen(true);
+			return;
+		}
 		addPurchase({
 			storeId: preset.storeId,
 			itemName: preset.label,
@@ -15756,6 +16750,7 @@ function App() {
 	};
 	const handleOpenNewExpense = () => {
 		setEditingPurchase(null);
+		setPrefillPreset(null);
 		setExpenseSheetOpen(true);
 	};
 	const handleOpenPayment = (storeId) => {
@@ -15790,12 +16785,27 @@ function App() {
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-center gap-2 shrink-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => setManageSheetOpen(true),
-							className: "inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { className: "h-4 w-4 text-[#6E6256]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: updateState.status === "update-available" ? "Manage · Update" : "Manage" })]
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: !canUndo,
+								onClick: undoLastAction,
+								"aria-label": canUndo ? `Undo last action (${undoCount} available)` : "Nothing to undo",
+								title: canUndo ? `Undo (${undoCount})` : "Nothing to undo",
+								className: "relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] disabled:cursor-not-allowed disabled:opacity-40",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "h-4 w-4 text-[#6E6256]" }), canUndo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono text-[11px] font-semibold text-[#A14A1A] tabular-nums",
+									children: undoCount
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setManageSheetOpen(true),
+								className: "inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-3 py-2 text-xs font-semibold text-[#1F1915] transition-colors hover:bg-[#EFE9DE] whitespace-nowrap shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { className: "h-4 w-4 text-[#6E6256]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: updateState.status === "update-available" ? "Manage · Update" : "Manage" })]
+							})
+						]
 					})]
 				})
 			}),
@@ -15872,7 +16882,9 @@ function App() {
 								entries,
 								activeStore,
 								stores,
+								highlightedEntryId,
 								onEditPurchase: (entry) => {
+									setPrefillPreset(null);
 									setEditingPurchase(entry);
 									setExpenseSheetOpen(true);
 								},
@@ -15905,36 +16917,72 @@ function App() {
 					})]
 				})
 			}),
-			toast && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			toast && toast.variant === "add-pill" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				role: "status",
-				className: `fixed left-4 right-4 z-40 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-[#1F1915]/15 bg-[#1F1915] px-4 py-3 text-xs font-medium text-white shadow-lg lg:bottom-6 lg:left-auto lg:right-6 ${hideBottomBar ? "bottom-4" : "bottom-24"}`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-					className: "truncate",
-					children: toast.message
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2 shrink-0",
-					children: [toast.undo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: toast.undo,
-						className: "min-h-[32px] rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25",
-						children: "Undo"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: dismissToast,
-						className: "flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg text-white/75 hover:text-white",
-						"aria-label": "Dismiss notification",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+				className: "pointer-events-none fixed left-4 right-4 top-[calc(max(12px,env(safe-area-inset-top))+58px)] z-40 flex justify-center",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pointer-events-auto flex max-w-sm items-center gap-2 rounded-full border border-[#166534]/25 bg-[#FFFEFB]/96 px-3.5 py-1.5 text-xs font-medium text-[#1F1915] shadow-md backdrop-blur-md",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3.5 w-3.5 shrink-0 text-[#166534]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "truncate",
+						children: toast.message
 					})]
-				})]
+				})
 			}),
+			toast && toast.variant === "undo-bar" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				role: "status",
+				onTouchStart: (e) => {
+					toastStartXRef.current = e.touches[0]?.clientX ?? null;
+				},
+				onTouchMove: (e) => {
+					if (toastStartXRef.current === null) return;
+					const currentX = e.touches[0]?.clientX;
+					if (typeof currentX === "number") setToastSwipeX(currentX - toastStartXRef.current);
+				},
+				onTouchEnd: () => {
+					if (Math.abs(toastSwipeX) > 64) dismissToast();
+					else setToastSwipeX(0);
+					toastStartXRef.current = null;
+				},
+				style: {
+					transform: toastSwipeX !== 0 ? `translateX(${toastSwipeX}px)` : void 0,
+					opacity: toastSwipeX !== 0 ? Math.max(.25, 1 - Math.abs(toastSwipeX) / 140) : 1
+				},
+				className: `fixed left-4 right-4 z-40 mx-auto max-w-md overflow-hidden rounded-xl border border-[#1F1915]/15 bg-[#1F1915] text-xs font-medium text-white shadow-lg transition-opacity lg:bottom-6 lg:left-auto lg:right-6 ${hideBottomBar ? "bottom-4" : "bottom-24"}`,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between gap-3 px-4 py-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "truncate",
+						children: toast.message
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 shrink-0",
+						children: [toast.undo && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: toast.undo,
+							className: "min-h-[32px] rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25",
+							children: "Undo"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: dismissToast,
+							className: "flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg text-white/75 hover:text-white",
+							"aria-label": "Dismiss notification",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "h-0.5 w-full bg-white/15",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "h-full w-full bg-[#A14A1A] animate-toast-countdown" })
+				})]
+			}, toast.id),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExpenseSheet, {
 				isOpen: expenseSheetOpen,
 				initialStoreId: defaultStoreForNewEntry,
 				editingEntry: editingPurchase,
+				prefillPreset,
 				stores,
 				onClose: () => {
 					setExpenseSheetOpen(false);
 					setEditingPurchase(null);
+					setPrefillPreset(null);
 				},
 				onSave: (data) => {
 					if (editingPurchase) updatePurchase(editingPurchase.id, data);
@@ -15942,7 +16990,8 @@ function App() {
 						...data,
 						allowUndo: true
 					});
-				}
+				},
+				onDelete: deleteEntry
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PaymentSheet, {
 				isOpen: paymentSheetOpen,
@@ -15957,21 +17006,27 @@ function App() {
 				onSave: (data) => {
 					if (editingPayment) updatePayment(editingPayment.id, data);
 					else addPayment(data);
-				}
+				},
+				onDelete: deleteEntry
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ManageSheet, {
 				isOpen: manageSheetOpen,
 				appVersion,
 				stores,
 				presets,
+				deletedEntries,
+				lastBackupAt,
 				updateState,
 				onCheckForUpdates: () => {
 					checkForUpdates();
 				},
 				onClose: () => setManageSheetOpen(false),
-				onUpdateStoreName: updateStoreName,
+				onUpdateStoreProfile: updateStoreProfile,
 				onAddPreset: addPreset,
+				onUpdatePreset: updatePreset,
 				onDeletePreset: deletePreset,
+				onRestoreDeletedEntry: restoreDeletedEntry,
+				onPermanentlyDeleteTrash: permanentlyDeleteFromTrash,
 				onRestorePresets: restoreDefaultPresets,
 				onResetAllEntries: resetAllEntries,
 				onShareToDrive: shareBackupToDrive,

@@ -47,3 +47,23 @@
 .pb-main-safe {
   padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-toast-countdown {
+  transform-origin: left center;
+  animation: toast-countdown 5500ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-countdown {
+    animation: none;
+  }
+}
