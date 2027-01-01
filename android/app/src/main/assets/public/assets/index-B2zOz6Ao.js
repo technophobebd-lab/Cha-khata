@@ -13568,7 +13568,7 @@ var LedgerList = ({ entries, activeStore, stores, highlightedEntryId, onEditPurc
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.4.0";
+var APP_VERSION = "3.4.1";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
@@ -14219,10 +14219,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-CtH8JyRL.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BjcdD2q6.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BjcHo_89.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CfHK9ZRR.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14697,7 +14697,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBa
 	};
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
-			title: `ChaKhata v3.4.0`,
+			title: `ChaKhata v3.4.1`,
 			text: [
 				`Hey! I built a lightweight Android app called *ChaKhata* (v${APP_VERSION}) to track daily tea stall & grocery store expenses and dues without any hassle ☕📒`,
 				"",
@@ -33880,7 +33880,7 @@ function readCachedReleaseCheck() {
 		if (!raw) return null;
 		const parsed = JSON.parse(raw);
 		if (!parsed || typeof parsed.latestVersion !== "string" || typeof parsed.checkedAt !== "number") return null;
-		if (parsed.appVersion && parsed.appVersion !== "3.4.0") return null;
+		if (parsed.appVersion && parsed.appVersion !== "3.4.1") return null;
 		if (Date.now() - parsed.checkedAt >= CACHE_TTL_MS) return null;
 		return parsed;
 	} catch {
