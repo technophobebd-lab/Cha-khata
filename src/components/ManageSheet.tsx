@@ -905,7 +905,9 @@ export const ManageSheet: React.FC<ManageSheetProps> = ({
                     updateState.status === 'checking' ? 'animate-spin' : ''
                   }`}
                 />
-                <span>Check for Updates</span>
+                <span>
+                  {updateState.status === 'checking' ? 'Checking...' : 'Check for Updates'}
+                </span>
               </button>
 
               <a

@@ -13568,7 +13568,7 @@ var LedgerList = ({ entries, activeStore, stores, highlightedEntryId, onEditPurc
 	});
 };
 // src/config/appRelease.ts
-var APP_VERSION = "3.4.1";
+var APP_VERSION = "3.4.2";
 var GITHUB_OWNER = "technophobebd-lab";
 var GITHUB_REPO = "Cha-khata";
 var LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
@@ -14219,10 +14219,10 @@ var Encoding;
 	Encoding["UTF16"] = "utf16";
 })(Encoding || (Encoding = {}));
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BjcdD2q6.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-LXRVZBNT.js").then((m) => new m.FilesystemWeb()), [], import.meta.url) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CfHK9ZRR.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-CpmB_ZZi.js").then((m) => new m.ShareWeb()), [], import.meta.url) });
 // src/utils/backupExport.ts
 var VALID_STORES = ["tea", "grocery"];
 var VALID_CATEGORIES = [
@@ -14697,7 +14697,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBa
 	};
 	const handleShareApkLink = async () => {
 		if (await shareExternalLink({
-			title: `ChaKhata v3.4.1`,
+			title: `ChaKhata v3.4.2`,
 			text: [
 				`Hey! I built a lightweight Android app called *ChaKhata* (v${APP_VERSION}) to track daily tea stall & grocery store expenses and dues without any hassle ☕📒`,
 				"",
@@ -15246,7 +15246,7 @@ var ManageSheet = ({ isOpen, appVersion, stores, presets, deletedEntries, lastBa
 										disabled: updateState.status === "checking",
 										onClick: onCheckForUpdates,
 										className: "inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#E6DDD0] bg-[#FFFEFB] px-2.5 sm:px-3 text-xs font-semibold text-[#1F1915] hover:bg-[#EFE9DE] disabled:opacity-60 whitespace-nowrap",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Check for Updates" })]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: `h-3.5 w-3.5 shrink-0 text-[#A14A1A] ${updateState.status === "checking" ? "animate-spin" : ""}` }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: updateState.status === "checking" ? "Checking..." : "Check for Updates" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 										href: resolvedApkOrReleaseUrl,
@@ -33873,6 +33873,7 @@ var QuickTapPanel = ({ activeStore, stores, presets, onTapPreset, onOpenManagePr
 // src/hooks/useAppUpdater.ts
 var RELEASE_CACHE_KEY = "chakhata_release_check_v1";
 var CACHE_TTL_MS = 216e5;
+var REQUEST_TIMEOUT_MS = 1e4;
 function readCachedReleaseCheck() {
 	if (typeof window === "undefined") return null;
 	try {
@@ -33880,7 +33881,7 @@ function readCachedReleaseCheck() {
 		if (!raw) return null;
 		const parsed = JSON.parse(raw);
 		if (!parsed || typeof parsed.latestVersion !== "string" || typeof parsed.checkedAt !== "number") return null;
-		if (parsed.appVersion && parsed.appVersion !== "3.4.1") return null;
+		if (parsed.appVersion && parsed.appVersion !== "3.4.2") return null;
 		if (Date.now() - parsed.checkedAt >= CACHE_TTL_MS) return null;
 		return parsed;
 	} catch {
@@ -33950,30 +33951,33 @@ function useAppUpdater() {
 	}, []);
 	const checkForUpdates = (0, import_react.useCallback)(async (options) => {
 		const silent = Boolean(options?.silent);
-		const cached = readCachedReleaseCheck();
-		if (cached) {
-			applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.latestAssetName ?? null, cached.downloadUrl, cached.releaseUrl, cached.checkedAt, true);
-			return;
+		if (!Boolean(options?.force)) {
+			const cached = readCachedReleaseCheck();
+			if (cached) {
+				applyReleaseResult(cached.latestVersion, cached.latestTag || `v${cached.latestVersion}`, cached.latestAssetName ?? null, cached.downloadUrl, cached.releaseUrl, cached.checkedAt, true);
+				return;
+			}
 		}
 		if (typeof navigator !== "undefined" && !navigator.onLine) {
 			if (!silent) setState((prev) => ({
 				...prev,
 				status: "offline",
+				lastCheckedAt: null,
 				fromCache: false,
-				errorMessage: "Offline — connect to internet to check GitHub Releases."
+				errorMessage: "Couldn't check right now (offline or rate limit). Try again."
 			}));
 			return;
 		}
 		if (!silent) setState((prev) => ({
 			...prev,
 			status: "checking",
+			fromCache: false,
 			errorMessage: null
 		}));
 		const controller = new AbortController();
-		const timeoutId = window.setTimeout(() => controller.abort(), 8e3);
+		const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 		try {
 			const res = await fetch(LATEST_RELEASE_API, {
-				headers: { Accept: "application/vnd.github+json" },
 				cache: "no-store",
 				signal: controller.signal
 			});
@@ -33990,8 +33994,9 @@ function useAppUpdater() {
 						status: "rate-limited",
 						downloadUrl: RELEASE_PAGE_URL,
 						releaseUrl: RELEASE_PAGE_URL,
+						lastCheckedAt: null,
 						fromCache: false,
-						errorMessage: "GitHub API limit reached — open Releases directly to check or download the latest APK."
+						errorMessage: "Couldn't check right now (GitHub rate limit). Open Releases below or try again."
 					}));
 					return;
 				}
@@ -34000,6 +34005,7 @@ function useAppUpdater() {
 					setState((prev) => ({
 						...prev,
 						status: "error",
+						lastCheckedAt: null,
 						fromCache: false,
 						errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`
 					}));
@@ -34008,8 +34014,9 @@ function useAppUpdater() {
 				setState((prev) => ({
 					...prev,
 					status: "error",
+					lastCheckedAt: null,
 					fromCache: false,
-					errorMessage: `Update check failed (HTTP ${res.status}).`
+					errorMessage: `Couldn't check right now (HTTP ${res.status}). Try again.`
 				}));
 				return;
 			}
@@ -34019,8 +34026,9 @@ function useAppUpdater() {
 				if (!silent) setState((prev) => ({
 					...prev,
 					status: "error",
+					lastCheckedAt: null,
 					fromCache: false,
-					errorMessage: "Latest release tag missing in GitHub response."
+					errorMessage: "Couldn't read latest release tag from GitHub. Try again."
 				}));
 				return;
 			}
@@ -34041,22 +34049,29 @@ function useAppUpdater() {
 			});
 			applyReleaseResult(normalized, rawTag.trim(), resolvedAssetName, resolvedDownload, resolvedRelease, checkedAt, false);
 		} catch {
-			if (!silent) setState((prev) => ({
-				...prev,
-				status: typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "error",
-				fromCache: false,
-				errorMessage: typeof navigator !== "undefined" && !navigator.onLine ? "Offline — connect to internet to check GitHub Releases." : "Could not reach GitHub Releases right now."
-			}));
+			if (!silent) {
+				const isOffline = typeof navigator !== "undefined" && !navigator.onLine;
+				setState((prev) => ({
+					...prev,
+					status: isOffline ? "offline" : "error",
+					lastCheckedAt: null,
+					fromCache: false,
+					errorMessage: "Couldn't check right now (offline or rate limit). Try again."
+				}));
+			}
 		} finally {
 			window.clearTimeout(timeoutId);
 		}
 	}, [applyReleaseResult, tryPublicRedirectFallback]);
 	(0, import_react.useEffect)(() => {
-		checkForUpdates({ silent: true });
+		checkForUpdates({
+			silent: true,
+			force: false
+		});
 	}, [checkForUpdates]);
 	return {
 		updateState: state,
-		checkForUpdates: () => checkForUpdates({ silent: false })
+		checkForUpdates: (options) => checkForUpdates(options)
 	};
 }
 // src/hooks/useLedgerStore.ts
@@ -35127,7 +35142,8 @@ function App() {
 				lastBackupAt,
 				updateState,
 				onCheckForUpdates: () => {
-					checkForUpdates();
+					setDismissedUpdateNotice(false);
+					checkForUpdates({ force: true });
 				},
 				onClose: () => setManageSheetOpen(false),
 				onUpdateStoreProfile: updateStoreProfile,

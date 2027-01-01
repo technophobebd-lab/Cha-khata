@@ -465,7 +465,8 @@ export default function App() {
         lastBackupAt={lastBackupAt}
         updateState={updateState}
         onCheckForUpdates={() => {
-          void checkForUpdates();
+          setDismissedUpdateNotice(false);
+          void checkForUpdates({force: true});
         }}
         onClose={() => setManageSheetOpen(false)}
         onUpdateStoreProfile={updateStoreProfile}

@@ -34,6 +34,11 @@ export interface AppUpdateState {
   errorMessage: string | null;
 }
 
+export interface CheckForUpdatesOptions {
+  silent?: boolean;
+  force?: boolean;
+}
+
 interface CachedCheck {
   appVersion?: string;
   checkedAt: number;
@@ -45,7 +50,8 @@ interface CachedCheck {
 }
 
 const RELEASE_CACHE_KEY = 'chakhata_release_check_v1';
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours (for silent background checks only)
+const REQUEST_TIMEOUT_MS = 10000; // ~10s timeout for live checks
 
 interface GitHubReleasePayload {
   tag_name?: string;
@@ -164,22 +170,26 @@ export function useAppUpdater() {
   );
 
   const checkForUpdates = useCallback(
-    async (options?: {silent?: boolean}) => {
+    async (options?: CheckForUpdatesOptions) => {
       const silent = Boolean(options?.silent);
+      const force = Boolean(options?.force);
 
-      // Reuse 6-hour localStorage cache for both launch checks and manual taps until expired
-      const cached = readCachedReleaseCheck();
-      if (cached) {
-        applyReleaseResult(
-          cached.latestVersion,
-          cached.latestTag || `v${cached.latestVersion}`,
-          cached.latestAssetName ?? null,
-          cached.downloadUrl,
-          cached.releaseUrl,
-          cached.checkedAt,
-          true,
-        );
-        return;
+      // 6-hour cache applies ONLY to silent background checks on app open;
+      // manual "Check for Updates" taps pass { force: true } and always fetch live.
+      if (!force) {
+        const cached = readCachedReleaseCheck();
+        if (cached) {
+          applyReleaseResult(
+            cached.latestVersion,
+            cached.latestTag || `v${cached.latestVersion}`,
+            cached.latestAssetName ?? null,
+            cached.downloadUrl,
+            cached.releaseUrl,
+            cached.checkedAt,
+            true,
+          );
+          return;
+        }
       }
 
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -187,8 +197,9 @@ export function useAppUpdater() {
           setState((prev) => ({
             ...prev,
             status: 'offline',
+            lastCheckedAt: null,
             fromCache: false,
-            errorMessage: 'Offline — connect to internet to check GitHub Releases.',
+            errorMessage: "Couldn't check right now (offline or rate limit). Try again.",
           }));
         }
         return;
@@ -198,16 +209,18 @@ export function useAppUpdater() {
         setState((prev) => ({
           ...prev,
           status: 'checking',
+          fromCache: false,
           errorMessage: null,
         }));
       }
 
       const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+      const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
       try {
+        // Use no-store with zero custom headers so Android WebView skips HTTP cache
+        // and never triggers unnecessary CORS preflight.
         const res = await fetch(LATEST_RELEASE_API, {
-          headers: {Accept: 'application/vnd.github+json'},
           cache: 'no-store',
           signal: controller.signal,
         });
@@ -234,9 +247,10 @@ export function useAppUpdater() {
                 status: 'rate-limited',
                 downloadUrl: RELEASE_PAGE_URL,
                 releaseUrl: RELEASE_PAGE_URL,
+                lastCheckedAt: null,
                 fromCache: false,
                 errorMessage:
-                  'GitHub API limit reached — open Releases directly to check or download the latest APK.',
+                  "Couldn't check right now (GitHub rate limit). Open Releases below or try again.",
               }));
             }
             return;
@@ -247,6 +261,7 @@ export function useAppUpdater() {
             setState((prev) => ({
               ...prev,
               status: 'error',
+              lastCheckedAt: null,
               fromCache: false,
               errorMessage: `No GitHub Release published yet. Push v${APP_VERSION} to publish.`,
             }));
@@ -255,8 +270,9 @@ export function useAppUpdater() {
           setState((prev) => ({
             ...prev,
             status: 'error',
+            lastCheckedAt: null,
             fromCache: false,
-            errorMessage: `Update check failed (HTTP ${res.status}).`,
+            errorMessage: `Couldn't check right now (HTTP ${res.status}). Try again.`,
           }));
           return;
         }
@@ -268,8 +284,9 @@ export function useAppUpdater() {
             setState((prev) => ({
               ...prev,
               status: 'error',
+              lastCheckedAt: null,
               fromCache: false,
-              errorMessage: 'Latest release tag missing in GitHub response.',
+              errorMessage: "Couldn't read latest release tag from GitHub. Try again.",
             }));
           }
           return;
@@ -303,14 +320,13 @@ export function useAppUpdater() {
         );
       } catch {
         if (!silent) {
+          const isOffline = typeof navigator !== 'undefined' && !navigator.onLine;
           setState((prev) => ({
             ...prev,
-            status: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error',
+            status: isOffline ? 'offline' : 'error',
+            lastCheckedAt: null,
             fromCache: false,
-            errorMessage:
-              typeof navigator !== 'undefined' && !navigator.onLine
-                ? 'Offline — connect to internet to check GitHub Releases.'
-                : 'Could not reach GitHub Releases right now.',
+            errorMessage: "Couldn't check right now (offline or rate limit). Try again.",
           }));
         }
       } finally {
@@ -321,11 +337,11 @@ export function useAppUpdater() {
   );
 
   useEffect(() => {
-    void checkForUpdates({silent: true});
+    void checkForUpdates({silent: true, force: false});
   }, [checkForUpdates]);
 
   return {
     updateState: state,
-    checkForUpdates: () => checkForUpdates({silent: false}),
+    checkForUpdates: (options?: CheckForUpdatesOptions) => checkForUpdates(options),
   };
 }
